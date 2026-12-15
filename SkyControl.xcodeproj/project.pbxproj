@@ -1,0 +1,662 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04D09E9C39C4DBE79C43DCB9 /* SkyKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1031EF9826AB451098A54113 /* SkyKit */; };
+		7F013B45ED54C9B3E3E85F51 /* SkyControlWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D304CFA764921236852C6B39 /* SkyControlWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8E15359B36FE7EF4BC3D45A0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2B3929DB5A8ACD54101CCFAE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7FC112BD6ACC7BDA26FEB34E;
+			remoteInfo = SkyControlWidgets;
+		};
+		B42C5D814E6817991E85ADF6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2B3929DB5A8ACD54101CCFAE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E2A3E7E1F80722EF9295F8AA;
+			remoteInfo = SkyControl;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4C4B86D95DC669E298528CA3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7F013B45ED54C9B3E3E85F51 /* SkyControlWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		57009317665ED40557F50709 /* SkyKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SkyKit; path = Packages/SkyKit; sourceTree = SOURCE_ROOT; };
+		8F9E7F97A6A52637FA84FCD0 /* SkyControlTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SkyControlTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFC0E4449DC80E70067397A1 /* SkyControl.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SkyControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D304CFA764921236852C6B39 /* SkyControlWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SkyControlWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		58CAE3CB9D03C35E4AC57CA9 /* SkyControl */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = SkyControl;
+			sourceTree = "<group>";
+		};
+		91FAF102BC46BD46642B88A4 /* SkyControlTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = SkyControlTests;
+			sourceTree = "<group>";
+		};
+		F2D9316207A9F66C807395B7 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F41B60F0AE242207429299CA /* SkyControlWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = SkyControlWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0B3A9219AFAEBCE72EA0B7FC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04D09E9C39C4DBE79C43DCB9 /* SkyKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		10353B6AD9EE0291CDFEDE5A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				57009317665ED40557F50709 /* SkyKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		A55BFF21FC9A850D59F4A433 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AFC0E4449DC80E70067397A1 /* SkyControl.app */,
+				8F9E7F97A6A52637FA84FCD0 /* SkyControlTests.xctest */,
+				D304CFA764921236852C6B39 /* SkyControlWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A6C0BCF2C6E1947D40FAB7F6 = {
+			isa = PBXGroup;
+			children = (
+				10353B6AD9EE0291CDFEDE5A /* Packages */,
+				F2D9316207A9F66C807395B7 /* Shared */,
+				58CAE3CB9D03C35E4AC57CA9 /* SkyControl */,
+				91FAF102BC46BD46642B88A4 /* SkyControlTests */,
+				F41B60F0AE242207429299CA /* SkyControlWidgets */,
+				A55BFF21FC9A850D59F4A433 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1E05B9E9ED91E6A527BF19BC /* SkyControlTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A439F7585EA6D67B6FC9807 /* Build configuration list for PBXNativeTarget "SkyControlTests" */;
+			buildPhases = (
+				67648940C8A7AA3D35233D7B /* Sources */,
+				67ABCDD2C71FB319D20552C5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BB3451E2F63216028214DD3B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				91FAF102BC46BD46642B88A4 /* SkyControlTests */,
+			);
+			name = SkyControlTests;
+			packageProductDependencies = (
+			);
+			productName = SkyControlTests;
+			productReference = 8F9E7F97A6A52637FA84FCD0 /* SkyControlTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7FC112BD6ACC7BDA26FEB34E /* SkyControlWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9677CAEF3C0B97D29AED0648 /* Build configuration list for PBXNativeTarget "SkyControlWidgets" */;
+			buildPhases = (
+				7C36874B4CAE204AED2E969C /* Sources */,
+				327CA18915040F14115D1857 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F2D9316207A9F66C807395B7 /* Shared */,
+				F41B60F0AE242207429299CA /* SkyControlWidgets */,
+			);
+			name = SkyControlWidgets;
+			packageProductDependencies = (
+			);
+			productName = SkyControlWidgets;
+			productReference = D304CFA764921236852C6B39 /* SkyControlWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E2A3E7E1F80722EF9295F8AA /* SkyControl */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 30794DEEB1432D011F94EED5 /* Build configuration list for PBXNativeTarget "SkyControl" */;
+			buildPhases = (
+				0EF1C02EE77E2115B632837D /* Sources */,
+				0E7FD098ECDDE520B523FEDA /* Resources */,
+				0B3A9219AFAEBCE72EA0B7FC /* Frameworks */,
+				4C4B86D95DC669E298528CA3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4355BDEE18B523EC9CCB8181 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2D9316207A9F66C807395B7 /* Shared */,
+				58CAE3CB9D03C35E4AC57CA9 /* SkyControl */,
+			);
+			name = SkyControl;
+			packageProductDependencies = (
+				1031EF9826AB451098A54113 /* SkyKit */,
+			);
+			productName = SkyControl;
+			productReference = AFC0E4449DC80E70067397A1 /* SkyControl.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2B3929DB5A8ACD54101CCFAE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1E05B9E9ED91E6A527BF19BC = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					7FC112BD6ACC7BDA26FEB34E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					E2A3E7E1F80722EF9295F8AA = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0B233EC74D17F7F2325B291B /* Build configuration list for PBXProject "SkyControl" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A6C0BCF2C6E1947D40FAB7F6;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9F4867308F064FD1E01D3A51 /* XCLocalSwiftPackageReference "Packages/SkyKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A55BFF21FC9A850D59F4A433 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E2A3E7E1F80722EF9295F8AA /* SkyControl */,
+				7FC112BD6ACC7BDA26FEB34E /* SkyControlWidgets */,
+				1E05B9E9ED91E6A527BF19BC /* SkyControlTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0E7FD098ECDDE520B523FEDA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		327CA18915040F14115D1857 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67ABCDD2C71FB319D20552C5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0EF1C02EE77E2115B632837D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67648940C8A7AA3D35233D7B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C36874B4CAE204AED2E969C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4355BDEE18B523EC9CCB8181 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7FC112BD6ACC7BDA26FEB34E /* SkyControlWidgets */;
+			targetProxy = 8E15359B36FE7EF4BC3D45A0 /* PBXContainerItemProxy */;
+		};
+		BB3451E2F63216028214DD3B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E2A3E7E1F80722EF9295F8AA /* SkyControl */;
+			targetProxy = B42C5D814E6817991E85ADF6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		40391DB27DAF7425A07AD8F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = be.skycontrol.efb.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SkyControl.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SkyControl";
+			};
+			name = Release;
+		};
+		4F311AEDA9C01B10318245F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		621A79915380C5F063187ADA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/SkyControl.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/SkyControl-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = SkyControl;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "SkyControl receives traffic, GPS and attitude data from ADS-B and FLARM receivers (SkyEcho, Stratux, PilotAware…) on your aircraft's Wi-Fi.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "SkyControl keeps navigating, recording your track and giving airspace warnings when the screen is locked during a flight.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkyControl shows your position on the moving map, navigates your route and warns you about airspace, terrain and traffic.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = be.skycontrol.efb;
+				PRODUCT_NAME = SkyControl;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8C24FE130D2741F2F930A06D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9E55BC8929DE77F75AAFC275 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = be.skycontrol.efb.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SkyControl.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SkyControl";
+			};
+			name = Debug;
+		};
+		B5B2B6C5EC39A9D48636FDEE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/SkyControl.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/SkyControl-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = SkyControl;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "SkyControl receives traffic, GPS and attitude data from ADS-B and FLARM receivers (SkyEcho, Stratux, PilotAware…) on your aircraft's Wi-Fi.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "SkyControl keeps navigating, recording your track and giving airspace warnings when the screen is locked during a flight.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SkyControl shows your position on the moving map, navigates your route and warns you about airspace, terrain and traffic.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = be.skycontrol.efb;
+				PRODUCT_NAME = SkyControl;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CCEC8351448A30F70C2AD50C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/SkyControlWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = SkyControl;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = be.skycontrol.efb.widgets;
+				PRODUCT_NAME = SkyControlWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F66A129E53C70CCAE6D68285 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/SkyControlWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = SkyControl;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = be.skycontrol.efb.widgets;
+				PRODUCT_NAME = SkyControlWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0B233EC74D17F7F2325B291B /* Build configuration list for PBXProject "SkyControl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F311AEDA9C01B10318245F9 /* Debug */,
+				8C24FE130D2741F2F930A06D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		30794DEEB1432D011F94EED5 /* Build configuration list for PBXNativeTarget "SkyControl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				621A79915380C5F063187ADA /* Debug */,
+				B5B2B6C5EC39A9D48636FDEE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5A439F7585EA6D67B6FC9807 /* Build configuration list for PBXNativeTarget "SkyControlTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E55BC8929DE77F75AAFC275 /* Debug */,
+				40391DB27DAF7425A07AD8F2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9677CAEF3C0B97D29AED0648 /* Build configuration list for PBXNativeTarget "SkyControlWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CCEC8351448A30F70C2AD50C /* Debug */,
+				F66A129E53C70CCAE6D68285 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9F4867308F064FD1E01D3A51 /* XCLocalSwiftPackageReference "Packages/SkyKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SkyKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1031EF9826AB451098A54113 /* SkyKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SkyKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2B3929DB5A8ACD54101CCFAE /* Project object */;
+}

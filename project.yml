@@ -1,0 +1,143 @@
+# XcodeGen spec for SkyControl. The generated SkyControl.xcodeproj is committed,
+# so you only need XcodeGen (https://github.com/yonaskolb/XcodeGen) if you change
+# targets or settings:   xcodegen generate
+#
+# Sources use Xcode 16+ synchronized folders: adding a file to SkyControl/,
+# SkyControlWidgets/ or Shared/ in Finder or Xcode includes it automatically.
+name: SkyControl
+options:
+  bundleIdPrefix: be.skycontrol
+  projectFormat: xcode16_0
+  deploymentTarget:
+    iOS: "27.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    # The app target uses Swift 5 language mode with Xcode's "approachable
+    # concurrency" defaults (main-actor by default). The SkyKit engine package
+    # itself is built in Swift 6 language mode with complete checking.
+    SWIFT_VERSION: "5.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ENABLE_PREVIEWS: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: NO
+
+packages:
+  SkyKit:
+    path: Packages/SkyKit
+
+targets:
+  SkyControl:
+    type: application
+    platform: iOS
+    sources:
+      - path: SkyControl
+        type: syncedFolder
+      - path: Shared
+        type: syncedFolder
+    dependencies:
+      - package: SkyKit
+        product: SkyKit
+      - target: SkyControlWidgets
+        embed: true
+        codeSign: true
+    entitlements:
+      path: Config/SkyControl.entitlements
+      properties: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: be.skycontrol.efb
+        PRODUCT_NAME: SkyControl
+        INFOPLIST_FILE: Config/SkyControl-Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_CFBundleDisplayName: SkyControl
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.navigation
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleDefault
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "SkyControl shows your position on the moving map, navigates your route and warns you about airspace, terrain and traffic."
+        INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: "SkyControl keeps navigating, recording your track and giving airspace warnings when the screen is locked during a flight."
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "SkyControl receives traffic, GPS and attitude data from ADS-B and FLARM receivers (SkyEcho, Stratux, PilotAware…) on your aircraft's Wi-Fi."
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+
+  SkyControlWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SkyControlWidgets
+        type: syncedFolder
+      - path: Shared
+        type: syncedFolder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: be.skycontrol.efb.widgets
+        PRODUCT_NAME: SkyControlWidgets
+        INFOPLIST_FILE: Config/SkyControlWidgets-Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: SkyControl
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
+
+  SkyControlTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SkyControlTests
+        type: syncedFolder
+    dependencies:
+      - target: SkyControl
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: be.skycontrol.efb.tests
+        GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/SkyControl.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SkyControl
+
+schemes:
+  SkyControl:
+    build:
+      targets:
+        SkyControl: all
+        SkyControlTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - SkyControlTests
+        - package: SkyKit/SkyCoreTests
+        - package: SkyKit/SkyWeatherTests
+        - package: SkyKit/SkyNotamTests
+        - package: SkyKit/SkyFormatsTests
+        - package: SkyKit/SkyAircraftTests
+        - package: SkyKit/SkyPlanningTests
+        - package: SkyKit/SkyFlightPlanTests
+        - package: SkyKit/SkyNavTests
+        - package: SkyKit/SkyTrafficTests
+        - package: SkyKit/SkyDataTests
+    archive:
+      config: Release

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme
+   LastUpgradeVersion = "1600"
+   version = "1.7">
+   <BuildAction
+      parallelizeBuildables = "YES"
+      buildImplicitDependencies = "YES"
+      buildArchitectures = "Automatic"
+      runPostActionsOnFailure = "NO">
+      <BuildActionEntries>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E2A3E7E1F80722EF9295F8AA"
+               BuildableName = "SkyControl.app"
+               BlueprintName = "SkyControl"
+               ReferencedContainer = "container:SkyControl.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "1E05B9E9ED91E6A527BF19BC"
+               BuildableName = "SkyControlTests.xctest"
+               BlueprintName = "SkyControlTests"
+               ReferencedContainer = "container:SkyControl.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      codeCoverageEnabled = "YES"
+      onlyGenerateCoverageForSpecifiedTargets = "NO">
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "E2A3E7E1F80722EF9295F8AA"
+            BuildableName = "SkyControl.app"
+            BlueprintName = "SkyControl"
+            ReferencedContainer = "container:SkyControl.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
+      <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "1E05B9E9ED91E6A527BF19BC"
+               BuildableName = "SkyControlTests.xctest"
+               BlueprintName = "SkyControlTests"
+               ReferencedContainer = "container:SkyControl.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyCoreTests"
+               BuildableName = "SkyCoreTests"
+               BlueprintName = "SkyCoreTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyWeatherTests"
+               BuildableName = "SkyWeatherTests"
+               BlueprintName = "SkyWeatherTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyNotamTests"
+               BuildableName = "SkyNotamTests"
+               BlueprintName = "SkyNotamTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyFormatsTests"
+               BuildableName = "SkyFormatsTests"
+               BlueprintName = "SkyFormatsTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyAircraftTests"
+               BuildableName = "SkyAircraftTests"
+               BlueprintName = "SkyAircraftTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyPlanningTests"
+               BuildableName = "SkyPlanningTests"
+               BlueprintName = "SkyPlanningTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyFlightPlanTests"
+               BuildableName = "SkyFlightPlanTests"
+               BlueprintName = "SkyFlightPlanTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyNavTests"
+               BuildableName = "SkyNavTests"
+               BlueprintName = "SkyNavTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyTrafficTests"
+               BuildableName = "SkyTrafficTests"
+               BlueprintName = "SkyTrafficTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "SkyDataTests"
+               BuildableName = "SkyDataTests"
+               BlueprintName = "SkyDataTests"
+               ReferencedContainer = "container:Packages/SkyKit">
+            </BuildableReference>
+         </TestableReference>
+      </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
+   </TestAction>
+   <LaunchAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      launchStyle = "0"
+      useCustomWorkingDirectory = "NO"
+      ignoresPersistentStateOnLaunch = "NO"
+      debugDocumentVersioning = "YES"
+      debugServiceExtension = "internal"
+      allowLocationSimulation = "YES">
+      <BuildableProductRunnable
+         runnableDebuggingMode = "0">
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "E2A3E7E1F80722EF9295F8AA"
+            BuildableName = "SkyControl.app"
+            BlueprintName = "SkyControl"
+            ReferencedContainer = "container:SkyControl.xcodeproj">
+         </BuildableReference>
+      </BuildableProductRunnable>
+      <CommandLineArguments>
+      </CommandLineArguments>
+   </LaunchAction>
+   <ProfileAction
+      buildConfiguration = "Release"
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      savedToolIdentifier = ""
+      useCustomWorkingDirectory = "NO"
+      debugDocumentVersioning = "YES">
+      <BuildableProductRunnable
+         runnableDebuggingMode = "0">
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "E2A3E7E1F80722EF9295F8AA"
+            BuildableName = "SkyControl.app"
+            BlueprintName = "SkyControl"
+            ReferencedContainer = "container:SkyControl.xcodeproj">
+         </BuildableReference>
+      </BuildableProductRunnable>
+   </ProfileAction>
+   <AnalyzeAction
+      buildConfiguration = "Debug">
+   </AnalyzeAction>
+   <ArchiveAction
+      buildConfiguration = "Release"
+      revealArchiveInOrganizer = "YES">
+   </ArchiveAction>
+</Scheme>

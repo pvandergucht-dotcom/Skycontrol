@@ -73,6 +73,23 @@ def top_level_decls(path):
     return out
 
 
+def top_level_public_decls(path):
+    out = []
+    depth = 0
+    with open(path, encoding="utf-8") as f:
+        src = strip_comments(f.read())
+    src = re.sub(r'"""(?:.|\n)*?"""', '""', src)
+    src = re.sub(r'"(?:\\.|[^"\\\n])*"', '""', src)
+    for line in src.splitlines():
+        if depth == 0:
+            m = PUBLIC_DECL.match(line)
+            if m:
+                out.append(m.group(2))
+        depth += line.count("{") - line.count("}")
+        depth = max(depth, 0)
+    return out
+
+
 def main():
     problems = []
 
@@ -81,11 +98,8 @@ def main():
     if os.path.isdir(ENGINE):
         for module in sorted(os.listdir(ENGINE)):
             for path in swift_files([os.path.join(ENGINE, module)]):
-                with open(path, encoding="utf-8") as f:
-                    for line in strip_comments(f.read()).splitlines():
-                        m = PUBLIC_DECL.match(line)
-                        if m:
-                            engine_names[m.group(2)].add(module)
+                for name in top_level_public_decls(path):
+                    engine_names[name].add(module)
     for name, mods in sorted(engine_names.items()):
         if len(mods) > 1:
             problems.append(f"ENGINE CLASH: public type '{name}' declared in several modules: {', '.join(sorted(mods))}")
@@ -103,6 +117,10 @@ def main():
                 problems.append(f"SHADOWS ENGINE: app type '{name}' ({paths[0]}) hides SkyKit type from {', '.join(sorted(engine_names[name]))}")
 
     # 3) Missing imports
+    app_decls_all = set()
+    for path in swift_files(APP_DIRS):
+        for name, _ in top_level_decls(path):
+            app_decls_all.add(name)
     for path in swift_files(APP_DIRS):
         with open(path, encoding="utf-8") as f:
             raw = f.read()
@@ -113,12 +131,14 @@ def main():
                 continue
             if any(re.search(p, src) for p in pats):
                 problems.append(f"MISSING IMPORT {fw}: {os.path.relpath(path, ROOT)}")
-        uses_engine = [mod for name, mods in engine_names.items() for mod in mods
-                       if re.search(r"\b" + re.escape(name) + r"\b", src)]
-        for mod in sorted(set(uses_engine)):
-            if mod not in imports and not (mod == "SkyCore" and False):
-                # A type name may also exist in Apple frameworks; only report SkyKit-specific names.
-                problems.append(f"MISSING IMPORT {mod}?: {os.path.relpath(path, ROOT)} uses a {mod} type")
+        # Names declared in this app module shadow engine names, so skip those.
+        local_names = set(app_decls_all)
+        for name, mods in engine_names.items():
+            if name in local_names or len(name) < 4:
+                continue
+            if re.search(r"(?<![.\w])" + re.escape(name) + r"\s*[(<.\[{]|:\s*\[?" + re.escape(name) + r"\b", src):
+                if not (mods & imports):
+                    problems.append(f"MISSING IMPORT {'/'.join(sorted(mods))}?: {os.path.relpath(path, ROOT)} uses '{name}'")
 
     # 4) AppModel controller references
     appmodel = os.path.join(ROOT, "SkyControl", "App", "AppModel.swift")

@@ -109,6 +109,8 @@ targets:
         type: syncedFolder
     dependencies:
       - target: SkyControl
+      - package: SkyKit
+        product: SkyKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: be.skycontrol.efb.tests

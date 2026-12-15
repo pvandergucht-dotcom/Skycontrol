@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		04D09E9C39C4DBE79C43DCB9 /* SkyKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1031EF9826AB451098A54113 /* SkyKit */; };
+		08355C55683FD196EA5CC803 /* SkyKit in Frameworks */ = {isa = PBXBuildFile; productRef = E2DE408434E837ABEC1A029F /* SkyKit */; };
 		7F013B45ED54C9B3E3E85F51 /* SkyControlWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D304CFA764921236852C6B39 /* SkyControlWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -97,6 +98,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A6AF0AA477BB8D9ED1A983E0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				08355C55683FD196EA5CC803 /* SkyKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -139,6 +148,7 @@
 			buildPhases = (
 				67648940C8A7AA3D35233D7B /* Sources */,
 				67ABCDD2C71FB319D20552C5 /* Resources */,
+				A6AF0AA477BB8D9ED1A983E0 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -150,6 +160,7 @@
 			);
 			name = SkyControlTests;
 			packageProductDependencies = (
+				E2DE408434E837ABEC1A029F /* SkyKit */,
 			);
 			productName = SkyControlTests;
 			productReference = 8F9E7F97A6A52637FA84FCD0 /* SkyControlTests.xctest */;
@@ -653,6 +664,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		1031EF9826AB451098A54113 /* SkyKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SkyKit;
+		};
+		E2DE408434E837ABEC1A029F /* SkyKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SkyKit;
 		};

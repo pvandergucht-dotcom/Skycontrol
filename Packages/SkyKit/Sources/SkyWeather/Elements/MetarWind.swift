@@ -142,13 +142,13 @@ public struct MetarWind: Codable, Hashable, Sendable, CustomStringConvertible {
         if isCalm { return "CALM" }
         var s: String
         if let d = directionTrue {
-            s = String(format: "%03d/%02d", Int(d.rounded()), Int(speedKt.rounded()))
+            s = String(format: "%03d/%02d", wxRoundedInt(d), wxRoundedInt(speedKt))
         } else {
-            s = String(format: "VRB/%02d", Int(speedKt.rounded()))
+            s = String(format: "VRB/%02d", wxRoundedInt(speedKt))
         }
-        if let g = gustKt { s += String(format: "G%02d", Int(g.rounded())) }
+        if let g = gustKt { s += String(format: "G%02d", wxRoundedInt(g)) }
         if let f = variableFromTrue, let t = variableToTrue {
-            s += String(format: " V%03d-%03d", Int(f.rounded()), Int(t.rounded()))
+            s += String(format: " V%03d-%03d", wxRoundedInt(f), wxRoundedInt(t))
         }
         return s
     }
@@ -156,16 +156,16 @@ public struct MetarWind: Codable, Hashable, Sendable, CustomStringConvertible {
     /// Plain English, e.g. "240° true at 15 kt, gusting 25 kt, varying between 210° and 270°".
     public var plainLanguage: String {
         if isCalm { return "Calm" }
-        let speedText = (speedIsAboveReported ? "more than " : "") + "\(Int(speedKt.rounded())) kt"
+        let speedText = (speedIsAboveReported ? "more than " : "") + "\(wxRoundedInt(speedKt)) kt"
         var s: String
         if let d = directionTrue {
-            s = String(format: "%03d° true at ", Int(d.rounded())) + speedText
+            s = String(format: "%03d° true at ", wxRoundedInt(d)) + speedText
         } else {
             s = "Variable at " + speedText
         }
-        if let g = gustKt { s += ", gusting \(Int(g.rounded())) kt" }
+        if let g = gustKt { s += ", gusting \(wxRoundedInt(g)) kt" }
         if let f = variableFromTrue, let t = variableToTrue {
-            s += String(format: ", varying between %03d° and %03d°", Int(f.rounded()), Int(t.rounded()))
+            s += String(format: ", varying between %03d° and %03d°", wxRoundedInt(f), wxRoundedInt(t))
         }
         if reportedUnit != .knots {
             s += " (reported in \(reportedUnit.symbol))"

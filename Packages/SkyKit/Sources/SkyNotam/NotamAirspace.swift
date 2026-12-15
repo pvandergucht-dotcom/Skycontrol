@@ -1,0 +1,165 @@
+import Foundation
+import SkyCore
+
+/// An area NOTAM drawn on the map, with its activity at the selected time
+/// (drives the colour: active / possibly active / inactive / not yet active).
+public struct NotamMapOverlay: Identifiable, Hashable, Sendable {
+    public var id: String { notam.id }
+    public var notam: Notam
+    /// The tessellated area as a SkyCore airspace (type `.notam`).
+    public var airspace: Airspace
+    /// Activity at the time the overlay was built for.
+    public var activity: NotamActivity
+
+    public init(notam: Notam, airspace: Airspace, activity: NotamActivity) {
+        self.notam = notam
+        self.airspace = airspace
+        self.activity = activity
+    }
+
+    /// Short map caption: "PJE / paragliding · GND – FL095".
+    public var caption: String {
+        let label = notam.decodedQCode?.shortSubject ?? notam.title
+        return notam.verticalLimitsText.isEmpty ? label : "\(label) · \(notam.verticalLimitsText)"
+    }
+}
+
+/// Converts area NOTAMs into SkyCore `Airspace` values (type `.notam`) for the map
+/// and the airspace alerts, and obstacle NOTAMs into SkyCore `Obstacle` values.
+public enum NotamAirspaceConverter {
+    /// Airspaces for every area NOTAM in `notams` that is still current (replaced,
+    /// cancelled and duplicate NOTAMs removed). When `start`/`end` are given, only
+    /// NOTAMs that may be in force during that window are converted.
+    public static func airspaces(from notams: [Notam], start: Date? = nil, end: Date? = nil,
+                                 circleSegments: Int = 72) -> [Airspace] {
+        NotamBriefing.currentNotams(notams).compactMap { n in
+            if let s = start, let e = end, !n.overlaps(start: s, end: e) { return nil }
+            return n.airspace(circleSegments: circleSegments)
+        }
+    }
+
+    /// Map overlays for the current area NOTAMs with their activity at `date`.
+    /// Expired NOTAMs are left out unless `includeExpired` is true.
+    public static func mapOverlays(from notams: [Notam], at date: Date, includeExpired: Bool = false,
+                                   circleSegments: Int = 72) -> [NotamMapOverlay] {
+        NotamBriefing.currentNotams(notams).compactMap { n in
+            let activity = n.activity(at: date)
+            if activity == .expired && !includeExpired { return nil }
+            guard let a = n.airspace(circleSegments: circleSegments) else { return nil }
+            return NotamMapOverlay(notam: n, airspace: a, activity: activity)
+        }
+    }
+
+    /// Obstacles announced by NOTAM (cranes, masts, …) that are still current.
+    public static func obstacles(from notams: [Notam], start: Date? = nil, end: Date? = nil) -> [Obstacle] {
+        NotamBriefing.currentNotams(notams).flatMap { n -> [Obstacle] in
+            if let s = start, let e = end, !n.overlaps(start: s, end: e) { return [] }
+            return n.obstacles
+        }
+    }
+
+    /// VHF frequencies (118.000–136.990 MHz) written in a text, e.g. "CTC SCHAFFEN RADIO 122.105".
+    public static func frequencies(in text: String) -> [Frequency] {
+        var out: [Frequency] = []
+        for t in NotamTextDecoder.tokenize(text.uppercased()) where t.isWord {
+            let s = t.text.hasSuffix("MHZ") ? String(t.text.dropLast(3)) : t.text
+            guard s.contains("."), let v = NotamTextUtil.double(s), (118.0...136.99).contains(v),
+                  let decimals = s.split(separator: ".").last, (1...3).contains(decimals.count) else { continue }
+            if !out.contains(where: { abs($0.mhz - v) < 0.0005 }) { out.append(Frequency(mhz: v, type: .other)) }
+        }
+        return out
+    }
+}
+
+extension Notam {
+    /// An area NOTAM: airspace or navigation-warning subject with usable geometry.
+    public var isAreaNotam: Bool { kind != .cancel && category == .airspaceWarnings && !areas.isEmpty }
+
+    /// The NOTAM as a temporary airspace (`type == .notam`, id = `Notam.id`), or nil
+    /// when it is not an area NOTAM. Circles are tessellated into polygons; the
+    /// activation carries the validity and the item D schedule.
+    public func airspace(circleSegments: Int = 72) -> Airspace? {
+        guard isAreaNotam else { return nil }
+        let polygons = areas.map { $0.ring(segments: circleSegments) }.filter { $0.count >= 4 }
+        guard !polygons.isEmpty else { return nil }
+        let label = decodedQCode?.shortSubject ?? title
+        let band = verticalBand ?? VerticalBand(lower: .ground, upper: .unlimited)
+        var remarks = readableText
+        if verticalBand == nil { remarks += "\nVertical limits not published — assumed GND–UNL." }
+        return Airspace(id: id, name: "\(label) \(identifierText)", type: .notam, airspaceClass: .unclassified,
+                        lower: band.lower, upper: band.upper, polygons: polygons,
+                        frequencies: NotamAirspaceConverter.frequencies(in: text),
+                        activation: AirspaceActivation(kind: .notam, schedule: fullValidityText),
+                        country: NotamTextUtil.countryCode(forLocation: qLine?.fir ?? locations.first),
+                        remarks: remarks, source: "NOTAM \(id)")
+    }
+
+    /// Obstacles described by an obstacle NOTAM (best effort). Height and elevation
+    /// are read from phrases such as "HGT 150FT AGL", "ELEV 330FT AMSL", "45M AGL".
+    /// When only the height is known, the elevation is set to the height (ground
+    /// assumed at sea level — check the text); when only the elevation is known,
+    /// the height is unknown and reported as 0.
+    public var obstacles: [Obstacle] {
+        guard kind != .cancel, category == .obstacles else { return [] }
+        var points = NotamGeometryParser.coordinates(in: text)
+        if points.isEmpty, let c = qLine?.center { points = [c] }
+        guard !points.isEmpty else { return [] }
+        let words = NotamTextDecoder.tokenize(text.uppercased()).filter(\.isWord).map(\.text)
+        let (heightAGL, elevation) = Self.obstacleHeights(words)
+        guard heightAGL != nil || elevation != nil else { return [] }
+        let type = Self.obstacleType(words)
+        let lighted = Self.isLighted(words)
+        return points.enumerated().map { k, p in
+            Obstacle(id: points.count == 1 ? id : "\(id)#\(k + 1)", type: type, coordinate: p,
+                     elevationFt: elevation ?? heightAGL ?? 0, heightAGLFt: heightAGL ?? 0, lighted: lighted,
+                     name: "\(title) (\(identifierText))", source: "NOTAM \(id)")
+        }
+    }
+
+    static func obstacleHeights(_ w: [String]) -> (agl: Double?, amsl: Double?) {
+        var agl: Double?, amsl: Double?
+        var k = 0
+        while k < w.count {
+            var valueFt: Double?
+            var consumed = 1
+            if let (num, unit) = NotamTextDecoder.splitNumberUnit(w[k]), let v = NotamTextUtil.double(num), unit == "FT" || unit == "M" {
+                valueFt = unit == "M" ? UnitConversion.metersToFeet(v) : v
+            } else if let v = NotamTextUtil.double(w[k]), k + 1 < w.count, w[k + 1] == "FT" || w[k + 1] == "M" {
+                valueFt = w[k + 1] == "M" ? UnitConversion.metersToFeet(v) : v
+                consumed = 2
+            }
+            if let v = valueFt {
+                let next = w[notamSafe: k + consumed] ?? ""
+                let prev = w[notamSafe: k - 1] ?? ""
+                if next == "AGL" || prev == "HGT" || prev == "HEIGHT" {
+                    if agl == nil { agl = v.rounded() }
+                } else if next == "AMSL" || next == "MSL" || prev == "ELEV" || prev == "ELEVATION" {
+                    if amsl == nil { amsl = v.rounded() }
+                }
+            }
+            k += consumed
+        }
+        return (agl, amsl)
+    }
+
+    static func obstacleType(_ w: [String]) -> ObstacleType {
+        let s = Set(w)
+        if s.contains("CRANE") || s.contains("CRANES") { return .crane }
+        if s.contains("TURBINE") || s.contains("TURBINES") || s.contains("WINDMILL") { return .windTurbine }
+        if s.contains("MAST") || s.contains("MASTS") { return .mast }
+        if s.contains("ANTENNA") || s.contains("ANTENNAS") { return .antenna }
+        if s.contains("CHIMNEY") { return .chimney }
+        if s.contains("BUILDING") || s.contains("BLDG") { return .building }
+        if s.contains("TOWER") { return .tower }
+        if s.contains("POWERLINE") || s.contains("CABLE") || s.contains("CABLES") { return .powerline }
+        return .other
+    }
+
+    static func isLighted(_ w: [String]) -> Bool {
+        for (k, t) in w.enumerated() where ["LGTD", "LIGHTED", "LIT"].contains(t) {
+            let prev = w[notamSafe: k - 1] ?? ""
+            if prev != "NOT" && prev != "UN" { return true }
+        }
+        return false
+    }
+}

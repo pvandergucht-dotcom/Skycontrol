@@ -46,6 +46,32 @@ enum WeatherTime {
         return best
     }
 
+    /// For times that cannot lie in the future — METAR observation and TAF issue times: the
+    /// most recent matching date that is not later than `reference + tolerance` (default 12 h,
+    /// to absorb clock skew and a reference taken a little before the report). Falls back to
+    /// the closest date. Unlike `resolve(day:hour:minute:near:)`, a stale report stamped
+    /// "16th" read on the 15th resolves to last month instead of tomorrow.
+    static func resolvePast(day: Int, hour: Int, minute: Int, notAfter reference: Date,
+                            tolerance: TimeInterval = 12 * 3600) -> Date? {
+        guard (1...31).contains(day), (0...23).contains(hour), (0...59).contains(minute) else {
+            return resolve(day: day, hour: hour, minute: minute, near: reference)
+        }
+        let comps = calendar.dateComponents([.year, .month], from: reference)
+        guard let year = comps.year, let month = comps.month else { return nil }
+        let limit = reference.addingTimeInterval(tolerance)
+        var best: Date?
+        for offset in -2...1 {
+            var m = month + offset, y = year
+            while m < 1 { m += 12; y -= 1 }
+            while m > 12 { m -= 12; y += 1 }
+            guard let dim = daysInMonth(year: y, month: m), day <= dim,
+                  let date = calendar.date(from: DateComponents(year: y, month: m, day: day, hour: hour, minute: minute)),
+                  date <= limit else { continue }
+            if best.map({ date > $0 }) ?? true { best = date }
+        }
+        return best ?? resolve(day: day, hour: hour, minute: minute, near: reference)
+    }
+
     /// The first occurrence of `hour:minute` UTC at or after `anchor − tolerance`
     /// (used for trend `FM`/`TL`/`AT` groups and old-style TAF hour groups).
     static func resolve(hour: Int, minute: Int, onOrAfter anchor: Date, tolerance: TimeInterval = 3600) -> Date? {
@@ -143,4 +169,14 @@ func wxNumber(_ v: Double, maxDecimals: Int = 1) -> String {
     while trimmed.contains("."), trimmed.hasSuffix("0") { trimmed.removeLast() }
     if trimmed.hasSuffix(".") { trimmed.removeLast() }
     return trimmed
+}
+
+/// Rounds to the nearest integer without ever trapping: 0 for NaN, clamped to the `Int`
+/// range for ±∞ or huge values (used for display of user-supplied or computed values).
+func wxRoundedInt(_ v: Double) -> Int {
+    if v.isNaN { return 0 }
+    let r = v.rounded()
+    if r >= 9.223372036854775807e18 { return Int.max }
+    if r <= -9.223372036854775807e18 { return Int.min }
+    return Int(r)
 }

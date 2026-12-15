@@ -1,0 +1,3671 @@
+{
+  "airports": [
+    {
+      "id": "EBBR",
+      "icao": "EBBR",
+      "iata": "BRU",
+      "name": "Brussels Airport",
+      "city": "Zaventem",
+      "country": "BE",
+      "type": "international",
+      "coordinate": {"latitude": 50.9014, "longitude": 4.4844},
+      "elevationFt": 184.0,
+      "runways": [
+        {
+          "designator": "07L/25R",
+          "lengthM": 3638.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "07L",
+              "trueHeading": 65.0
+            },
+            {
+              "ident": "25R",
+              "trueHeading": 245.0
+            }
+          ]
+        },
+        {
+          "designator": "07R/25L",
+          "lengthM": 3211.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "07R",
+              "trueHeading": 65.0
+            },
+            {
+              "ident": "25L",
+              "trueHeading": 245.0
+            }
+          ]
+        },
+        {
+          "designator": "01/19",
+          "lengthM": 2987.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "01",
+              "trueHeading": 12.0
+            },
+            {
+              "ident": "19",
+              "trueHeading": 192.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.6,
+          "type": "TWR",
+          "name": "Brussels Tower",
+          "remarks": "Second tower frequency 120.775 also published; allocation per runway varies. Seed value — verify on the current VAC/AIP before use."
+        },
+        {
+          "mhz": 121.875,
+          "type": "GND",
+          "name": "Brussels Ground",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        },
+        {
+          "mhz": 132.475,
+          "type": "ATIS",
+          "name": "Brussels ATIS",
+          "remarks": "Arrival ATIS. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "JET A-1"
+      ],
+      "ppr": true,
+      "customs": true,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBBR-en-GB.html",
+      "remarks": "Major hub: GA only with prior permission/slot. Runway surfaces and true headings approximate. Military side: Melsbroek (EBMB). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBCI",
+      "icao": "EBCI",
+      "iata": "CRL",
+      "name": "Brussels South Charleroi Airport",
+      "city": "Charleroi",
+      "country": "BE",
+      "type": "international",
+      "coordinate": {"latitude": 50.46, "longitude": 4.4528},
+      "elevationFt": 606.0,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 2550.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "06",
+              "trueHeading": 65.0
+            },
+            {
+              "ident": "24",
+              "trueHeading": 245.0
+            }
+          ],
+          "remarks": "Re-designated from 07/25 (c. 2018). Runway was extended (sources report 2,900–3,200 m); the conservative pre-extension length 2,550 m is stored — verify."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 121.3,
+          "type": "TWR",
+          "name": "Charleroi Tower",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBCI-en-GB.html",
+      "remarks": "Elevation 606 ft per eAIP extract (other sources 614 ft). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBLG",
+      "icao": "EBLG",
+      "iata": "LGG",
+      "name": "Liège Airport",
+      "city": "Liège",
+      "country": "BE",
+      "type": "international",
+      "coordinate": {"latitude": 50.6372, "longitude": 5.4431},
+      "elevationFt": 659.0,
+      "runways": [
+        {
+          "designator": "04R/22L",
+          "lengthM": 3690.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "04R",
+              "trueHeading": 42.0
+            },
+            {
+              "ident": "22L",
+              "trueHeading": 222.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "04L/22R",
+          "lengthM": 2340.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "04L",
+              "trueHeading": 42.0
+            },
+            {
+              "ident": "22R",
+              "trueHeading": 222.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.13,
+          "type": "TWR",
+          "name": "Liège Tower",
+          "remarks": "Sources also list 118.125 / 129.250. Seed value — verify on the current VAC/AIP before use."
+        },
+        {
+          "mhz": 119.28,
+          "type": "APP",
+          "name": "Liège Approach",
+          "remarks": "Also listed as 119.275. Seed value — verify on the current VAC/AIP before use."
+        },
+        {
+          "mhz": 126.255,
+          "type": "ATIS",
+          "name": "Liège ATIS",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBLG-en-GB.html",
+      "remarks": "Busy cargo airport (night operations). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBAW",
+      "icao": "EBAW",
+      "iata": "ANR",
+      "name": "Antwerp International Airport (Deurne)",
+      "city": "Antwerpen",
+      "country": "BE",
+      "type": "regional",
+      "coordinate": {"latitude": 51.1894, "longitude": 4.4603},
+      "elevationFt": 39.0,
+      "runways": [
+        {
+          "designator": "11/29",
+          "lengthM": 1510.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "11",
+              "trueHeading": 109.0
+            },
+            {
+              "ident": "29",
+              "trueHeading": 289.0
+            }
+          ],
+          "remarks": "RWY 11 threshold displaced (~144 m)."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 135.205,
+          "type": "TWR",
+          "name": "Antwerpen Tower",
+          "remarks": "Older listings: 119.700 / 135.200. Seed value — verify on the current VAC/AIP before use."
+        },
+        {
+          "mhz": 121.905,
+          "type": "GND",
+          "name": "Antwerpen Ground",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        },
+        {
+          "mhz": 124.205,
+          "type": "ATIS",
+          "name": "Antwerpen ATIS",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL",
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBAW-en-GB.html",
+      "remarks": "Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBOS",
+      "icao": "EBOS",
+      "iata": "OST",
+      "name": "Ostend-Bruges International Airport",
+      "city": "Oostende",
+      "country": "BE",
+      "type": "regional",
+      "coordinate": {"latitude": 51.1989, "longitude": 2.8622},
+      "elevationFt": 13.0,
+      "runways": [
+        {
+          "designator": "08/26",
+          "lengthM": 3200.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "08",
+              "trueHeading": 78.0
+            },
+            {
+              "ident": "26",
+              "trueHeading": 258.0
+            }
+          ],
+          "remarks": "Surface reported as asphalt or concrete."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.175,
+          "type": "TWR",
+          "name": "Oostende Tower",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        },
+        {
+          "mhz": 120.6,
+          "type": "APP",
+          "name": "Oostende Approach",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        },
+        {
+          "mhz": 121.975,
+          "type": "GND",
+          "name": "Oostende Ground",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL",
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBOS-en-GB.html",
+      "remarks": "Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBKT",
+      "icao": "EBKT",
+      "iata": "KJK",
+      "name": "Kortrijk-Wevelgem International Airport",
+      "city": "Wevelgem",
+      "country": "BE",
+      "type": "regional",
+      "coordinate": {"latitude": 50.8178, "longitude": 3.2047},
+      "elevationFt": 64.0,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 1900.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "06",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "Length reported 1,838–2,000 m; 1,900 m most common. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 120.255,
+          "type": "AFIS",
+          "name": "Kortrijk Information",
+          "remarks": "AFIS (no ATC) since late 2017. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL",
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBKT-en-GB.html",
+      "remarks": "AFIS aerodrome — no control tower. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBGB",
+      "icao": "EBGB",
+      "name": "Grimbergen",
+      "city": "Grimbergen",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.9483, "longitude": 4.3919},
+      "elevationFt": 62.0,
+      "runways": [
+        {
+          "designator": "01/19",
+          "lengthM": 615.0,
+          "widthM": 30.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "01",
+              "trueHeading": 11.0
+            },
+            {
+              "ident": "19",
+              "trueHeading": 191.0,
+              "rightHandCircuit": false
+            }
+          ],
+          "remarks": "Grass, 3,000 kg limit. RWY 19 left-hand circuit with a turn to avoid residential areas."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 119.505,
+          "type": "RADIO",
+          "name": "Grimbergen Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL"
+      ],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBGB-en-GB.html",
+      "remarks": "Close to the Brussels CTR and below the Brussels TMA — strict local procedures (see VAC). Elevation reported 62–70 ft. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBZH",
+      "icao": "EBZH",
+      "name": "Hasselt-Kiewit",
+      "city": "Hasselt",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.97, "longitude": 5.375},
+      "elevationFt": 141.0,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 600.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "09",
+              "trueHeading": 92.0
+            },
+            {
+              "ident": "27",
+              "trueHeading": 272.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.33,
+          "type": "RADIO",
+          "name": "Hasselt Radio",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBZH-en-GB.html",
+      "remarks": "Elevation reported 133–141 ft. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBSP",
+      "icao": "EBSP",
+      "name": "Spa-La Sauvenière",
+      "city": "Spa",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.4825, "longitude": 5.9122},
+      "elevationFt": 1542.0,
+      "runways": [
+        {
+          "designator": "05/23",
+          "lengthM": 799.0,
+          "widthM": 30.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "05",
+              "trueHeading": 52.0
+            },
+            {
+              "ident": "23",
+              "trueHeading": 232.0
+            }
+          ],
+          "remarks": "2019 chart: RWY 05 LDA 716 m (may have changed). True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 124.64,
+          "type": "RADIO",
+          "name": "Spa Radio",
+          "remarks": "Some sources list 124.750 — conflicting. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL"
+      ],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBSP-en-GB.html",
+      "remarks": "Hilly terrain, elevation reported 1,534–1,581 ft (1,542 ft on the 2019 AIP chart). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBNM",
+      "icao": "EBNM",
+      "name": "Namur-Suarlée",
+      "city": "Namur",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.4881, "longitude": 4.7681},
+      "elevationFt": 594.0,
+      "runways": [
+        {
+          "designator": "06R/24L",
+          "lengthM": 689.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "06R",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24L",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "06L/24R",
+          "lengthM": 627.0,
+          "surface": "unknown",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "06L",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24R",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "Reported converted from grass to asphalt (c. 2018) — surface unverified. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.005,
+          "type": "RADIO",
+          "name": "Namur Radio",
+          "remarks": "Single secondary source. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL"
+      ],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBNM-en-GB.html",
+      "remarks": "Runway layout differs between sources (single 06/24 or parallel 06L/06R). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBTN",
+      "icao": "EBTN",
+      "name": "Goetsenhoven",
+      "city": "Tienen",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.7814, "longitude": 4.9578},
+      "elevationFt": 238.0,
+      "runways": [
+        {
+          "designator": "17/35",
+          "lengthM": 780.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "17",
+              "trueHeading": 172.0
+            },
+            {
+              "ident": "35",
+              "trueHeading": 352.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "06/24",
+          "lengthM": 728.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "06",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "Some sources list 655 m. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 125.38,
+          "type": "RADIO",
+          "name": "Goetsenhoven Radio",
+          "remarks": "Also listed as 125.375. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBTN-en-GB.html",
+      "remarks": "Former military airfield. Elevation reported 238–246 ft. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBDT",
+      "icao": "EBDT",
+      "name": "Schaffen-Diest",
+      "city": "Diest",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 51.004, "longitude": 5.066},
+      "elevationFt": 100.0,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 750.0,
+          "widthM": 45.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "06",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "Length reported 600–761 m. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.93,
+          "type": "RADIO",
+          "name": "Schaffen Radio",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "remarks": "Military-owned airfield (parachute training) with civil club flying — intense parachuting activity. Position approximate (±1 km). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBZR",
+      "icao": "EBZR",
+      "iata": "OBL",
+      "name": "Zoersel-Oostmalle",
+      "city": "Zoersel",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 51.2644, "longitude": 4.7531},
+      "elevationFt": 53.0,
+      "runways": [
+        {
+          "designator": "05/23",
+          "lengthM": 799.0,
+          "widthM": 45.0,
+          "surface": "concrete",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "05",
+              "trueHeading": 52.0
+            },
+            {
+              "ident": "23",
+              "trueHeading": 232.0
+            }
+          ],
+          "remarks": "Surface reported as asphalt/concrete; 150 m starter strip for gliders at RWY 05. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 123.805,
+          "type": "RADIO",
+          "name": "Zoersel Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBZR-en-GB.html",
+      "remarks": "Former military airfield; gliding activity. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBCF",
+      "icao": "EBCF",
+      "name": "Cerfontaine",
+      "city": "Cerfontaine",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.1528, "longitude": 4.3872},
+      "elevationFt": 955.0,
+      "runways": [
+        {
+          "designator": "12L/30R",
+          "lengthM": 800.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "12L",
+              "trueHeading": 122.0
+            },
+            {
+              "ident": "30R",
+              "trueHeading": 302.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "12R/30L",
+          "lengthM": 675.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "12R",
+              "trueHeading": 122.0
+            },
+            {
+              "ident": "30L",
+              "trueHeading": 302.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 123.205,
+          "type": "RADIO",
+          "name": "Cerfontaine Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBCF-en-GB.html",
+      "remarks": "Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBSH",
+      "icao": "EBSH",
+      "name": "Saint-Hubert",
+      "city": "Saint-Hubert",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.0358, "longitude": 5.4042},
+      "elevationFt": 1847.0,
+      "runways": [
+        {
+          "designator": "05L/23R",
+          "lengthM": 600.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "05L",
+              "trueHeading": 52.0
+            },
+            {
+              "ident": "23R",
+              "trueHeading": 232.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "05R/23L",
+          "lengthM": 600.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "05R",
+              "trueHeading": 52.0
+            },
+            {
+              "ident": "23L",
+              "trueHeading": 232.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "14L/32R",
+          "lengthM": 799.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "14L",
+              "trueHeading": 142.0
+            },
+            {
+              "ident": "32R",
+              "trueHeading": 322.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "14R/32L",
+          "lengthM": 799.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "14R",
+              "trueHeading": 142.0
+            },
+            {
+              "ident": "32L",
+              "trueHeading": 322.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 122.18,
+          "type": "RADIO",
+          "name": "Saint-Hubert Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBSH-en-GB.html",
+      "remarks": "Civil airfield with intensive gliding. Not to be confused with the military reserve base EBSU nearby (not in this seed). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBKH",
+      "icao": "EBKH",
+      "name": "Balen-Keiheuvel",
+      "city": "Balen",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 51.1808, "longitude": 5.2208},
+      "elevationFt": 131.0,
+      "runways": [
+        {
+          "designator": "07/25",
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "07",
+              "trueHeading": 72.0
+            },
+            {
+              "ident": "25",
+              "trueHeading": 252.0
+            }
+          ],
+          "remarks": "Length reported 690–998 m — omitted. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 120.31,
+          "type": "RADIO",
+          "name": "Balen Radio",
+          "remarks": "INFO only, no ATC. One source lists 119.200. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBKH-en-GB.html",
+      "remarks": "Elevation reported 123–131 ft. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBMO",
+      "icao": "EBMO",
+      "name": "Moorsele",
+      "city": "Moorsele",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.8528, "longitude": 3.1472},
+      "elevationFt": 57.0,
+      "runways": [
+        {
+          "designator": "04/22",
+          "lengthM": 650.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "04",
+              "trueHeading": 42.0
+            },
+            {
+              "ident": "22",
+              "trueHeading": 222.0
+            }
+          ],
+          "remarks": "Length reported 650–700 m. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 120.505,
+          "type": "RADIO",
+          "name": "Moorsele Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBMO-en-GB.html",
+      "remarks": "About 3 NM NW of Kortrijk-Wevelgem (EBKT) — coordinate with Kortrijk traffic. No jet operations. Elevation reported 57–66 ft. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBAM",
+      "icao": "EBAM",
+      "name": "Amougies",
+      "city": "Mont-de-l'Enclus",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.7406, "longitude": 3.4872},
+      "elevationFt": 49.0,
+      "runways": [
+        {
+          "designator": "11/29",
+          "lengthM": 610.0,
+          "widthM": 18.0,
+          "surface": "unknown",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "11",
+              "trueHeading": 112.0
+            },
+            {
+              "ident": "29",
+              "trueHeading": 292.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 119.755,
+          "type": "RADIO",
+          "name": "Amougies Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL"
+      ],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBAM-en-GB.html",
+      "remarks": "Position unverified (±2 km). No jet operations. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBZW",
+      "icao": "EBZW",
+      "name": "Genk-Zwartberg",
+      "city": "Genk",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 51.0156, "longitude": 5.5258},
+      "elevationFt": 278.0,
+      "runways": [
+        {
+          "designator": "03L/21R",
+          "lengthM": 799.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "03L",
+              "trueHeading": 32.0
+            },
+            {
+              "ident": "21R",
+              "trueHeading": 212.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "03R/21L",
+          "lengthM": 655.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "03R",
+              "trueHeading": 32.0
+            },
+            {
+              "ident": "21L",
+              "trueHeading": 212.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 120.405,
+          "type": "RADIO",
+          "name": "Genk Radio",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBZW-en-GB.html",
+      "remarks": "Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBTX",
+      "icao": "EBTX",
+      "name": "Verviers-Theux",
+      "city": "Theux",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.5528, "longitude": 5.8553},
+      "elevationFt": 1099.0,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 738.0,
+          "widthM": 22.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "06",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 119.005,
+          "type": "RADIO",
+          "name": "Theux Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBTX-en-GB.html",
+      "remarks": "Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBSG",
+      "icao": "EBSG",
+      "name": "Saint-Ghislain",
+      "city": "Saint-Ghislain",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.4583, "longitude": 3.8194},
+      "elevationFt": 75.0,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 640.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "09",
+              "trueHeading": 92.0
+            },
+            {
+              "ident": "27",
+              "trueHeading": 272.0
+            }
+          ],
+          "remarks": "Length reported 640–700 m. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 119.555,
+          "type": "RADIO",
+          "name": "Saint-Ghislain Radio",
+          "remarks": "INFO only, no ATC. Older listing 122.170. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBSG-en-GB.html",
+      "remarks": "Position approximate (±1 km). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBST",
+      "icao": "EBST",
+      "name": "Sint-Truiden-Brustem",
+      "city": "Sint-Truiden",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.7925, "longitude": 5.2014},
+      "elevationFt": 238.0,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 1096.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "06",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "One source lists 1,199 m. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 119.98,
+          "type": "RADIO",
+          "name": "Brustem Radio",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBST-en-GB.html",
+      "remarks": "Former military air base. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBTY",
+      "icao": "EBTY",
+      "name": "Tournai-Maubray",
+      "city": "Maubray",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.5297, "longitude": 3.4944},
+      "elevationFt": 153.0,
+      "runways": [
+        {
+          "designator": "11/29",
+          "lengthM": 640.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "11",
+              "trueHeading": 112.0
+            },
+            {
+              "ident": "29",
+              "trueHeading": 292.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.43,
+          "type": "RADIO",
+          "name": "Tournai Radio",
+          "remarks": "Single secondary source. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBTY-en-GB.html",
+      "remarks": "Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBUL",
+      "icao": "EBUL",
+      "name": "Ursel",
+      "city": "Ursel",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 51.1444, "longitude": 3.4756},
+      "elevationFt": 87.0,
+      "runways": [
+        {
+          "designator": "07/25",
+          "lengthM": 2980.0,
+          "widthM": 45.0,
+          "surface": "concrete",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "07",
+              "trueHeading": 72.0
+            },
+            {
+              "ident": "25",
+              "trueHeading": 252.0
+            }
+          ],
+          "remarks": "Former military runway; only part of it may be in use for civil traffic (one source: ~800 m between markers). True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBUL-en-GB.html",
+      "remarks": "Military reserve airfield with civil use. Radio frequency omitted: sources disagree (127.375 / 135.125 / 135.130). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBLE",
+      "icao": "EBLE",
+      "name": "Leopoldsburg-Beverlo",
+      "city": "Leopoldsburg",
+      "country": "BE",
+      "type": "airfield",
+      "coordinate": {"latitude": 51.12, "longitude": 5.3072},
+      "elevationFt": 207.0,
+      "runways": [
+        {
+          "designator": "08/26",
+          "lengthM": 600.0,
+          "widthM": 18.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "08",
+              "trueHeading": 82.0
+            },
+            {
+              "ident": "26",
+              "trueHeading": 262.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 125.53,
+          "type": "RADIO",
+          "name": "Beverlo Radio",
+          "remarks": "Per AIP extract: used when Kleine-Brogel (EBBL) is closed. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBLE-en-GB.html",
+      "remarks": "Military-owned field near the Kleine-Brogel MIL CTR. No jet operations. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBHN",
+      "icao": "EBHN",
+      "name": "Hoevenen",
+      "city": "Hoevenen",
+      "country": "BE",
+      "type": "privateStrip",
+      "coordinate": {"latitude": 51.3061, "longitude": 4.3872},
+      "elevationFt": 10.0,
+      "runways": [
+        {
+          "designator": "15/33",
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "15",
+              "trueHeading": 152.0
+            },
+            {
+              "ident": "33",
+              "trueHeading": 332.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 135.005,
+          "type": "RADIO",
+          "name": "Hoevenen Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBHN-en-GB.html",
+      "remarks": "Private aerodrome. Close to the Antwerp CTR and the Doel nuclear site. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBGG",
+      "icao": "EBGG",
+      "name": "Overboelare",
+      "city": "Geraardsbergen",
+      "country": "BE",
+      "type": "glider",
+      "coordinate": {"latitude": 50.7556, "longitude": 3.8639},
+      "elevationFt": 56.0,
+      "runways": [
+        {
+          "designator": "03/21",
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "03",
+              "trueHeading": 32.0
+            },
+            {
+              "ident": "21",
+              "trueHeading": 212.0
+            }
+          ],
+          "remarks": "Length reported 183–500 m — omitted. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 124.155,
+          "type": "RADIO",
+          "name": "Overboelare Radio",
+          "remarks": "INFO only, no ATC. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBGG-en-GB.html",
+      "remarks": "Glider site — winch launching up to 1,500 ft AGL. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBBY",
+      "icao": "EBBY",
+      "name": "Baisy-Thy",
+      "city": "Genappe",
+      "country": "BE",
+      "type": "ulm",
+      "coordinate": {"latitude": 50.5686, "longitude": 4.4347},
+      "elevationFt": 517.0,
+      "runways": [
+        {
+          "designator": "14/32",
+          "lengthM": 355.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "14",
+              "trueHeading": 139.3
+            },
+            {
+              "ident": "32",
+              "trueHeading": 319.3
+            }
+          ],
+          "remarks": "Length reported 298–355 m."
+        },
+        {
+          "designator": "05/23",
+          "lengthM": 251.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "05",
+              "trueHeading": 49.3
+            },
+            {
+              "ident": "23",
+              "trueHeading": 229.3
+            }
+          ]
+        }
+      ],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBBY-en-GB.html",
+      "remarks": "Ultralight field. Frequency not included (unverified). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBMB",
+      "icao": "EBMB",
+      "name": "Melsbroek Air Base",
+      "city": "Steenokkerzeel",
+      "country": "BE",
+      "type": "military",
+      "coordinate": {"latitude": 50.9134, "longitude": 4.491},
+      "elevationFt": 184.0,
+      "runways": [],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBMB-en-GB.html",
+      "remarks": "Military side of Brussels Airport; uses the EBBR runways (not duplicated here). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBBE",
+      "icao": "EBBE",
+      "name": "Beauvechain Air Base",
+      "city": "Beauvechain",
+      "country": "BE",
+      "type": "military",
+      "coordinate": {"latitude": 50.7578, "longitude": 4.7669},
+      "elevationFt": 362.0,
+      "runways": [
+        {
+          "designator": "04L/22R",
+          "lengthM": 2791.0,
+          "widthM": 45.0,
+          "surface": "unknown",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "04L",
+              "trueHeading": 42.0
+            },
+            {
+              "ident": "22R",
+              "trueHeading": 222.0
+            }
+          ],
+          "remarks": "Length from a secondary source. True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "04R/22L",
+          "lengthM": 2341.0,
+          "widthM": 23.0,
+          "surface": "unknown",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "04R",
+              "trueHeading": 42.0
+            },
+            {
+              "ident": "22L",
+              "trueHeading": 222.0
+            }
+          ],
+          "remarks": "Length from a secondary source. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBBE-en-GB.html",
+      "remarks": "Military aerodrome — PPR; MIL CTR active during military operating hours. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBFS",
+      "icao": "EBFS",
+      "name": "Florennes Air Base",
+      "city": "Florennes",
+      "country": "BE",
+      "type": "military",
+      "coordinate": {"latitude": 50.2433, "longitude": 4.6458},
+      "elevationFt": 935.0,
+      "runways": [
+        {
+          "designator": "08L/26R",
+          "lengthM": 3418.0,
+          "widthM": 45.0,
+          "surface": "unknown",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "08L",
+              "trueHeading": 82.0
+            },
+            {
+              "ident": "26R",
+              "trueHeading": 262.0
+            }
+          ],
+          "remarks": "Length from a secondary source. True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "08R/26L",
+          "lengthM": 2236.0,
+          "widthM": 23.0,
+          "surface": "unknown",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "08R",
+              "trueHeading": 82.0
+            },
+            {
+              "ident": "26L",
+              "trueHeading": 262.0
+            }
+          ],
+          "remarks": "Length from a secondary source. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBFS-en-GB.html",
+      "remarks": "Military aerodrome (fighter base) — PPR; MIL CTR active during military operating hours. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBBL",
+      "icao": "EBBL",
+      "name": "Kleine-Brogel Air Base",
+      "city": "Peer",
+      "country": "BE",
+      "type": "military",
+      "coordinate": {"latitude": 51.1683, "longitude": 5.4694},
+      "elevationFt": 199.0,
+      "runways": [
+        {
+          "designator": "05L/23R",
+          "lengthM": 3086.0,
+          "widthM": 45.0,
+          "surface": "unknown",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "05L",
+              "trueHeading": 52.0
+            },
+            {
+              "ident": "23R",
+              "trueHeading": 232.0
+            }
+          ],
+          "remarks": "Length from a secondary source. True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "05R/23L",
+          "lengthM": 2397.0,
+          "widthM": 23.0,
+          "surface": "unknown",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "05R",
+              "trueHeading": 52.0
+            },
+            {
+              "ident": "23L",
+              "trueHeading": 232.0
+            }
+          ],
+          "remarks": "Length from a secondary source. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "remarks": "Military aerodrome (fighter base) — PPR; MIL CTR active during military operating hours. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBFN",
+      "icao": "EBFN",
+      "name": "Koksijde Air Base",
+      "city": "Koksijde",
+      "country": "BE",
+      "type": "military",
+      "coordinate": {"latitude": 51.0903, "longitude": 2.6528},
+      "elevationFt": 11.0,
+      "runways": [],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBFN-en-GB.html",
+      "remarks": "Military aerodrome (helicopters, SAR) — PPR. Runway data not included (sources conflict). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBCV",
+      "icao": "EBCV",
+      "name": "Chièvres Air Base",
+      "city": "Chièvres",
+      "country": "BE",
+      "type": "military",
+      "coordinate": {"latitude": 50.5758, "longitude": 3.8311},
+      "elevationFt": 194.0,
+      "runways": [
+        {
+          "designator": "08/26",
+          "lengthM": 2500.0,
+          "widthM": 45.0,
+          "surface": "unknown",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "08",
+              "trueHeading": 80.2,
+              "threshold": {"latitude": 50.57483, "longitude": 3.82133},
+              "toraM": 2500.0,
+              "todaM": 2500.0,
+              "asdaM": 2500.0,
+              "ldaM": 2500.0
+            },
+            {
+              "ident": "26",
+              "trueHeading": 260.2,
+              "threshold": {"latitude": 50.57867, "longitude": 3.85617},
+              "toraM": 2500.0,
+              "todaM": 2500.0,
+              "asdaM": 2500.0,
+              "ldaM": 2500.0
+            }
+          ],
+          "remarks": "Threshold positions and declared distances from a secondary source."
+        }
+      ],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.EBCV-en-GB.html",
+      "remarks": "Military aerodrome (NATO/US Army) — PPR. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EBLB",
+      "icao": "EBLB",
+      "name": "Elsenborn",
+      "city": "Bütgenbach",
+      "country": "BE",
+      "type": "military",
+      "coordinate": {"latitude": 50.4848, "longitude": 6.183},
+      "elevationFt": 1830.0,
+      "runways": [
+        {
+          "designator": "04/22",
+          "lengthM": 590.0,
+          "widthM": 20.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "04",
+              "trueHeading": 39.0
+            },
+            {
+              "ident": "22",
+              "trueHeading": 219.0
+            }
+          ]
+        }
+      ],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": true,
+      "customs": false,
+      "remarks": "Military training-camp strip, mainly helicopters; reportedly no longer published in the AIP. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "ELLX",
+      "icao": "ELLX",
+      "iata": "LUX",
+      "name": "Luxembourg Airport (Findel)",
+      "city": "Luxembourg",
+      "country": "LU",
+      "type": "international",
+      "coordinate": {"latitude": 49.6233, "longitude": 6.2044},
+      "elevationFt": 1234.0,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 4000.0,
+          "widthM": 60.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "06",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.105,
+          "type": "TWR",
+          "name": "Luxembourg Tower",
+          "remarks": "Older listings 118.100. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL",
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "aipURL": "https://ops.skeyes.be/html/belgocontrol_static/eaip/eAIP_Main/html/eAIP/EB-AD-2.ELLX-en-GB.html",
+      "remarks": "Approach frequency omitted: sources disagree (118.900 / 120.885). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EHBK",
+      "icao": "EHBK",
+      "iata": "MST",
+      "name": "Maastricht Aachen Airport",
+      "city": "Beek",
+      "country": "NL",
+      "type": "regional",
+      "coordinate": {"latitude": 50.9161, "longitude": 5.7767},
+      "elevationFt": 375.0,
+      "runways": [
+        {
+          "designator": "03/21",
+          "lengthM": 2500.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "03",
+              "trueHeading": 32.0
+            },
+            {
+              "ident": "21",
+              "trueHeading": 212.0
+            }
+          ],
+          "remarks": "Length reported 2,500–2,750 m; conservative value stored. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 119.475,
+          "type": "TWR",
+          "name": "Beek Tower",
+          "remarks": "Also listed as 119.480. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL",
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "remarks": "Dutch AIP applies. Runway re-designated 03/21 (from 04/22) in 2005. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EHMZ",
+      "icao": "EHMZ",
+      "name": "Midden-Zeeland",
+      "city": "Middelburg",
+      "country": "NL",
+      "type": "airfield",
+      "coordinate": {"latitude": 51.5122, "longitude": 3.7311},
+      "elevationFt": 6.0,
+      "runways": [
+        {
+          "designator": "09/27",
+          "lengthM": 1000.0,
+          "widthM": 30.0,
+          "surface": "grass",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "09",
+              "trueHeading": 92.0
+            },
+            {
+              "ident": "27",
+              "trueHeading": 272.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 119.255,
+          "type": "RADIO",
+          "name": "Midden-Zeeland Radio",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL"
+      ],
+      "ppr": false,
+      "customs": false,
+      "remarks": "Dutch AIP applies. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "LFQQ",
+      "icao": "LFQQ",
+      "iata": "LIL",
+      "name": "Lille-Lesquin",
+      "city": "Lille",
+      "country": "FR",
+      "type": "international",
+      "coordinate": {"latitude": 50.5633, "longitude": 3.0869},
+      "elevationFt": 157.0,
+      "runways": [
+        {
+          "designator": "08/26",
+          "lengthM": 2825.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "08",
+              "trueHeading": 82.0
+            },
+            {
+              "ident": "26",
+              "trueHeading": 262.0
+            }
+          ],
+          "remarks": "Main runway — designator/length unverified. True headings derived from the designator (±5°), not published values."
+        },
+        {
+          "designator": "01/19",
+          "lengthM": 1580.0,
+          "widthM": 30.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "01",
+              "trueHeading": 12.0
+            },
+            {
+              "ident": "19",
+              "trueHeading": 192.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.55,
+          "type": "TWR",
+          "name": "Lille Tower",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL",
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "remarks": "French AIP applies. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "LFAT",
+      "icao": "LFAT",
+      "iata": "LTQ",
+      "name": "Le Touquet-Côte d'Opale",
+      "city": "Le Touquet",
+      "country": "FR",
+      "type": "regional",
+      "coordinate": {"latitude": 50.5174, "longitude": 1.6206},
+      "elevationFt": 36.0,
+      "runways": [
+        {
+          "designator": "13/31",
+          "lengthM": 1850.0,
+          "widthM": 40.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "13",
+              "trueHeading": 132.0
+            },
+            {
+              "ident": "31",
+              "trueHeading": 312.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.45,
+          "type": "TWR",
+          "name": "Le Touquet Tower",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [
+        "100LL",
+        "JET A-1"
+      ],
+      "ppr": false,
+      "customs": true,
+      "remarks": "French AIP applies. Popular UK/Belgium GA destination. Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "LFAC",
+      "icao": "LFAC",
+      "iata": "CQF",
+      "name": "Calais-Dunkerque",
+      "city": "Marck",
+      "country": "FR",
+      "type": "regional",
+      "coordinate": {"latitude": 50.9621, "longitude": 1.9548},
+      "elevationFt": 12.0,
+      "runways": [
+        {
+          "designator": "06/24",
+          "lengthM": 1535.0,
+          "widthM": 45.0,
+          "surface": "asphalt",
+          "lighted": true,
+          "ends": [
+            {
+              "ident": "06",
+              "trueHeading": 62.0
+            },
+            {
+              "ident": "24",
+              "trueHeading": 242.0
+            }
+          ],
+          "remarks": "True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [
+        {
+          "mhz": 128.925,
+          "type": "AFIS",
+          "name": "Calais Information",
+          "remarks": "Listed as \"128.92\" (taken as 128.925). Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "remarks": "French AIP applies. Customs availability not verified (on request?). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "EDKA",
+      "icao": "EDKA",
+      "name": "Aachen-Merzbrück",
+      "city": "Würselen",
+      "country": "DE",
+      "type": "airfield",
+      "coordinate": {"latitude": 50.8231, "longitude": 6.1861},
+      "elevationFt": 623.0,
+      "runways": [
+        {
+          "designator": "07/25",
+          "lengthM": 1160.0,
+          "surface": "asphalt",
+          "lighted": false,
+          "ends": [
+            {
+              "ident": "07",
+              "trueHeading": 72.0
+            },
+            {
+              "ident": "25",
+              "trueHeading": 252.0
+            }
+          ],
+          "remarks": "Older listings show 08/26 (520 m) — runway was rebuilt/extended; verify. True headings derived from the designator (±5°), not published values."
+        }
+      ],
+      "frequencies": [],
+      "fuel": [],
+      "ppr": false,
+      "customs": false,
+      "remarks": "German AIP applies. Frequency not included (unverified). Approximate seed data — verify every value in the AIP/VAC.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    }
+  ],
+  "navaids": [
+    {
+      "id": "seed-navaid-BUB-BE",
+      "ident": "BUB",
+      "name": "Brussels",
+      "type": "VOR/DME",
+      "frequency": 114.6,
+      "channel": "93X",
+      "coordinate": {"latitude": 50.9022, "longitude": 4.53806},
+      "elevationFt": 187.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-HUL-BE",
+      "ident": "HUL",
+      "name": "Huldenberg",
+      "type": "VOR/DME",
+      "frequency": 117.55,
+      "channel": "122Y",
+      "coordinate": {"latitude": 50.7494, "longitude": 4.64167},
+      "elevationFt": 335.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-AFI-BE",
+      "ident": "AFI",
+      "name": "Affligem",
+      "type": "VOR/DME",
+      "frequency": 114.9,
+      "channel": "96X",
+      "coordinate": {"latitude": 50.9078, "longitude": 4.13889},
+      "elevationFt": 284.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-NIK-BE",
+      "ident": "NIK",
+      "name": "Nicky",
+      "type": "VOR/DME",
+      "frequency": 117.4,
+      "channel": "121X",
+      "coordinate": {"latitude": 51.165, "longitude": 4.18389},
+      "elevationFt": 119.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-ANT-BE",
+      "ident": "ANT",
+      "name": "Antwerpen",
+      "type": "VOR/DME",
+      "frequency": 113.5,
+      "channel": "82X",
+      "coordinate": {"latitude": 51.1894, "longitude": 4.471},
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-COA-BE",
+      "ident": "COA",
+      "name": "Costa",
+      "type": "VOR/DME",
+      "frequency": 110.05,
+      "channel": "37Y",
+      "coordinate": {"latitude": 51.3481, "longitude": 3.35528},
+      "elevationFt": 30.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-KOK-BE",
+      "ident": "KOK",
+      "name": "Koksijde",
+      "type": "VORTAC",
+      "frequency": 114.5,
+      "channel": "92X",
+      "coordinate": {"latitude": 51.0947, "longitude": 2.65167},
+      "elevationFt": 30.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-CIV-BE",
+      "ident": "CIV",
+      "name": "Chièvres",
+      "type": "VOR",
+      "frequency": 113.2,
+      "coordinate": {"latitude": 50.5739, "longitude": 3.83278},
+      "elevationFt": 221.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-SPI-BE",
+      "ident": "SPI",
+      "name": "Sprimont",
+      "type": "VOR/DME",
+      "frequency": 113.1,
+      "channel": "78X",
+      "coordinate": {"latitude": 50.5147, "longitude": 5.62333},
+      "elevationFt": 966.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-LNO-BE",
+      "ident": "LNO",
+      "name": "Olno",
+      "type": "VOR/DME",
+      "frequency": 112.8,
+      "channel": "75X",
+      "coordinate": {"latitude": 50.5858, "longitude": 5.7103},
+      "elevationFt": 811.0,
+      "country": "BE",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-navaid-DIK-LU",
+      "ident": "DIK",
+      "name": "Diekirch",
+      "type": "VOR/DME",
+      "frequency": 114.4,
+      "channel": "91X",
+      "coordinate": {"latitude": 49.8614, "longitude": 6.12972},
+      "elevationFt": 1109.0,
+      "country": "LU",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    }
+  ],
+  "airspaces": [
+    {
+      "id": "seed-airspace-EBBU-FIR",
+      "name": "Brussels FIR (approx.)",
+      "type": "FIR",
+      "airspaceClass": "G",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 195.0, "reference": "flightLevel"},
+      "polygons": [
+        [
+          {"latitude": 51.09, "longitude": 2.54},
+          {"latitude": 51.4, "longitude": 2.25},
+          {"latitude": 51.6, "longitude": 2.75},
+          {"latitude": 51.4, "longitude": 3.37},
+          {"latitude": 51.28, "longitude": 3.55},
+          {"latitude": 51.2, "longitude": 3.8},
+          {"latitude": 51.3, "longitude": 4.15},
+          {"latitude": 51.38, "longitude": 4.25},
+          {"latitude": 51.48, "longitude": 4.45},
+          {"latitude": 51.51, "longitude": 4.78},
+          {"latitude": 51.46, "longitude": 5.05},
+          {"latitude": 51.3, "longitude": 5.22},
+          {"latitude": 51.26, "longitude": 5.55},
+          {"latitude": 51.18, "longitude": 5.85},
+          {"latitude": 51.0, "longitude": 5.78},
+          {"latitude": 50.85, "longitude": 5.64},
+          {"latitude": 50.76, "longitude": 5.7},
+          {"latitude": 50.76, "longitude": 6.03},
+          {"latitude": 50.64, "longitude": 6.22},
+          {"latitude": 50.48, "longitude": 6.38},
+          {"latitude": 50.33, "longitude": 6.4},
+          {"latitude": 50.14, "longitude": 6.15},
+          {"latitude": 49.93, "longitude": 6.25},
+          {"latitude": 49.8, "longitude": 6.45},
+          {"latitude": 49.71, "longitude": 6.53},
+          {"latitude": 49.46, "longitude": 6.38},
+          {"latitude": 49.48, "longitude": 6.0},
+          {"latitude": 49.54, "longitude": 5.81},
+          {"latitude": 49.49, "longitude": 5.47},
+          {"latitude": 49.7, "longitude": 5.2},
+          {"latitude": 49.79, "longitude": 4.86},
+          {"latitude": 50.17, "longitude": 4.84},
+          {"latitude": 50.1, "longitude": 4.7},
+          {"latitude": 49.97, "longitude": 4.45},
+          {"latitude": 49.98, "longitude": 4.15},
+          {"latitude": 50.13, "longitude": 4.13},
+          {"latitude": 50.3, "longitude": 4.05},
+          {"latitude": 50.37, "longitude": 3.9},
+          {"latitude": 50.4, "longitude": 3.67},
+          {"latitude": 50.5, "longitude": 3.56},
+          {"latitude": 50.55, "longitude": 3.35},
+          {"latitude": 50.65, "longitude": 3.24},
+          {"latitude": 50.73, "longitude": 3.15},
+          {"latitude": 50.78, "longitude": 2.98},
+          {"latitude": 50.69, "longitude": 2.86},
+          {"latitude": 50.82, "longitude": 2.62},
+          {"latitude": 50.97, "longitude": 2.58},
+          {"latitude": 51.09, "longitude": 2.54}
+        ]
+      ],
+      "frequencies": [
+        {
+          "mhz": 126.9,
+          "type": "INFO",
+          "name": "Brussels Information",
+          "remarks": "Brussels FIC (FIS on request). Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Rough outline of the Brussels FIR (Belgium + Luxembourg + Belgian sea area). Class G is a placeholder only — the FIR contains controlled and special-use airspace. Upper limit not verified. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBBR-CTR",
+      "name": "Brussels CTR (approx.)",
+      "type": "CTR",
+      "airspaceClass": "C",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 2500.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.96802, "longitude": 4.4844},
+          {"latitude": 50.97965, "longitude": 4.52964},
+          {"latitude": 50.98964, "longitude": 4.62472},
+          {"latitude": 50.96455, "longitude": 4.70011},
+          {"latitude": 50.91142, "longitude": 4.6686},
+          {"latitude": 50.87285, "longitude": 4.60841},
+          {"latitude": 50.84396, "longitude": 4.5607},
+          {"latitude": 50.82645, "longitude": 4.4844},
+          {"latitude": 50.83316, "longitude": 4.40877},
+          {"latitude": 50.83785, "longitude": 4.26928},
+          {"latitude": 50.89184, "longitude": 4.31343},
+          {"latitude": 50.9186, "longitude": 4.38232},
+          {"latitude": 50.93564, "longitude": 4.41961},
+          {"latitude": 50.95423, "longitude": 4.44529},
+          {"latitude": 50.96802, "longitude": 4.4844}
+        ]
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.6,
+          "type": "TWR",
+          "name": "Brussels Tower",
+          "remarks": "Second tower frequency 120.775 also published; allocation per runway varies. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Outline drawn so that Grimbergen (EBGB), believed to lie outside the CTR, stays outside. Upper limit 2,500 ft AMSL is a placeholder. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBAW-CTR",
+      "name": "Antwerpen CTR (approx.)",
+      "type": "CTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 2000.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 51.2464, "longitude": 4.60407},
+          {"latitude": 51.24373, "longitude": 4.61487},
+          {"latitude": 51.24049, "longitude": 4.62525},
+          {"latitude": 51.23668, "longitude": 4.63514},
+          {"latitude": 51.23236, "longitude": 4.64446},
+          {"latitude": 51.22754, "longitude": 4.65314},
+          {"latitude": 51.22226, "longitude": 4.66111},
+          {"latitude": 51.21657, "longitude": 4.66832},
+          {"latitude": 51.2105, "longitude": 4.6747},
+          {"latitude": 51.20411, "longitude": 4.68022},
+          {"latitude": 51.19745, "longitude": 4.68483},
+          {"latitude": 51.19055, "longitude": 4.68849},
+          {"latitude": 51.18348, "longitude": 4.69117},
+          {"latitude": 51.1763, "longitude": 4.69287},
+          {"latitude": 51.16905, "longitude": 4.69355},
+          {"latitude": 51.16178, "longitude": 4.69323},
+          {"latitude": 51.15457, "longitude": 4.6919},
+          {"latitude": 51.14745, "longitude": 4.68957},
+          {"latitude": 51.14049, "longitude": 4.68626},
+          {"latitude": 51.13373, "longitude": 4.682},
+          {"latitude": 51.12724, "longitude": 4.67681},
+          {"latitude": 51.12105, "longitude": 4.67075},
+          {"latitude": 51.11521, "longitude": 4.66385},
+          {"latitude": 51.10978, "longitude": 4.65617},
+          {"latitude": 51.10478, "longitude": 4.64777},
+          {"latitude": 51.10027, "longitude": 4.63871},
+          {"latitude": 51.09626, "longitude": 4.62905},
+          {"latitude": 51.0928, "longitude": 4.61888},
+          {"latitude": 51.08991, "longitude": 4.60827},
+          {"latitude": 51.08761, "longitude": 4.5973},
+          {"latitude": 51.08592, "longitude": 4.58606},
+          {"latitude": 51.08485, "longitude": 4.57462},
+          {"latitude": 51.0844, "longitude": 4.56307},
+          {"latitude": 51.08459, "longitude": 4.55151},
+          {"latitude": 51.08541, "longitude": 4.54002},
+          {"latitude": 51.08686, "longitude": 4.52869},
+          {"latitude": 51.08892, "longitude": 4.51759},
+          {"latitude": 51.1323, "longitude": 4.31654},
+          {"latitude": 51.13496, "longitude": 4.30577},
+          {"latitude": 51.13819, "longitude": 4.2954},
+          {"latitude": 51.14198, "longitude": 4.28552},
+          {"latitude": 51.1463, "longitude": 4.27621},
+          {"latitude": 51.15111, "longitude": 4.26752},
+          {"latitude": 51.15637, "longitude": 4.25954},
+          {"latitude": 51.16205, "longitude": 4.25231},
+          {"latitude": 51.1681, "longitude": 4.24591},
+          {"latitude": 51.17448, "longitude": 4.24036},
+          {"latitude": 51.18114, "longitude": 4.23572},
+          {"latitude": 51.18802, "longitude": 4.23203},
+          {"latitude": 51.19508, "longitude": 4.2293},
+          {"latitude": 51.20227, "longitude": 4.22757},
+          {"latitude": 51.20952, "longitude": 4.22684},
+          {"latitude": 51.21678, "longitude": 4.22712},
+          {"latitude": 51.224, "longitude": 4.22841},
+          {"latitude": 51.23112, "longitude": 4.2307},
+          {"latitude": 51.23809, "longitude": 4.23398},
+          {"latitude": 51.24486, "longitude": 4.23822},
+          {"latitude": 51.25136, "longitude": 4.24338},
+          {"latitude": 51.25756, "longitude": 4.24943},
+          {"latitude": 51.26341, "longitude": 4.25632},
+          {"latitude": 51.26886, "longitude": 4.264},
+          {"latitude": 51.27386, "longitude": 4.27241},
+          {"latitude": 51.27839, "longitude": 4.2815},
+          {"latitude": 51.28241, "longitude": 4.29117},
+          {"latitude": 51.28588, "longitude": 4.30138},
+          {"latitude": 51.28878, "longitude": 4.31203},
+          {"latitude": 51.29109, "longitude": 4.32304},
+          {"latitude": 51.29279, "longitude": 4.33434},
+          {"latitude": 51.29387, "longitude": 4.34583},
+          {"latitude": 51.29431, "longitude": 4.35742},
+          {"latitude": 51.29412, "longitude": 4.36904},
+          {"latitude": 51.2933, "longitude": 4.38058},
+          {"latitude": 51.29185, "longitude": 4.39196},
+          {"latitude": 51.28978, "longitude": 4.4031},
+          {"latitude": 51.2464, "longitude": 4.60407}
+        ]
+      ],
+      "frequencies": [
+        {
+          "mhz": 135.205,
+          "type": "TWR",
+          "name": "Antwerpen Tower",
+          "remarks": "Older listings: 119.700 / 135.200. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Approximated as a runway-aligned capsule (18 x 10 NM). Upper limit 2,000 ft AMSL is a placeholder. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBCI-CTR",
+      "name": "Charleroi CTR (approx.)",
+      "type": "CTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 2500.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.5706, "longitude": 4.51603},
+          {"latitude": 50.57338, "longitude": 4.5266},
+          {"latitude": 50.57557, "longitude": 4.5375},
+          {"latitude": 50.57714, "longitude": 4.54867},
+          {"latitude": 50.57809, "longitude": 4.56001},
+          {"latitude": 50.57841, "longitude": 4.57144},
+          {"latitude": 50.57809, "longitude": 4.58287},
+          {"latitude": 50.57714, "longitude": 4.59422},
+          {"latitude": 50.57557, "longitude": 4.60538},
+          {"latitude": 50.57338, "longitude": 4.61629},
+          {"latitude": 50.5706, "longitude": 4.62686},
+          {"latitude": 50.56724, "longitude": 4.637},
+          {"latitude": 50.56333, "longitude": 4.64664},
+          {"latitude": 50.5589, "longitude": 4.6557},
+          {"latitude": 50.55398, "longitude": 4.66413},
+          {"latitude": 50.54862, "longitude": 4.67184},
+          {"latitude": 50.54285, "longitude": 4.67879},
+          {"latitude": 50.53672, "longitude": 4.68491},
+          {"latitude": 50.53027, "longitude": 4.69018},
+          {"latitude": 50.52355, "longitude": 4.69453},
+          {"latitude": 50.51662, "longitude": 4.69795},
+          {"latitude": 50.50952, "longitude": 4.7004},
+          {"latitude": 50.50232, "longitude": 4.70188},
+          {"latitude": 50.49506, "longitude": 4.70235},
+          {"latitude": 50.4878, "longitude": 4.70183},
+          {"latitude": 50.4806, "longitude": 4.70032},
+          {"latitude": 50.47351, "longitude": 4.69783},
+          {"latitude": 50.46659, "longitude": 4.69438},
+          {"latitude": 50.45988, "longitude": 4.69},
+          {"latitude": 50.45344, "longitude": 4.68471},
+          {"latitude": 50.44732, "longitude": 4.67857},
+          {"latitude": 50.44156, "longitude": 4.67161},
+          {"latitude": 50.43621, "longitude": 4.6639},
+          {"latitude": 50.43131, "longitude": 4.65548},
+          {"latitude": 50.42689, "longitude": 4.64642},
+          {"latitude": 50.423, "longitude": 4.6368},
+          {"latitude": 50.41965, "longitude": 4.62668},
+          {"latitude": 50.34926, "longitude": 4.38949},
+          {"latitude": 50.34648, "longitude": 4.37897},
+          {"latitude": 50.3443, "longitude": 4.36811},
+          {"latitude": 50.34273, "longitude": 4.35699},
+          {"latitude": 50.34178, "longitude": 4.3457},
+          {"latitude": 50.34147, "longitude": 4.33433},
+          {"latitude": 50.34178, "longitude": 4.32296},
+          {"latitude": 50.34273, "longitude": 4.31167},
+          {"latitude": 50.3443, "longitude": 4.30056},
+          {"latitude": 50.34648, "longitude": 4.2897},
+          {"latitude": 50.34926, "longitude": 4.27918},
+          {"latitude": 50.35261, "longitude": 4.26907},
+          {"latitude": 50.3565, "longitude": 4.25947},
+          {"latitude": 50.36092, "longitude": 4.25042},
+          {"latitude": 50.36582, "longitude": 4.24202},
+          {"latitude": 50.37117, "longitude": 4.23431},
+          {"latitude": 50.37693, "longitude": 4.22737},
+          {"latitude": 50.38305, "longitude": 4.22123},
+          {"latitude": 50.38949, "longitude": 4.21595},
+          {"latitude": 50.3962, "longitude": 4.21157},
+          {"latitude": 50.40312, "longitude": 4.20813},
+          {"latitude": 50.41021, "longitude": 4.20564},
+          {"latitude": 50.41741, "longitude": 4.20414},
+          {"latitude": 50.42467, "longitude": 4.20362},
+          {"latitude": 50.43193, "longitude": 4.2041},
+          {"latitude": 50.43914, "longitude": 4.20556},
+          {"latitude": 50.44623, "longitude": 4.20801},
+          {"latitude": 50.45316, "longitude": 4.21143},
+          {"latitude": 50.45988, "longitude": 4.21578},
+          {"latitude": 50.46633, "longitude": 4.22103},
+          {"latitude": 50.47246, "longitude": 4.22715},
+          {"latitude": 50.47823, "longitude": 4.23409},
+          {"latitude": 50.48359, "longitude": 4.24179},
+          {"latitude": 50.48851, "longitude": 4.2502},
+          {"latitude": 50.49294, "longitude": 4.25925},
+          {"latitude": 50.49685, "longitude": 4.26888},
+          {"latitude": 50.50021, "longitude": 4.279},
+          {"latitude": 50.5706, "longitude": 4.51603}
+        ]
+      ],
+      "frequencies": [
+        {
+          "mhz": 121.3,
+          "type": "TWR",
+          "name": "Charleroi Tower",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Approximated as a runway-aligned capsule (20 x 10 NM). Upper limit 2,500 ft AMSL is a placeholder. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBLG-CTR",
+      "name": "Liège CTR (approx.)",
+      "type": "CTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 2500.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.75474, "longitude": 5.43325},
+          {"latitude": 50.75992, "longitude": 5.44129},
+          {"latitude": 50.76465, "longitude": 5.45002},
+          {"latitude": 50.76887, "longitude": 5.45936},
+          {"latitude": 50.77257, "longitude": 5.46925},
+          {"latitude": 50.7757, "longitude": 5.47962},
+          {"latitude": 50.77825, "longitude": 5.49038},
+          {"latitude": 50.78019, "longitude": 5.50145},
+          {"latitude": 50.78152, "longitude": 5.51275},
+          {"latitude": 50.78222, "longitude": 5.52418},
+          {"latitude": 50.78228, "longitude": 5.53567},
+          {"latitude": 50.78171, "longitude": 5.54713},
+          {"latitude": 50.78051, "longitude": 5.55846},
+          {"latitude": 50.77869, "longitude": 5.56958},
+          {"latitude": 50.77626, "longitude": 5.58041},
+          {"latitude": 50.77324, "longitude": 5.59086},
+          {"latitude": 50.76966, "longitude": 5.60085},
+          {"latitude": 50.76554, "longitude": 5.61031},
+          {"latitude": 50.76091, "longitude": 5.61917},
+          {"latitude": 50.75581, "longitude": 5.62735},
+          {"latitude": 50.75028, "longitude": 5.63479},
+          {"latitude": 50.74436, "longitude": 5.64145},
+          {"latitude": 50.73809, "longitude": 5.64726},
+          {"latitude": 50.73153, "longitude": 5.65219},
+          {"latitude": 50.72472, "longitude": 5.65619},
+          {"latitude": 50.71772, "longitude": 5.65923},
+          {"latitude": 50.71057, "longitude": 5.66131},
+          {"latitude": 50.70334, "longitude": 5.66239},
+          {"latitude": 50.69607, "longitude": 5.66246},
+          {"latitude": 50.68883, "longitude": 5.66154},
+          {"latitude": 50.68167, "longitude": 5.65963},
+          {"latitude": 50.67464, "longitude": 5.65674},
+          {"latitude": 50.66779, "longitude": 5.6529},
+          {"latitude": 50.66119, "longitude": 5.64813},
+          {"latitude": 50.65487, "longitude": 5.64247},
+          {"latitude": 50.64889, "longitude": 5.63597},
+          {"latitude": 50.64329, "longitude": 5.62867},
+          {"latitude": 50.51952, "longitude": 5.45269},
+          {"latitude": 50.51434, "longitude": 5.44467},
+          {"latitude": 50.50963, "longitude": 5.43598},
+          {"latitude": 50.50542, "longitude": 5.42667},
+          {"latitude": 50.50173, "longitude": 5.41682},
+          {"latitude": 50.49861, "longitude": 5.40651},
+          {"latitude": 50.49607, "longitude": 5.39581},
+          {"latitude": 50.49413, "longitude": 5.3848},
+          {"latitude": 50.49281, "longitude": 5.37357},
+          {"latitude": 50.49212, "longitude": 5.36221},
+          {"latitude": 50.49205, "longitude": 5.35079},
+          {"latitude": 50.49262, "longitude": 5.3394},
+          {"latitude": 50.49382, "longitude": 5.32814},
+          {"latitude": 50.49564, "longitude": 5.31708},
+          {"latitude": 50.49806, "longitude": 5.30631},
+          {"latitude": 50.50106, "longitude": 5.29592},
+          {"latitude": 50.50464, "longitude": 5.28597},
+          {"latitude": 50.50875, "longitude": 5.27655},
+          {"latitude": 50.51336, "longitude": 5.26773},
+          {"latitude": 50.51845, "longitude": 5.25957},
+          {"latitude": 50.52396, "longitude": 5.25213},
+          {"latitude": 50.52987, "longitude": 5.24549},
+          {"latitude": 50.53613, "longitude": 5.23967},
+          {"latitude": 50.54268, "longitude": 5.23473},
+          {"latitude": 50.54948, "longitude": 5.23071},
+          {"latitude": 50.55648, "longitude": 5.22764},
+          {"latitude": 50.56362, "longitude": 5.22553},
+          {"latitude": 50.57085, "longitude": 5.22442},
+          {"latitude": 50.57811, "longitude": 5.2243},
+          {"latitude": 50.58536, "longitude": 5.22517},
+          {"latitude": 50.59252, "longitude": 5.22704},
+          {"latitude": 50.59956, "longitude": 5.22989},
+          {"latitude": 50.60641, "longitude": 5.23369},
+          {"latitude": 50.61303, "longitude": 5.23842},
+          {"latitude": 50.61936, "longitude": 5.24405},
+          {"latitude": 50.62535, "longitude": 5.25052},
+          {"latitude": 50.63096, "longitude": 5.25779},
+          {"latitude": 50.75474, "longitude": 5.43325}
+        ]
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.13,
+          "type": "TWR",
+          "name": "Liège Tower",
+          "remarks": "Sources also list 118.125 / 129.250. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Approximated as a runway-aligned capsule (20 x 10 NM). Upper limit 2,500 ft AMSL is a placeholder. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBOS-CTR",
+      "name": "Oostende CTR (approx.)",
+      "type": "CTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 2000.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 51.2976, "longitude": 2.96455},
+          {"latitude": 51.2988, "longitude": 2.97601},
+          {"latitude": 51.29937, "longitude": 2.9876},
+          {"latitude": 51.2993, "longitude": 2.99921},
+          {"latitude": 51.29861, "longitude": 3.01078},
+          {"latitude": 51.29728, "longitude": 3.0222},
+          {"latitude": 51.29534, "longitude": 3.0334},
+          {"latitude": 51.29279, "longitude": 3.04428},
+          {"latitude": 51.28965, "longitude": 3.05476},
+          {"latitude": 51.28596, "longitude": 3.06476},
+          {"latitude": 51.28174, "longitude": 3.07421},
+          {"latitude": 51.27701, "longitude": 3.08303},
+          {"latitude": 51.27182, "longitude": 3.09116},
+          {"latitude": 51.26621, "longitude": 3.09854},
+          {"latitude": 51.26022, "longitude": 3.1051},
+          {"latitude": 51.25389, "longitude": 3.1108},
+          {"latitude": 51.24727, "longitude": 3.1156},
+          {"latitude": 51.24042, "longitude": 3.11945},
+          {"latitude": 51.23338, "longitude": 3.12234},
+          {"latitude": 51.22622, "longitude": 3.12423},
+          {"latitude": 51.21897, "longitude": 3.12512},
+          {"latitude": 51.21171, "longitude": 3.125},
+          {"latitude": 51.20448, "longitude": 3.12387},
+          {"latitude": 51.19734, "longitude": 3.12173},
+          {"latitude": 51.19034, "longitude": 3.11861},
+          {"latitude": 51.18354, "longitude": 3.11454},
+          {"latitude": 51.17699, "longitude": 3.10953},
+          {"latitude": 51.17073, "longitude": 3.10363},
+          {"latitude": 51.16483, "longitude": 3.09689},
+          {"latitude": 51.15931, "longitude": 3.08936},
+          {"latitude": 51.15422, "longitude": 3.08108},
+          {"latitude": 51.14961, "longitude": 3.07214},
+          {"latitude": 51.1455, "longitude": 3.06259},
+          {"latitude": 51.14193, "longitude": 3.0525},
+          {"latitude": 51.13892, "longitude": 3.04196},
+          {"latitude": 51.1365, "longitude": 3.03105},
+          {"latitude": 51.13468, "longitude": 3.01984},
+          {"latitude": 51.10005, "longitude": 2.75983},
+          {"latitude": 51.09886, "longitude": 2.74842},
+          {"latitude": 51.09829, "longitude": 2.73688},
+          {"latitude": 51.09835, "longitude": 2.72531},
+          {"latitude": 51.09905, "longitude": 2.7138},
+          {"latitude": 51.10037, "longitude": 2.70242},
+          {"latitude": 51.10231, "longitude": 2.69127},
+          {"latitude": 51.10485, "longitude": 2.68043},
+          {"latitude": 51.10797, "longitude": 2.66998},
+          {"latitude": 51.11165, "longitude": 2.66001},
+          {"latitude": 51.11586, "longitude": 2.65058},
+          {"latitude": 51.12057, "longitude": 2.64177},
+          {"latitude": 51.12575, "longitude": 2.63365},
+          {"latitude": 51.13135, "longitude": 2.62627},
+          {"latitude": 51.13733, "longitude": 2.6197},
+          {"latitude": 51.14365, "longitude": 2.61398},
+          {"latitude": 51.15025, "longitude": 2.60916},
+          {"latitude": 51.1571, "longitude": 2.60528},
+          {"latitude": 51.16413, "longitude": 2.60236},
+          {"latitude": 51.17129, "longitude": 2.60042},
+          {"latitude": 51.17853, "longitude": 2.59949},
+          {"latitude": 51.1858, "longitude": 2.59957},
+          {"latitude": 51.19303, "longitude": 2.60066},
+          {"latitude": 51.20018, "longitude": 2.60276},
+          {"latitude": 51.20718, "longitude": 2.60584},
+          {"latitude": 51.21399, "longitude": 2.60988},
+          {"latitude": 51.22055, "longitude": 2.61486},
+          {"latitude": 51.22682, "longitude": 2.62073},
+          {"latitude": 51.23274, "longitude": 2.62745},
+          {"latitude": 51.23827, "longitude": 2.63497},
+          {"latitude": 51.24337, "longitude": 2.64324},
+          {"latitude": 51.24799, "longitude": 2.65219},
+          {"latitude": 51.25212, "longitude": 2.66175},
+          {"latitude": 51.2557, "longitude": 2.67184},
+          {"latitude": 51.25872, "longitude": 2.6824},
+          {"latitude": 51.26115, "longitude": 2.69335},
+          {"latitude": 51.26297, "longitude": 2.70458},
+          {"latitude": 51.2976, "longitude": 2.96455}
+        ]
+      ],
+      "frequencies": [
+        {
+          "mhz": 118.175,
+          "type": "TWR",
+          "name": "Oostende Tower",
+          "remarks": "Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Approximated as a runway-aligned capsule (20 x 10 NM). Upper limit 2,000 ft AMSL is a placeholder. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBKT-ATZ",
+      "name": "Kortrijk ATZ (approx.)",
+      "type": "ATZ",
+      "airspaceClass": "G",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 2000.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.85944, "longitude": 3.2047},
+          {"latitude": 50.85928, "longitude": 3.21045},
+          {"latitude": 50.85881, "longitude": 3.21615},
+          {"latitude": 50.85802, "longitude": 3.22177},
+          {"latitude": 50.85693, "longitude": 3.22726},
+          {"latitude": 50.85553, "longitude": 3.23258},
+          {"latitude": 50.85386, "longitude": 3.23768},
+          {"latitude": 50.8519, "longitude": 3.24253},
+          {"latitude": 50.84969, "longitude": 3.24709},
+          {"latitude": 50.84723, "longitude": 3.25133},
+          {"latitude": 50.84455, "longitude": 3.25522},
+          {"latitude": 50.84167, "longitude": 3.25871},
+          {"latitude": 50.83861, "longitude": 3.2618},
+          {"latitude": 50.83538, "longitude": 3.26445},
+          {"latitude": 50.83202, "longitude": 3.26665},
+          {"latitude": 50.82856, "longitude": 3.26837},
+          {"latitude": 50.82501, "longitude": 3.26961},
+          {"latitude": 50.82141, "longitude": 3.27036},
+          {"latitude": 50.81778, "longitude": 3.27061},
+          {"latitude": 50.81415, "longitude": 3.27035},
+          {"latitude": 50.81055, "longitude": 3.26959},
+          {"latitude": 50.80701, "longitude": 3.26835},
+          {"latitude": 50.80354, "longitude": 3.26661},
+          {"latitude": 50.80019, "longitude": 3.26441},
+          {"latitude": 50.79697, "longitude": 3.26175},
+          {"latitude": 50.7939, "longitude": 3.25866},
+          {"latitude": 50.79102, "longitude": 3.25516},
+          {"latitude": 50.78835, "longitude": 3.25127},
+          {"latitude": 50.7859, "longitude": 3.24703},
+          {"latitude": 50.78369, "longitude": 3.24247},
+          {"latitude": 50.78174, "longitude": 3.23763},
+          {"latitude": 50.78006, "longitude": 3.23253},
+          {"latitude": 50.77867, "longitude": 3.22722},
+          {"latitude": 50.77758, "longitude": 3.22174},
+          {"latitude": 50.77679, "longitude": 3.21613},
+          {"latitude": 50.77632, "longitude": 3.21044},
+          {"latitude": 50.77616, "longitude": 3.2047},
+          {"latitude": 50.77632, "longitude": 3.19896},
+          {"latitude": 50.77679, "longitude": 3.19327},
+          {"latitude": 50.77758, "longitude": 3.18766},
+          {"latitude": 50.77867, "longitude": 3.18218},
+          {"latitude": 50.78006, "longitude": 3.17687},
+          {"latitude": 50.78174, "longitude": 3.17177},
+          {"latitude": 50.78369, "longitude": 3.16693},
+          {"latitude": 50.7859, "longitude": 3.16237},
+          {"latitude": 50.78835, "longitude": 3.15813},
+          {"latitude": 50.79102, "longitude": 3.15424},
+          {"latitude": 50.7939, "longitude": 3.15074},
+          {"latitude": 50.79697, "longitude": 3.14765},
+          {"latitude": 50.80019, "longitude": 3.14499},
+          {"latitude": 50.80354, "longitude": 3.14279},
+          {"latitude": 50.80701, "longitude": 3.14105},
+          {"latitude": 50.81055, "longitude": 3.13981},
+          {"latitude": 50.81415, "longitude": 3.13905},
+          {"latitude": 50.81778, "longitude": 3.13879},
+          {"latitude": 50.82141, "longitude": 3.13904},
+          {"latitude": 50.82501, "longitude": 3.13979},
+          {"latitude": 50.82856, "longitude": 3.14103},
+          {"latitude": 50.83202, "longitude": 3.14275},
+          {"latitude": 50.83538, "longitude": 3.14495},
+          {"latitude": 50.83861, "longitude": 3.1476},
+          {"latitude": 50.84167, "longitude": 3.15069},
+          {"latitude": 50.84455, "longitude": 3.15418},
+          {"latitude": 50.84723, "longitude": 3.15807},
+          {"latitude": 50.84969, "longitude": 3.16231},
+          {"latitude": 50.8519, "longitude": 3.16687},
+          {"latitude": 50.85386, "longitude": 3.17172},
+          {"latitude": 50.85553, "longitude": 3.17682},
+          {"latitude": 50.85693, "longitude": 3.18214},
+          {"latitude": 50.85802, "longitude": 3.18763},
+          {"latitude": 50.85881, "longitude": 3.19325},
+          {"latitude": 50.85928, "longitude": 3.19895},
+          {"latitude": 50.85944, "longitude": 3.2047}
+        ]
+      ],
+      "frequencies": [
+        {
+          "mhz": 120.255,
+          "type": "AFIS",
+          "name": "Kortrijk Information",
+          "remarks": "AFIS (no ATC) since late 2017. Seed value — verify on the current VAC/AIP before use."
+        }
+      ],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Kortrijk-Wevelgem has AFIS (no ATC); the type, size and limits of its surrounding airspace are unverified (it may be published as an ATZ/RMZ or a larger zone). Moorsele (EBMO) lies just outside. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBBE-MCTR",
+      "name": "Beauvechain CTR (approx.)",
+      "type": "MCTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3000.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.84108, "longitude": 4.7669},
+          {"latitude": 50.84076, "longitude": 4.77839},
+          {"latitude": 50.83981, "longitude": 4.7898},
+          {"latitude": 50.83823, "longitude": 4.80103},
+          {"latitude": 50.83605, "longitude": 4.812},
+          {"latitude": 50.83326, "longitude": 4.82262},
+          {"latitude": 50.8299, "longitude": 4.83282},
+          {"latitude": 50.82599, "longitude": 4.84252},
+          {"latitude": 50.82156, "longitude": 4.85163},
+          {"latitude": 50.81665, "longitude": 4.8601},
+          {"latitude": 50.81129, "longitude": 4.86786},
+          {"latitude": 50.80552, "longitude": 4.87485},
+          {"latitude": 50.79938, "longitude": 4.88101},
+          {"latitude": 50.79293, "longitude": 4.8863},
+          {"latitude": 50.78622, "longitude": 4.89068},
+          {"latitude": 50.77928, "longitude": 4.89412},
+          {"latitude": 50.77219, "longitude": 4.89658},
+          {"latitude": 50.76498, "longitude": 4.89806},
+          {"latitude": 50.75773, "longitude": 4.89854},
+          {"latitude": 50.75047, "longitude": 4.89802},
+          {"latitude": 50.74327, "longitude": 4.8965},
+          {"latitude": 50.73618, "longitude": 4.894},
+          {"latitude": 50.72925, "longitude": 4.89053},
+          {"latitude": 50.72254, "longitude": 4.88612},
+          {"latitude": 50.71611, "longitude": 4.8808},
+          {"latitude": 50.70998, "longitude": 4.87463},
+          {"latitude": 50.70423, "longitude": 4.86763},
+          {"latitude": 50.69888, "longitude": 4.85987},
+          {"latitude": 50.69398, "longitude": 4.8514},
+          {"latitude": 50.68956, "longitude": 4.8423},
+          {"latitude": 50.68566, "longitude": 4.83262},
+          {"latitude": 50.68231, "longitude": 4.82244},
+          {"latitude": 50.67954, "longitude": 4.81185},
+          {"latitude": 50.67736, "longitude": 4.80091},
+          {"latitude": 50.67579, "longitude": 4.78972},
+          {"latitude": 50.67484, "longitude": 4.77835},
+          {"latitude": 50.67452, "longitude": 4.7669},
+          {"latitude": 50.67484, "longitude": 4.75545},
+          {"latitude": 50.67579, "longitude": 4.74408},
+          {"latitude": 50.67736, "longitude": 4.73289},
+          {"latitude": 50.67954, "longitude": 4.72195},
+          {"latitude": 50.68231, "longitude": 4.71136},
+          {"latitude": 50.68566, "longitude": 4.70118},
+          {"latitude": 50.68956, "longitude": 4.6915},
+          {"latitude": 50.69398, "longitude": 4.6824},
+          {"latitude": 50.69888, "longitude": 4.67393},
+          {"latitude": 50.70423, "longitude": 4.66617},
+          {"latitude": 50.70998, "longitude": 4.65917},
+          {"latitude": 50.71611, "longitude": 4.653},
+          {"latitude": 50.72254, "longitude": 4.64768},
+          {"latitude": 50.72925, "longitude": 4.64327},
+          {"latitude": 50.73618, "longitude": 4.6398},
+          {"latitude": 50.74327, "longitude": 4.6373},
+          {"latitude": 50.75047, "longitude": 4.63578},
+          {"latitude": 50.75773, "longitude": 4.63526},
+          {"latitude": 50.76498, "longitude": 4.63574},
+          {"latitude": 50.77219, "longitude": 4.63722},
+          {"latitude": 50.77928, "longitude": 4.63968},
+          {"latitude": 50.78622, "longitude": 4.64312},
+          {"latitude": 50.79293, "longitude": 4.6475},
+          {"latitude": 50.79938, "longitude": 4.65279},
+          {"latitude": 50.80552, "longitude": 4.65895},
+          {"latitude": 50.81129, "longitude": 4.66594},
+          {"latitude": 50.81665, "longitude": 4.6737},
+          {"latitude": 50.82156, "longitude": 4.68217},
+          {"latitude": 50.82599, "longitude": 4.69128},
+          {"latitude": 50.8299, "longitude": 4.70098},
+          {"latitude": 50.83326, "longitude": 4.71118},
+          {"latitude": 50.83605, "longitude": 4.7218},
+          {"latitude": 50.83823, "longitude": 4.73277},
+          {"latitude": 50.83981, "longitude": 4.744},
+          {"latitude": 50.84076, "longitude": 4.75541},
+          {"latitude": 50.84108, "longitude": 4.7669}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "militaryHours",
+        "schedule": "Active during military operating hours (MIL ON) — typically weekdays; check AUP/UUP, NOTAM and Brussels Information. Outside those hours the airspace reverts to its underlying class."
+      },
+      "country": "BE",
+      "remarks": "Military CTR, approximated as a 5 NM circle, class D, GND–3,000 ft AMSL (the published Kleine-Brogel CTR 2 uses these limits; other MIL CTRs are unverified). Contact the military ATC unit published in the AIP before entering while active. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBFS-MCTR",
+      "name": "Florennes CTR (approx.)",
+      "type": "MCTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3000.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.32658, "longitude": 4.6458},
+          {"latitude": 50.32626, "longitude": 4.65717},
+          {"latitude": 50.32531, "longitude": 4.66845},
+          {"latitude": 50.32373, "longitude": 4.67956},
+          {"latitude": 50.32155, "longitude": 4.69041},
+          {"latitude": 50.31876, "longitude": 4.70092},
+          {"latitude": 50.3154, "longitude": 4.71101},
+          {"latitude": 50.31149, "longitude": 4.7206},
+          {"latitude": 50.30706, "longitude": 4.72961},
+          {"latitude": 50.30215, "longitude": 4.73799},
+          {"latitude": 50.29679, "longitude": 4.74566},
+          {"latitude": 50.29102, "longitude": 4.75257},
+          {"latitude": 50.28488, "longitude": 4.75867},
+          {"latitude": 50.27843, "longitude": 4.7639},
+          {"latitude": 50.27172, "longitude": 4.76824},
+          {"latitude": 50.26479, "longitude": 4.77164},
+          {"latitude": 50.25769, "longitude": 4.77408},
+          {"latitude": 50.25049, "longitude": 4.77554},
+          {"latitude": 50.24323, "longitude": 4.77602},
+          {"latitude": 50.23597, "longitude": 4.7755},
+          {"latitude": 50.22877, "longitude": 4.774},
+          {"latitude": 50.22168, "longitude": 4.77152},
+          {"latitude": 50.21475, "longitude": 4.76809},
+          {"latitude": 50.20805, "longitude": 4.76373},
+          {"latitude": 50.20161, "longitude": 4.75847},
+          {"latitude": 50.19549, "longitude": 4.75236},
+          {"latitude": 50.18973, "longitude": 4.74544},
+          {"latitude": 50.18438, "longitude": 4.73776},
+          {"latitude": 50.17948, "longitude": 4.72939},
+          {"latitude": 50.17506, "longitude": 4.72038},
+          {"latitude": 50.17116, "longitude": 4.71081},
+          {"latitude": 50.16781, "longitude": 4.70074},
+          {"latitude": 50.16504, "longitude": 4.69026},
+          {"latitude": 50.16286, "longitude": 4.67945},
+          {"latitude": 50.16129, "longitude": 4.66837},
+          {"latitude": 50.16034, "longitude": 4.65713},
+          {"latitude": 50.16002, "longitude": 4.6458},
+          {"latitude": 50.16034, "longitude": 4.63447},
+          {"latitude": 50.16129, "longitude": 4.62323},
+          {"latitude": 50.16286, "longitude": 4.61215},
+          {"latitude": 50.16504, "longitude": 4.60134},
+          {"latitude": 50.16781, "longitude": 4.59086},
+          {"latitude": 50.17116, "longitude": 4.58079},
+          {"latitude": 50.17506, "longitude": 4.57122},
+          {"latitude": 50.17948, "longitude": 4.56221},
+          {"latitude": 50.18438, "longitude": 4.55384},
+          {"latitude": 50.18973, "longitude": 4.54616},
+          {"latitude": 50.19549, "longitude": 4.53924},
+          {"latitude": 50.20161, "longitude": 4.53313},
+          {"latitude": 50.20805, "longitude": 4.52787},
+          {"latitude": 50.21475, "longitude": 4.52351},
+          {"latitude": 50.22168, "longitude": 4.52008},
+          {"latitude": 50.22877, "longitude": 4.5176},
+          {"latitude": 50.23597, "longitude": 4.5161},
+          {"latitude": 50.24323, "longitude": 4.51558},
+          {"latitude": 50.25049, "longitude": 4.51606},
+          {"latitude": 50.25769, "longitude": 4.51752},
+          {"latitude": 50.26479, "longitude": 4.51996},
+          {"latitude": 50.27172, "longitude": 4.52336},
+          {"latitude": 50.27843, "longitude": 4.5277},
+          {"latitude": 50.28488, "longitude": 4.53293},
+          {"latitude": 50.29102, "longitude": 4.53903},
+          {"latitude": 50.29679, "longitude": 4.54594},
+          {"latitude": 50.30215, "longitude": 4.55361},
+          {"latitude": 50.30706, "longitude": 4.56199},
+          {"latitude": 50.31149, "longitude": 4.571},
+          {"latitude": 50.3154, "longitude": 4.58059},
+          {"latitude": 50.31876, "longitude": 4.59068},
+          {"latitude": 50.32155, "longitude": 4.60119},
+          {"latitude": 50.32373, "longitude": 4.61204},
+          {"latitude": 50.32531, "longitude": 4.62315},
+          {"latitude": 50.32626, "longitude": 4.63443},
+          {"latitude": 50.32658, "longitude": 4.6458}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "militaryHours",
+        "schedule": "Active during military operating hours (MIL ON) — typically weekdays; check AUP/UUP, NOTAM and Brussels Information. Outside those hours the airspace reverts to its underlying class."
+      },
+      "country": "BE",
+      "remarks": "Military CTR, approximated as a 5 NM circle, class D, GND–3,000 ft AMSL (the published Kleine-Brogel CTR 2 uses these limits; other MIL CTRs are unverified). Contact the military ATC unit published in the AIP before entering while active. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBBL-MCTR",
+      "name": "Kleine-Brogel CTR (approx.)",
+      "type": "MCTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3000.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 51.25158, "longitude": 5.4694},
+          {"latitude": 51.25126, "longitude": 5.481},
+          {"latitude": 51.25031, "longitude": 5.4925},
+          {"latitude": 51.24873, "longitude": 5.50383},
+          {"latitude": 51.24655, "longitude": 5.5149},
+          {"latitude": 51.24376, "longitude": 5.52562},
+          {"latitude": 51.2404, "longitude": 5.53591},
+          {"latitude": 51.23649, "longitude": 5.54569},
+          {"latitude": 51.23206, "longitude": 5.55489},
+          {"latitude": 51.22715, "longitude": 5.56343},
+          {"latitude": 51.22179, "longitude": 5.57126},
+          {"latitude": 51.21602, "longitude": 5.57831},
+          {"latitude": 51.20988, "longitude": 5.58452},
+          {"latitude": 51.20343, "longitude": 5.58986},
+          {"latitude": 51.19672, "longitude": 5.59428},
+          {"latitude": 51.18978, "longitude": 5.59775},
+          {"latitude": 51.18269, "longitude": 5.60023},
+          {"latitude": 51.17548, "longitude": 5.60173},
+          {"latitude": 51.16822, "longitude": 5.60221},
+          {"latitude": 51.16097, "longitude": 5.60168},
+          {"latitude": 51.15377, "longitude": 5.60015},
+          {"latitude": 51.14668, "longitude": 5.59763},
+          {"latitude": 51.13975, "longitude": 5.59412},
+          {"latitude": 51.13304, "longitude": 5.58968},
+          {"latitude": 51.12661, "longitude": 5.58431},
+          {"latitude": 51.12048, "longitude": 5.57808},
+          {"latitude": 51.11473, "longitude": 5.57102},
+          {"latitude": 51.10938, "longitude": 5.56319},
+          {"latitude": 51.10448, "longitude": 5.55465},
+          {"latitude": 51.10006, "longitude": 5.54546},
+          {"latitude": 51.09616, "longitude": 5.5357},
+          {"latitude": 51.09281, "longitude": 5.52544},
+          {"latitude": 51.09004, "longitude": 5.51475},
+          {"latitude": 51.08786, "longitude": 5.50371},
+          {"latitude": 51.08629, "longitude": 5.49242},
+          {"latitude": 51.08534, "longitude": 5.48095},
+          {"latitude": 51.08502, "longitude": 5.4694},
+          {"latitude": 51.08534, "longitude": 5.45785},
+          {"latitude": 51.08629, "longitude": 5.44638},
+          {"latitude": 51.08786, "longitude": 5.43509},
+          {"latitude": 51.09004, "longitude": 5.42405},
+          {"latitude": 51.09281, "longitude": 5.41336},
+          {"latitude": 51.09616, "longitude": 5.4031},
+          {"latitude": 51.10006, "longitude": 5.39334},
+          {"latitude": 51.10448, "longitude": 5.38415},
+          {"latitude": 51.10938, "longitude": 5.37561},
+          {"latitude": 51.11473, "longitude": 5.36778},
+          {"latitude": 51.12048, "longitude": 5.36072},
+          {"latitude": 51.12661, "longitude": 5.35449},
+          {"latitude": 51.13304, "longitude": 5.34912},
+          {"latitude": 51.13975, "longitude": 5.34468},
+          {"latitude": 51.14668, "longitude": 5.34117},
+          {"latitude": 51.15377, "longitude": 5.33865},
+          {"latitude": 51.16097, "longitude": 5.33712},
+          {"latitude": 51.16822, "longitude": 5.33659},
+          {"latitude": 51.17548, "longitude": 5.33707},
+          {"latitude": 51.18269, "longitude": 5.33857},
+          {"latitude": 51.18978, "longitude": 5.34105},
+          {"latitude": 51.19672, "longitude": 5.34452},
+          {"latitude": 51.20343, "longitude": 5.34894},
+          {"latitude": 51.20988, "longitude": 5.35428},
+          {"latitude": 51.21602, "longitude": 5.36049},
+          {"latitude": 51.22179, "longitude": 5.36754},
+          {"latitude": 51.22715, "longitude": 5.37537},
+          {"latitude": 51.23206, "longitude": 5.38391},
+          {"latitude": 51.23649, "longitude": 5.39311},
+          {"latitude": 51.2404, "longitude": 5.40289},
+          {"latitude": 51.24376, "longitude": 5.41318},
+          {"latitude": 51.24655, "longitude": 5.4239},
+          {"latitude": 51.24873, "longitude": 5.43497},
+          {"latitude": 51.25031, "longitude": 5.4463},
+          {"latitude": 51.25126, "longitude": 5.4578},
+          {"latitude": 51.25158, "longitude": 5.4694}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "militaryHours",
+        "schedule": "Active during military operating hours (MIL ON) — typically weekdays; check AUP/UUP, NOTAM and Brussels Information. Outside those hours the airspace reverts to its underlying class."
+      },
+      "country": "BE",
+      "remarks": "Military CTR, approximated as a 5 NM circle, class D, GND–3,000 ft AMSL (the published Kleine-Brogel CTR 2 uses these limits; other MIL CTRs are unverified). Contact the military ATC unit published in the AIP before entering while active. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBFN-MCTR",
+      "name": "Koksijde CTR (approx.)",
+      "type": "MCTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3000.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 51.17358, "longitude": 2.6528},
+          {"latitude": 51.17326, "longitude": 2.66438},
+          {"latitude": 51.17231, "longitude": 2.67586},
+          {"latitude": 51.17073, "longitude": 2.68718},
+          {"latitude": 51.16855, "longitude": 2.69822},
+          {"latitude": 51.16576, "longitude": 2.70893},
+          {"latitude": 51.1624, "longitude": 2.7192},
+          {"latitude": 51.15849, "longitude": 2.72896},
+          {"latitude": 51.15406, "longitude": 2.73814},
+          {"latitude": 51.14915, "longitude": 2.74667},
+          {"latitude": 51.14379, "longitude": 2.75449},
+          {"latitude": 51.13802, "longitude": 2.76152},
+          {"latitude": 51.13188, "longitude": 2.76773},
+          {"latitude": 51.12543, "longitude": 2.77306},
+          {"latitude": 51.11872, "longitude": 2.77747},
+          {"latitude": 51.11178, "longitude": 2.78093},
+          {"latitude": 51.10469, "longitude": 2.78341},
+          {"latitude": 51.09748, "longitude": 2.7849},
+          {"latitude": 51.09023, "longitude": 2.78539},
+          {"latitude": 51.08297, "longitude": 2.78486},
+          {"latitude": 51.07577, "longitude": 2.78333},
+          {"latitude": 51.06868, "longitude": 2.78081},
+          {"latitude": 51.06175, "longitude": 2.77731},
+          {"latitude": 51.05504, "longitude": 2.77287},
+          {"latitude": 51.04861, "longitude": 2.76752},
+          {"latitude": 51.04248, "longitude": 2.7613},
+          {"latitude": 51.03673, "longitude": 2.75425},
+          {"latitude": 51.03138, "longitude": 2.74643},
+          {"latitude": 51.02648, "longitude": 2.73791},
+          {"latitude": 51.02206, "longitude": 2.72874},
+          {"latitude": 51.01816, "longitude": 2.71899},
+          {"latitude": 51.01481, "longitude": 2.70874},
+          {"latitude": 51.01204, "longitude": 2.69807},
+          {"latitude": 51.00986, "longitude": 2.68706},
+          {"latitude": 51.00829, "longitude": 2.67578},
+          {"latitude": 51.00734, "longitude": 2.66434},
+          {"latitude": 51.00702, "longitude": 2.6528},
+          {"latitude": 51.00734, "longitude": 2.64126},
+          {"latitude": 51.00829, "longitude": 2.62982},
+          {"latitude": 51.00986, "longitude": 2.61854},
+          {"latitude": 51.01204, "longitude": 2.60753},
+          {"latitude": 51.01481, "longitude": 2.59686},
+          {"latitude": 51.01816, "longitude": 2.58661},
+          {"latitude": 51.02206, "longitude": 2.57686},
+          {"latitude": 51.02648, "longitude": 2.56769},
+          {"latitude": 51.03138, "longitude": 2.55917},
+          {"latitude": 51.03673, "longitude": 2.55135},
+          {"latitude": 51.04248, "longitude": 2.5443},
+          {"latitude": 51.04861, "longitude": 2.53808},
+          {"latitude": 51.05504, "longitude": 2.53273},
+          {"latitude": 51.06175, "longitude": 2.52829},
+          {"latitude": 51.06868, "longitude": 2.52479},
+          {"latitude": 51.07577, "longitude": 2.52227},
+          {"latitude": 51.08297, "longitude": 2.52074},
+          {"latitude": 51.09023, "longitude": 2.52021},
+          {"latitude": 51.09748, "longitude": 2.5207},
+          {"latitude": 51.10469, "longitude": 2.52219},
+          {"latitude": 51.11178, "longitude": 2.52467},
+          {"latitude": 51.11872, "longitude": 2.52813},
+          {"latitude": 51.12543, "longitude": 2.53254},
+          {"latitude": 51.13188, "longitude": 2.53787},
+          {"latitude": 51.13802, "longitude": 2.54408},
+          {"latitude": 51.14379, "longitude": 2.55111},
+          {"latitude": 51.14915, "longitude": 2.55893},
+          {"latitude": 51.15406, "longitude": 2.56746},
+          {"latitude": 51.15849, "longitude": 2.57664},
+          {"latitude": 51.1624, "longitude": 2.5864},
+          {"latitude": 51.16576, "longitude": 2.59667},
+          {"latitude": 51.16855, "longitude": 2.60738},
+          {"latitude": 51.17073, "longitude": 2.61842},
+          {"latitude": 51.17231, "longitude": 2.62974},
+          {"latitude": 51.17326, "longitude": 2.64122},
+          {"latitude": 51.17358, "longitude": 2.6528}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "militaryHours",
+        "schedule": "Active during military operating hours (MIL ON) — typically weekdays; check AUP/UUP, NOTAM and Brussels Information. Outside those hours the airspace reverts to its underlying class."
+      },
+      "country": "BE",
+      "remarks": "Military CTR, approximated as a 5 NM circle, class D, GND–3,000 ft AMSL (the published Kleine-Brogel CTR 2 uses these limits; other MIL CTRs are unverified). Contact the military ATC unit published in the AIP before entering while active. One source reports an upper limit of FL055 for Koksijde. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-EBCV-MCTR",
+      "name": "Chièvres CTR (approx.)",
+      "type": "MCTR",
+      "airspaceClass": "D",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3000.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.65908, "longitude": 3.8311},
+          {"latitude": 50.65876, "longitude": 3.84255},
+          {"latitude": 50.65781, "longitude": 3.85391},
+          {"latitude": 50.65623, "longitude": 3.8651},
+          {"latitude": 50.65405, "longitude": 3.87602},
+          {"latitude": 50.65126, "longitude": 3.88661},
+          {"latitude": 50.6479, "longitude": 3.89677},
+          {"latitude": 50.64399, "longitude": 3.90642},
+          {"latitude": 50.63956, "longitude": 3.91551},
+          {"latitude": 50.63465, "longitude": 3.92394},
+          {"latitude": 50.62929, "longitude": 3.93167},
+          {"latitude": 50.62352, "longitude": 3.93863},
+          {"latitude": 50.61738, "longitude": 3.94477},
+          {"latitude": 50.61093, "longitude": 3.95004},
+          {"latitude": 50.60422, "longitude": 3.9544},
+          {"latitude": 50.59728, "longitude": 3.95782},
+          {"latitude": 50.59019, "longitude": 3.96028},
+          {"latitude": 50.58299, "longitude": 3.96175},
+          {"latitude": 50.57573, "longitude": 3.96223},
+          {"latitude": 50.56847, "longitude": 3.96171},
+          {"latitude": 50.56127, "longitude": 3.9602},
+          {"latitude": 50.55418, "longitude": 3.95771},
+          {"latitude": 50.54725, "longitude": 3.95425},
+          {"latitude": 50.54055, "longitude": 3.94986},
+          {"latitude": 50.53411, "longitude": 3.94456},
+          {"latitude": 50.52798, "longitude": 3.93841},
+          {"latitude": 50.52223, "longitude": 3.93144},
+          {"latitude": 50.51688, "longitude": 3.92371},
+          {"latitude": 50.51198, "longitude": 3.91528},
+          {"latitude": 50.50756, "longitude": 3.90621},
+          {"latitude": 50.50366, "longitude": 3.89657},
+          {"latitude": 50.50031, "longitude": 3.88643},
+          {"latitude": 50.49754, "longitude": 3.87588},
+          {"latitude": 50.49536, "longitude": 3.86498},
+          {"latitude": 50.49379, "longitude": 3.85383},
+          {"latitude": 50.49284, "longitude": 3.84251},
+          {"latitude": 50.49252, "longitude": 3.8311},
+          {"latitude": 50.49284, "longitude": 3.81969},
+          {"latitude": 50.49379, "longitude": 3.80837},
+          {"latitude": 50.49536, "longitude": 3.79722},
+          {"latitude": 50.49754, "longitude": 3.78632},
+          {"latitude": 50.50031, "longitude": 3.77577},
+          {"latitude": 50.50366, "longitude": 3.76563},
+          {"latitude": 50.50756, "longitude": 3.75599},
+          {"latitude": 50.51198, "longitude": 3.74692},
+          {"latitude": 50.51688, "longitude": 3.73849},
+          {"latitude": 50.52223, "longitude": 3.73076},
+          {"latitude": 50.52798, "longitude": 3.72379},
+          {"latitude": 50.53411, "longitude": 3.71764},
+          {"latitude": 50.54055, "longitude": 3.71234},
+          {"latitude": 50.54725, "longitude": 3.70795},
+          {"latitude": 50.55418, "longitude": 3.70449},
+          {"latitude": 50.56127, "longitude": 3.702},
+          {"latitude": 50.56847, "longitude": 3.70049},
+          {"latitude": 50.57573, "longitude": 3.69997},
+          {"latitude": 50.58299, "longitude": 3.70045},
+          {"latitude": 50.59019, "longitude": 3.70192},
+          {"latitude": 50.59728, "longitude": 3.70438},
+          {"latitude": 50.60422, "longitude": 3.7078},
+          {"latitude": 50.61093, "longitude": 3.71216},
+          {"latitude": 50.61738, "longitude": 3.71743},
+          {"latitude": 50.62352, "longitude": 3.72357},
+          {"latitude": 50.62929, "longitude": 3.73053},
+          {"latitude": 50.63465, "longitude": 3.73826},
+          {"latitude": 50.63956, "longitude": 3.74669},
+          {"latitude": 50.64399, "longitude": 3.75578},
+          {"latitude": 50.6479, "longitude": 3.76543},
+          {"latitude": 50.65126, "longitude": 3.77559},
+          {"latitude": 50.65405, "longitude": 3.78618},
+          {"latitude": 50.65623, "longitude": 3.7971},
+          {"latitude": 50.65781, "longitude": 3.80829},
+          {"latitude": 50.65876, "longitude": 3.81965},
+          {"latitude": 50.65908, "longitude": 3.8311}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "militaryHours",
+        "schedule": "Active during military operating hours (MIL ON) — typically weekdays; check AUP/UUP, NOTAM and Brussels Information. Outside those hours the airspace reverts to its underlying class."
+      },
+      "country": "BE",
+      "remarks": "Military CTR, approximated as a 5 NM circle, class D, GND–3,000 ft AMSL (the published Kleine-Brogel CTR 2 uses these limits; other MIL CTRs are unverified). Contact the military ATC unit published in the AIP before entering while active. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-P-DOEL",
+      "name": "Doel nuclear site prohibited area (approx.)",
+      "type": "P",
+      "airspaceClass": "SUA",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3500.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 51.37467, "longitude": 4.2586},
+          {"latitude": 51.37448, "longitude": 4.26558},
+          {"latitude": 51.37391, "longitude": 4.2725},
+          {"latitude": 51.37296, "longitude": 4.27932},
+          {"latitude": 51.37165, "longitude": 4.28598},
+          {"latitude": 51.36998, "longitude": 4.29243},
+          {"latitude": 51.36797, "longitude": 4.29862},
+          {"latitude": 51.36562, "longitude": 4.3045},
+          {"latitude": 51.36297, "longitude": 4.31004},
+          {"latitude": 51.36002, "longitude": 4.31518},
+          {"latitude": 51.3568, "longitude": 4.31989},
+          {"latitude": 51.35334, "longitude": 4.32414},
+          {"latitude": 51.34966, "longitude": 4.32788},
+          {"latitude": 51.34579, "longitude": 4.3311},
+          {"latitude": 51.34177, "longitude": 4.33376},
+          {"latitude": 51.33761, "longitude": 4.33586},
+          {"latitude": 51.33335, "longitude": 4.33736},
+          {"latitude": 51.32903, "longitude": 4.33826},
+          {"latitude": 51.32467, "longitude": 4.33856},
+          {"latitude": 51.32032, "longitude": 4.33825},
+          {"latitude": 51.316, "longitude": 4.33733},
+          {"latitude": 51.31174, "longitude": 4.33581},
+          {"latitude": 51.30759, "longitude": 4.33371},
+          {"latitude": 51.30356, "longitude": 4.33103},
+          {"latitude": 51.2997, "longitude": 4.32781},
+          {"latitude": 51.29602, "longitude": 4.32406},
+          {"latitude": 51.29257, "longitude": 4.31981},
+          {"latitude": 51.28935, "longitude": 4.3151},
+          {"latitude": 51.28641, "longitude": 4.30995},
+          {"latitude": 51.28376, "longitude": 4.30442},
+          {"latitude": 51.28142, "longitude": 4.29854},
+          {"latitude": 51.27941, "longitude": 4.29236},
+          {"latitude": 51.27774, "longitude": 4.28592},
+          {"latitude": 51.27643, "longitude": 4.27927},
+          {"latitude": 51.27549, "longitude": 4.27247},
+          {"latitude": 51.27492, "longitude": 4.26556},
+          {"latitude": 51.27473, "longitude": 4.2586},
+          {"latitude": 51.27492, "longitude": 4.25164},
+          {"latitude": 51.27549, "longitude": 4.24473},
+          {"latitude": 51.27643, "longitude": 4.23793},
+          {"latitude": 51.27774, "longitude": 4.23128},
+          {"latitude": 51.27941, "longitude": 4.22484},
+          {"latitude": 51.28142, "longitude": 4.21866},
+          {"latitude": 51.28376, "longitude": 4.21278},
+          {"latitude": 51.28641, "longitude": 4.20725},
+          {"latitude": 51.28935, "longitude": 4.2021},
+          {"latitude": 51.29257, "longitude": 4.19739},
+          {"latitude": 51.29602, "longitude": 4.19314},
+          {"latitude": 51.2997, "longitude": 4.18939},
+          {"latitude": 51.30356, "longitude": 4.18617},
+          {"latitude": 51.30759, "longitude": 4.18349},
+          {"latitude": 51.31174, "longitude": 4.18139},
+          {"latitude": 51.316, "longitude": 4.17987},
+          {"latitude": 51.32032, "longitude": 4.17895},
+          {"latitude": 51.32467, "longitude": 4.17864},
+          {"latitude": 51.32903, "longitude": 4.17894},
+          {"latitude": 51.33335, "longitude": 4.17984},
+          {"latitude": 51.33761, "longitude": 4.18134},
+          {"latitude": 51.34177, "longitude": 4.18344},
+          {"latitude": 51.34579, "longitude": 4.1861},
+          {"latitude": 51.34966, "longitude": 4.18932},
+          {"latitude": 51.35334, "longitude": 4.19306},
+          {"latitude": 51.3568, "longitude": 4.19731},
+          {"latitude": 51.36002, "longitude": 4.20202},
+          {"latitude": 51.36297, "longitude": 4.20716},
+          {"latitude": 51.36562, "longitude": 4.2127},
+          {"latitude": 51.36797, "longitude": 4.21858},
+          {"latitude": 51.36998, "longitude": 4.22477},
+          {"latitude": 51.37165, "longitude": 4.23122},
+          {"latitude": 51.37296, "longitude": 4.23788},
+          {"latitude": 51.37391, "longitude": 4.2447},
+          {"latitude": 51.37448, "longitude": 4.25162},
+          {"latitude": 51.37467, "longitude": 4.2586}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Belgium publishes prohibited areas over its nuclear installations (AIP ENR 5.1). Centre is the site position; the 3 NM radius and 3,500 ft AMSL upper limit are conservative placeholders — the real area may differ in size and height. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-P-TIHANGE",
+      "name": "Tihange nuclear site prohibited area (approx.)",
+      "type": "P",
+      "airspaceClass": "SUA",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3500.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.58467, "longitude": 5.2719},
+          {"latitude": 50.58448, "longitude": 5.27876},
+          {"latitude": 50.58391, "longitude": 5.28556},
+          {"latitude": 50.58296, "longitude": 5.29227},
+          {"latitude": 50.58165, "longitude": 5.29881},
+          {"latitude": 50.57998, "longitude": 5.30515},
+          {"latitude": 50.57797, "longitude": 5.31124},
+          {"latitude": 50.57562, "longitude": 5.31703},
+          {"latitude": 50.57297, "longitude": 5.32247},
+          {"latitude": 50.57002, "longitude": 5.32753},
+          {"latitude": 50.5668, "longitude": 5.33216},
+          {"latitude": 50.56334, "longitude": 5.33633},
+          {"latitude": 50.55966, "longitude": 5.34002},
+          {"latitude": 50.55579, "longitude": 5.34318},
+          {"latitude": 50.55177, "longitude": 5.3458},
+          {"latitude": 50.54761, "longitude": 5.34785},
+          {"latitude": 50.54335, "longitude": 5.34933},
+          {"latitude": 50.53903, "longitude": 5.35022},
+          {"latitude": 50.53467, "longitude": 5.35051},
+          {"latitude": 50.53032, "longitude": 5.3502},
+          {"latitude": 50.526, "longitude": 5.3493},
+          {"latitude": 50.52174, "longitude": 5.34781},
+          {"latitude": 50.51759, "longitude": 5.34574},
+          {"latitude": 50.51356, "longitude": 5.34311},
+          {"latitude": 50.5097, "longitude": 5.33994},
+          {"latitude": 50.50602, "longitude": 5.33626},
+          {"latitude": 50.50257, "longitude": 5.33208},
+          {"latitude": 50.49936, "longitude": 5.32745},
+          {"latitude": 50.49641, "longitude": 5.32239},
+          {"latitude": 50.49376, "longitude": 5.31695},
+          {"latitude": 50.49142, "longitude": 5.31117},
+          {"latitude": 50.48941, "longitude": 5.30509},
+          {"latitude": 50.48774, "longitude": 5.29876},
+          {"latitude": 50.48643, "longitude": 5.29223},
+          {"latitude": 50.48549, "longitude": 5.28554},
+          {"latitude": 50.48492, "longitude": 5.27874},
+          {"latitude": 50.48473, "longitude": 5.2719},
+          {"latitude": 50.48492, "longitude": 5.26506},
+          {"latitude": 50.48549, "longitude": 5.25826},
+          {"latitude": 50.48643, "longitude": 5.25157},
+          {"latitude": 50.48774, "longitude": 5.24504},
+          {"latitude": 50.48941, "longitude": 5.23871},
+          {"latitude": 50.49142, "longitude": 5.23263},
+          {"latitude": 50.49376, "longitude": 5.22685},
+          {"latitude": 50.49641, "longitude": 5.22141},
+          {"latitude": 50.49936, "longitude": 5.21635},
+          {"latitude": 50.50257, "longitude": 5.21172},
+          {"latitude": 50.50602, "longitude": 5.20754},
+          {"latitude": 50.5097, "longitude": 5.20386},
+          {"latitude": 50.51356, "longitude": 5.20069},
+          {"latitude": 50.51759, "longitude": 5.19806},
+          {"latitude": 50.52174, "longitude": 5.19599},
+          {"latitude": 50.526, "longitude": 5.1945},
+          {"latitude": 50.53032, "longitude": 5.1936},
+          {"latitude": 50.53467, "longitude": 5.19329},
+          {"latitude": 50.53903, "longitude": 5.19358},
+          {"latitude": 50.54335, "longitude": 5.19447},
+          {"latitude": 50.54761, "longitude": 5.19595},
+          {"latitude": 50.55177, "longitude": 5.198},
+          {"latitude": 50.55579, "longitude": 5.20062},
+          {"latitude": 50.55966, "longitude": 5.20378},
+          {"latitude": 50.56334, "longitude": 5.20747},
+          {"latitude": 50.5668, "longitude": 5.21164},
+          {"latitude": 50.57002, "longitude": 5.21627},
+          {"latitude": 50.57297, "longitude": 5.22133},
+          {"latitude": 50.57562, "longitude": 5.22677},
+          {"latitude": 50.57797, "longitude": 5.23256},
+          {"latitude": 50.57998, "longitude": 5.23865},
+          {"latitude": 50.58165, "longitude": 5.24499},
+          {"latitude": 50.58296, "longitude": 5.25153},
+          {"latitude": 50.58391, "longitude": 5.25824},
+          {"latitude": 50.58448, "longitude": 5.26504},
+          {"latitude": 50.58467, "longitude": 5.2719}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Belgium publishes prohibited areas over its nuclear installations (AIP ENR 5.1). Centre is the site position; the 3 NM radius and 3,500 ft AMSL upper limit are conservative placeholders — the real area may differ in size and height. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-P-MOL",
+      "name": "Mol-Dessel nuclear sites prohibited area (approx.)",
+      "type": "P",
+      "airspaceClass": "SUA",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3500.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 51.26857, "longitude": 5.0947},
+          {"latitude": 51.26838, "longitude": 5.10166},
+          {"latitude": 51.26781, "longitude": 5.10857},
+          {"latitude": 51.26686, "longitude": 5.11537},
+          {"latitude": 51.26555, "longitude": 5.12201},
+          {"latitude": 51.26388, "longitude": 5.12845},
+          {"latitude": 51.26187, "longitude": 5.13462},
+          {"latitude": 51.25952, "longitude": 5.1405},
+          {"latitude": 51.25687, "longitude": 5.14602},
+          {"latitude": 51.25392, "longitude": 5.15115},
+          {"latitude": 51.2507, "longitude": 5.15585},
+          {"latitude": 51.24724, "longitude": 5.16009},
+          {"latitude": 51.24356, "longitude": 5.16382},
+          {"latitude": 51.23969, "longitude": 5.16703},
+          {"latitude": 51.23567, "longitude": 5.16969},
+          {"latitude": 51.23151, "longitude": 5.17178},
+          {"latitude": 51.22725, "longitude": 5.17328},
+          {"latitude": 51.22293, "longitude": 5.17418},
+          {"latitude": 51.21857, "longitude": 5.17447},
+          {"latitude": 51.21422, "longitude": 5.17416},
+          {"latitude": 51.2099, "longitude": 5.17325},
+          {"latitude": 51.20564, "longitude": 5.17173},
+          {"latitude": 51.20149, "longitude": 5.16963},
+          {"latitude": 51.19746, "longitude": 5.16697},
+          {"latitude": 51.1936, "longitude": 5.16375},
+          {"latitude": 51.18992, "longitude": 5.16001},
+          {"latitude": 51.18647, "longitude": 5.15577},
+          {"latitude": 51.18325, "longitude": 5.15107},
+          {"latitude": 51.18031, "longitude": 5.14593},
+          {"latitude": 51.17766, "longitude": 5.14042},
+          {"latitude": 51.17532, "longitude": 5.13455},
+          {"latitude": 51.17331, "longitude": 5.12838},
+          {"latitude": 51.17164, "longitude": 5.12196},
+          {"latitude": 51.17033, "longitude": 5.11533},
+          {"latitude": 51.16939, "longitude": 5.10854},
+          {"latitude": 51.16882, "longitude": 5.10165},
+          {"latitude": 51.16863, "longitude": 5.0947},
+          {"latitude": 51.16882, "longitude": 5.08775},
+          {"latitude": 51.16939, "longitude": 5.08086},
+          {"latitude": 51.17033, "longitude": 5.07407},
+          {"latitude": 51.17164, "longitude": 5.06744},
+          {"latitude": 51.17331, "longitude": 5.06102},
+          {"latitude": 51.17532, "longitude": 5.05485},
+          {"latitude": 51.17766, "longitude": 5.04898},
+          {"latitude": 51.18031, "longitude": 5.04347},
+          {"latitude": 51.18325, "longitude": 5.03833},
+          {"latitude": 51.18647, "longitude": 5.03363},
+          {"latitude": 51.18992, "longitude": 5.02939},
+          {"latitude": 51.1936, "longitude": 5.02565},
+          {"latitude": 51.19746, "longitude": 5.02243},
+          {"latitude": 51.20149, "longitude": 5.01977},
+          {"latitude": 51.20564, "longitude": 5.01767},
+          {"latitude": 51.2099, "longitude": 5.01615},
+          {"latitude": 51.21422, "longitude": 5.01524},
+          {"latitude": 51.21857, "longitude": 5.01493},
+          {"latitude": 51.22293, "longitude": 5.01522},
+          {"latitude": 51.22725, "longitude": 5.01612},
+          {"latitude": 51.23151, "longitude": 5.01762},
+          {"latitude": 51.23567, "longitude": 5.01971},
+          {"latitude": 51.23969, "longitude": 5.02237},
+          {"latitude": 51.24356, "longitude": 5.02558},
+          {"latitude": 51.24724, "longitude": 5.02931},
+          {"latitude": 51.2507, "longitude": 5.03355},
+          {"latitude": 51.25392, "longitude": 5.03825},
+          {"latitude": 51.25687, "longitude": 5.04338},
+          {"latitude": 51.25952, "longitude": 5.0489},
+          {"latitude": 51.26187, "longitude": 5.05478},
+          {"latitude": 51.26388, "longitude": 5.06095},
+          {"latitude": 51.26555, "longitude": 5.06739},
+          {"latitude": 51.26686, "longitude": 5.07403},
+          {"latitude": 51.26781, "longitude": 5.08083},
+          {"latitude": 51.26838, "longitude": 5.08774},
+          {"latitude": 51.26857, "longitude": 5.0947}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Belgium publishes prohibited areas over its nuclear installations (AIP ENR 5.1). Centre is the site position; the 3 NM radius and 3,500 ft AMSL upper limit are conservative placeholders — the real area may differ in size and height. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    },
+    {
+      "id": "seed-airspace-P-FLEURUS",
+      "name": "Fleurus (IRE) nuclear site prohibited area (approx.)",
+      "type": "P",
+      "airspaceClass": "SUA",
+      "lower": {"value": 0.0, "reference": "ground"},
+      "upper": {"value": 3500.0, "reference": "msl"},
+      "polygons": [
+        [
+          {"latitude": 50.48831, "longitude": 4.54},
+          {"latitude": 50.48818, "longitude": 4.54456},
+          {"latitude": 50.4878, "longitude": 4.54909},
+          {"latitude": 50.48718, "longitude": 4.55355},
+          {"latitude": 50.4863, "longitude": 4.55791},
+          {"latitude": 50.48519, "longitude": 4.56213},
+          {"latitude": 50.48385, "longitude": 4.56618},
+          {"latitude": 50.48228, "longitude": 4.57003},
+          {"latitude": 50.48051, "longitude": 4.57365},
+          {"latitude": 50.47855, "longitude": 4.57701},
+          {"latitude": 50.4764, "longitude": 4.5801},
+          {"latitude": 50.4741, "longitude": 4.58287},
+          {"latitude": 50.47165, "longitude": 4.58533},
+          {"latitude": 50.46907, "longitude": 4.58743},
+          {"latitude": 50.46638, "longitude": 4.58918},
+          {"latitude": 50.46361, "longitude": 4.59055},
+          {"latitude": 50.46077, "longitude": 4.59153},
+          {"latitude": 50.45789, "longitude": 4.59212},
+          {"latitude": 50.45499, "longitude": 4.59232},
+          {"latitude": 50.45209, "longitude": 4.59212},
+          {"latitude": 50.4492, "longitude": 4.59152},
+          {"latitude": 50.44637, "longitude": 4.59053},
+          {"latitude": 50.4436, "longitude": 4.58915},
+          {"latitude": 50.44091, "longitude": 4.5874},
+          {"latitude": 50.43834, "longitude": 4.58529},
+          {"latitude": 50.43589, "longitude": 4.58284},
+          {"latitude": 50.43358, "longitude": 4.58006},
+          {"latitude": 50.43144, "longitude": 4.57698},
+          {"latitude": 50.42948, "longitude": 4.57361},
+          {"latitude": 50.42771, "longitude": 4.56999},
+          {"latitude": 50.42615, "longitude": 4.56614},
+          {"latitude": 50.42481, "longitude": 4.5621},
+          {"latitude": 50.4237, "longitude": 4.55788},
+          {"latitude": 50.42282, "longitude": 4.55353},
+          {"latitude": 50.42219, "longitude": 4.54908},
+          {"latitude": 50.42182, "longitude": 4.54456},
+          {"latitude": 50.42169, "longitude": 4.54},
+          {"latitude": 50.42182, "longitude": 4.53544},
+          {"latitude": 50.42219, "longitude": 4.53092},
+          {"latitude": 50.42282, "longitude": 4.52647},
+          {"latitude": 50.4237, "longitude": 4.52212},
+          {"latitude": 50.42481, "longitude": 4.5179},
+          {"latitude": 50.42615, "longitude": 4.51386},
+          {"latitude": 50.42771, "longitude": 4.51001},
+          {"latitude": 50.42948, "longitude": 4.50639},
+          {"latitude": 50.43144, "longitude": 4.50302},
+          {"latitude": 50.43358, "longitude": 4.49994},
+          {"latitude": 50.43589, "longitude": 4.49716},
+          {"latitude": 50.43834, "longitude": 4.49471},
+          {"latitude": 50.44091, "longitude": 4.4926},
+          {"latitude": 50.4436, "longitude": 4.49085},
+          {"latitude": 50.44637, "longitude": 4.48947},
+          {"latitude": 50.4492, "longitude": 4.48848},
+          {"latitude": 50.45209, "longitude": 4.48788},
+          {"latitude": 50.45499, "longitude": 4.48768},
+          {"latitude": 50.45789, "longitude": 4.48788},
+          {"latitude": 50.46077, "longitude": 4.48847},
+          {"latitude": 50.46361, "longitude": 4.48945},
+          {"latitude": 50.46638, "longitude": 4.49082},
+          {"latitude": 50.46907, "longitude": 4.49257},
+          {"latitude": 50.47165, "longitude": 4.49467},
+          {"latitude": 50.4741, "longitude": 4.49713},
+          {"latitude": 50.4764, "longitude": 4.4999},
+          {"latitude": 50.47855, "longitude": 4.50299},
+          {"latitude": 50.48051, "longitude": 4.50635},
+          {"latitude": 50.48228, "longitude": 4.50997},
+          {"latitude": 50.48385, "longitude": 4.51382},
+          {"latitude": 50.48519, "longitude": 4.51787},
+          {"latitude": 50.4863, "longitude": 4.52209},
+          {"latitude": 50.48718, "longitude": 4.52645},
+          {"latitude": 50.4878, "longitude": 4.53091},
+          {"latitude": 50.48818, "longitude": 4.53544},
+          {"latitude": 50.48831, "longitude": 4.54}
+        ]
+      ],
+      "frequencies": [],
+      "activation": {
+        "kind": "permanent"
+      },
+      "country": "BE",
+      "remarks": "Belgium publishes prohibited areas over its nuclear installations (AIP ENR 5.1). Centre is the site position; the 2 NM radius and 3,500 ft AMSL upper limit are conservative placeholders — the real area may differ in size and height. Synthetic approximation of the real airspace for planning demos only — shape and limits differ from the AIP.",
+      "source": "SkyControl seed (approximate — verify with AIP)"
+    }
+  ],
+  "reportingPoints": [],
+  "obstacles": [],
+  "provenance": "SkyControl bundled seed dataset for Belgium & Luxembourg and nearby aerodromes. APPROXIMATE DATA — NOT FOR NAVIGATION. Compiled from memory and public secondary sources without verification against the current AIRAC cycle; airspace shapes are synthetic approximations (circles / capsules / rough polygons) and frequencies, runway data, fuel, PPR and customs flags may be wrong or outdated. Replace with openAIP data or the official AIP Belgium & Luxembourg (skeyes eAIP) before flight."
+}

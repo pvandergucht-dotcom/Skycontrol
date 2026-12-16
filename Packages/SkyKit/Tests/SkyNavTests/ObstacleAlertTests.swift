@@ -131,7 +131,10 @@ private func engine(_ configure: (inout ObstacleAlertConfiguration) -> Void = { 
         #expect(warning.level == .warning)
         #expect(warning.distanceNM == 0)
         #expect(warning.text == "Terrain below · elevation 950 ft · clearance 50 ft")
-        #expect(warning.speechText == "Terrain ahead, 50 feet clearance")
+        #expect(warning.speechText == "Terrain below, 50 feet clearance")
+        let atAltitude = try #require(engine(terrain: ConstantElevationProvider(1020)).evaluate(state, obstacles: []).first)
+        #expect(atAltitude.speechText == "Terrain at your altitude")
+        #expect(near(atAltitude.clearanceFt, -20))
     }
 
     @Test func risingGroundAhead() throws {
@@ -178,8 +181,10 @@ private func engine(_ configure: (inout ObstacleAlertConfiguration) -> Void = { 
         monitor.acknowledge(alertID: "obstacle-C")
         u = monitor.update(F.state(here, alt: 1000, gs: 120, trk: 0, t: 3), obstacles: [])
         #expect(u.alerts.count == 1)
+        #expect(u.highestLevel == .warning)
         u = monitor.update(F.state(here, alt: 1000, gs: 120, trk: 0, t: 11), obstacles: [])
         #expect(u.alerts.isEmpty)
+        #expect(u.highestLevel == nil)
         #expect(u.clearedAlertIDs == ["obstacle-C"])
         monitor.reset()
         #expect(monitor.alerts.isEmpty)

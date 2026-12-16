@@ -16,6 +16,11 @@ import SkyCore
 /// threshold cannot be distinguished from a low pass with GS alone and is not detected.
 /// If the first fix is already fast (app started in flight) the detector starts `airborne`
 /// without a take-off event.
+///
+/// GS < 35 kt is not proof of being on the ground: a slow aircraft (microlight, motor glider)
+/// flying into a strong headwind can be that slow aloft. With an optional `elevationProvider`
+/// a landing is only confirmed while the GPS altitude is within `landingMaximumHeightAGLFt` of
+/// the terrain; without one (or without GPS altitude) the ground-speed rule alone applies.
 public struct FlightPhaseDetector: Sendable {
     public enum Phase: String, Codable, CaseIterable, Sendable {
         case onGround, taxiing, takeoffRoll, airborne, landingRoll
@@ -79,6 +84,9 @@ public struct FlightPhaseDetector: Sendable {
         public var landingRollEndSpeedKt: Double = 15
         /// Stopped this long after a landing → block-on.
         public var blockOnStoppedSeconds: Double = 60
+        /// With an elevation provider: a landing needs the GPS altitude within this height of the
+        /// terrain. Generous on purpose (GPS altitude and terrain models are each ±50–100 ft).
+        public var landingMaximumHeightAGLFt: Double = 300
 
         public init() {}
 
@@ -95,6 +103,7 @@ public struct FlightPhaseDetector: Sendable {
             landedConfirmSeconds = c.navValue(.landedConfirmSeconds, default: d.landedConfirmSeconds)
             landingRollEndSpeedKt = c.navValue(.landingRollEndSpeedKt, default: d.landingRollEndSpeedKt)
             blockOnStoppedSeconds = c.navValue(.blockOnStoppedSeconds, default: d.blockOnStoppedSeconds)
+            landingMaximumHeightAGLFt = c.navValue(.landingMaximumHeightAGLFt, default: d.landingMaximumHeightAGLFt)
         }
     }
 
@@ -105,6 +114,8 @@ public struct FlightPhaseDetector: Sendable {
     }
 
     public var configuration: Configuration
+    /// Optional terrain used to reject "landings" detected high above the ground (see above).
+    public var elevationProvider: (any ElevationProvider)?
     public private(set) var phase: Phase = .onGround
     /// All events so far, in order.
     public private(set) var events: [Event] = []
@@ -124,16 +135,24 @@ public struct FlightPhaseDetector: Sendable {
     private var hasBlockedOff = false
     private var hasLanded = false
 
-    public init(configuration: Configuration = .init()) {
+    public init(configuration: Configuration = .init(), elevationProvider: (any ElevationProvider)? = nil) {
         self.configuration = configuration
+        self.elevationProvider = elevationProvider
     }
 
     /// True between take-off and landing.
     public var isAirborne: Bool { phase == .airborne }
 
-    /// Forgets everything.
+    /// Forgets everything (configuration and elevation provider are kept).
     public mutating func reset() {
-        self = FlightPhaseDetector(configuration: configuration)
+        self = FlightPhaseDetector(configuration: configuration, elevationProvider: elevationProvider)
+    }
+
+    /// False only when terrain and GPS altitude show the aircraft well above the ground.
+    func isNearGround(_ m: Mark) -> Bool {
+        guard let provider = elevationProvider, let altitude = m.altitudeFt,
+              let terrain = NavMath.finite(provider.elevationFt(at: m.coordinate)) else { return true }
+        return altitude - terrain <= max(0, configuration.landingMaximumHeightAGLFt)
     }
 
     /// Clears the event list (e.g. after a logbook entry was saved) but keeps the phase.
@@ -249,7 +268,7 @@ public struct FlightPhaseDetector: Sendable {
                     transitioned = true
                 }
             case .airborne:
-                if speed < c.landedSpeedKt {
+                if speed < c.landedSpeedKt, isNearGround(mark) {
                     let since = slowSince ?? mark
                     slowSince = since
                     if elapsed(since) >= c.landedConfirmSeconds {

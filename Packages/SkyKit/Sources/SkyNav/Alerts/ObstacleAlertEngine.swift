@@ -238,11 +238,14 @@ public struct ObstacleAlertEngine: Sendable {
                                   clockPosition: state.trackTrue.map { NavMath.clockPosition(bearingTrue: bearing, trackTrue: $0) },
                                   timeToReachSeconds: w.t, topElevationFt: w.elevation, predictedAltitudeFt: w.predicted,
                                   clearanceFt: clearance)
-        let location = w.distance < 0.01 ? "below" : "ahead \(NavText.nm(w.distance))"
+        let below = w.distance < 0.01
+        let location = below ? "below" : "ahead \(NavText.nm(w.distance))"
         alert.text = "Terrain \(location) · elevation \(NavText.ft(w.elevation)) · clearance \(NavText.ft(clearance))"
-        alert.speechText = clearance > 0
-            ? "Terrain ahead, \(NavSpeech.feetPhrase(clearance)) clearance"
-            : "Terrain ahead, above your altitude"
+        if clearance > 0 {
+            alert.speechText = "Terrain \(below ? "below" : "ahead"), \(NavSpeech.feetPhrase(clearance)) clearance"
+        } else {
+            alert.speechText = below ? "Terrain at your altitude" : "Terrain ahead, above your altitude"
+        }
         return alert
     }
 }
@@ -250,19 +253,27 @@ public struct ObstacleAlertEngine: Sendable {
 /// Stateful wrapper around `ObstacleAlertEngine` with the same hysteresis, acknowledgement
 /// and "new alert" semantics as `AirspaceAlertMonitor`.
 public struct ObstacleAlertMonitor: Sendable {
+    /// Result of one monitor update.
     public struct Update: Hashable, Sendable {
+        /// Alerts to display, most important first.
         public var alerts: [ObstacleAlert]
+        /// Alerts to announce now (new or escalated, not acknowledged).
         public var newAlerts: [ObstacleAlert]
+        /// Ids of alerts that disappeared in this update.
         public var clearedAlertIDs: [String]
         public init(alerts: [ObstacleAlert] = [], newAlerts: [ObstacleAlert] = [], clearedAlertIDs: [String] = []) {
             self.alerts = alerts
             self.newAlerts = newAlerts
             self.clearedAlertIDs = clearedAlertIDs
         }
+
+        /// The most severe level shown, nil when there is no alert.
+        public var highestLevel: NavAlertLevel? { alerts.map(\.level).max() }
     }
 
     public var engine: ObstacleAlertEngine
     private var debouncer: NavAlertDebouncer<ObstacleAlert>
+    /// Alerts of the last update, most important first.
     public private(set) var alerts: [ObstacleAlert] = []
 
     public init(engine: ObstacleAlertEngine = .init(), clearDelaySeconds: TimeInterval = 8,
@@ -272,6 +283,7 @@ public struct ObstacleAlertMonitor: Sendable {
                                            raiseDelay: raiseDelaySeconds)
     }
 
+    /// Evaluates obstacles and terrain for `state` (time taken from `state.timestamp`).
     @discardableResult
     public mutating func update(_ state: NavAircraftState, obstacles: [Obstacle], terrainInhibitNear: [Coordinate] = []) -> Update {
         let detected = engine.evaluate(state, obstacles: obstacles, terrainInhibitNear: terrainInhibitNear)
@@ -280,16 +292,19 @@ public struct ObstacleAlertMonitor: Sendable {
         return Update(alerts: alerts, newAlerts: result.new.sorted(by: ObstacleAlert.priorityOrder), clearedAlertIDs: result.cleared)
     }
 
+    /// Silences an alert until it escalates or clears.
     public mutating func acknowledge(alertID: String) {
         debouncer.acknowledge(alertID)
         alerts = debouncer.visibleAlerts().sorted(by: ObstacleAlert.priorityOrder)
     }
 
+    /// Silences every current alert.
     public mutating func acknowledgeAll() {
         debouncer.acknowledgeAll()
         alerts = debouncer.visibleAlerts().sorted(by: ObstacleAlert.priorityOrder)
     }
 
+    /// Forgets all alert state.
     public mutating func reset() {
         debouncer.removeAll()
         alerts = []

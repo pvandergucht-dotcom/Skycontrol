@@ -62,11 +62,16 @@ private func seconds(_ r: TrackRecorder) -> [Double] { r.points.map { $0.timesta
 
     @Test func rejectsInvalidAndOutOfOrderFixes() {
         var r = TrackRecorder()
-        #expect(r.record(F.fix(F.pointA, 10)))
-        #expect(!r.record(F.fix(F.pointB, 10)), "same timestamp")
-        #expect(!r.record(F.fix(F.pointB, 5)), "older")
-        #expect(!r.record(F.fix(Coordinate(.nan, 4), 20)))
-        #expect(!r.record(F.fix(Coordinate(50, 200), 21)))
+        let first = r.record(F.fix(F.pointA, 10))
+        let sameTime = r.record(F.fix(F.pointB, 10))
+        let older = r.record(F.fix(F.pointB, 5))
+        let notANumber = r.record(F.fix(Coordinate(.nan, 4), 20))
+        let outOfRange = r.record(F.fix(Coordinate(50, 200), 21))
+        #expect(first)
+        #expect(!sameTime, "same timestamp")
+        #expect(!older, "older")
+        #expect(!notANumber)
+        #expect(!outOfRange)
         #expect(r.points.count == 1)
         #expect(r.latestFix?.coordinate == F.pointA)
     }

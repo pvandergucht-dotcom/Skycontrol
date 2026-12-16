@@ -36,8 +36,13 @@ public struct NavSnapshot: Hashable, Sendable {
     public var etaAtNext: Date?
     /// The route's last waypoint (or the direct-to target when off-route).
     public var destination: RouteWaypoint?
-    /// Distance to the next waypoint plus the remaining route legs.
+    /// Distance to the next waypoint plus the remaining route legs (what is left to fly).
     public var distanceToDestinationNM: Double?
+    /// Straight-line (great-circle) distance from the aircraft to the destination.
+    public var directDistanceToDestinationNM: Double?
+    /// Direct bearing from the aircraft to the destination (nil when overhead).
+    public var bearingToDestinationTrue: Double?
+    public var bearingToDestinationMagnetic: Double?
     public var eteToDestinationSeconds: TimeInterval?
     public var etaAtDestination: Date?
     /// Cross-track error: positive when the aircraft is RIGHT of the course (steer left).
@@ -140,6 +145,7 @@ public struct NavSnapshot: Hashable, Sendable {
         case .steerTo: value = direction(steerToTrue, steerToMagnetic)
         case .fuel: value = fuelRemainingL.map { formatter.fuel(liters: $0) } ?? dash
         case .endurance: value = enduranceSeconds.map(NavText.ete) ?? dash
+        case .bearingToDestination: value = direction(bearingToDestinationTrue, bearingToDestinationMagnetic)
         case .distanceToDestination: value = distanceToDestinationNM.map { formatter.distance(nm: $0) } ?? dash
         case .eteToDestination: value = eteToDestinationSeconds.map(NavText.ete) ?? dash
         case .etaAtDestination: value = etaAtDestination.map(NavText.eta) ?? dash
@@ -157,7 +163,7 @@ public struct NavSnapshot: Hashable, Sendable {
 /// The values the instrument strip can show.
 public enum NavInstrumentKind: String, Codable, CaseIterable, Sendable {
     case groundSpeed, track, altitude, verticalSpeed, nextWaypoint, desiredTrack, bearing, distance, ete, eta
-    case crossTrack, steerTo, fuel, endurance, distanceToDestination, eteToDestination, etaAtDestination
+    case crossTrack, steerTo, fuel, endurance, bearingToDestination, distanceToDestination, eteToDestination, etaAtDestination
 
     /// "GS", "TRK", "DTK" …
     public var shortTitle: String {
@@ -176,6 +182,7 @@ public enum NavInstrumentKind: String, Codable, CaseIterable, Sendable {
         case .steerTo: "STEER"
         case .fuel: "FUEL"
         case .endurance: "ENDUR"
+        case .bearingToDestination: "BRG DEST"
         case .distanceToDestination: "DEST"
         case .eteToDestination: "ETE DEST"
         case .etaAtDestination: "ETA DEST"

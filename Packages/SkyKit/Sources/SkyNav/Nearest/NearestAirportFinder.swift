@@ -168,25 +168,29 @@ public struct NearestAirportFinder: Sendable {
             }
             let longest = airport.runways.filter { $0.lengthM != nil }.max { ($0.lengthM ?? 0) < ($1.lengthM ?? 0) }
                 ?? airport.runways.first
-            var candidate = NearestAirportCandidate(
+            list.append(NearestAirportCandidate(
                 airport: airport, distanceNM: distance, bearingTrue: bearing,
                 bearingMagnetic: Geodesy.normalize(bearing - variation),
                 eteSeconds: speed > 0 ? distance / speed * 3600 : nil, speedUsedKt: speed, usesDefaultSpeed: usesDefault,
-                longestRunway: longest)
+                longestRunway: longest))
+        }
+        list.sort { $0.distanceNM != $1.distanceNM ? $0.distanceNM < $1.distanceNM : $0.airport.id < $1.airport.id }
+        list = Array(list.prefix(max(0, filter.maximumCount)))
+        // The (possibly terrain-sampling) glide and runway evaluation only for the listed aerodromes.
+        for i in list.indices {
+            let airport = list[i].airport
             if let glide, let altitude = state.altitudeFt {
-                candidate.glideReach = glide.calculator.reach(airport: airport, from: p, altitudeFt: altitude, wind: glide.wind,
-                                                              requiredArrivalHeightFt: glide.requiredArrivalHeightFt)
+                list[i].glideReach = glide.calculator.reach(airport: airport, from: p, altitudeFt: altitude, wind: glide.wind,
+                                                            requiredArrivalHeightFt: glide.requiredArrivalHeightFt)
             }
             if let wind = surfaceWind {
                 let best = Self.bestRunwayEnd(airport, wind: wind, model: magneticModel, date: state.timestamp)
-                candidate.suggestedRunwayEnd = best?.end
-                candidate.headwindKt = best?.headwind
-                candidate.crosswindKt = best?.crosswind
+                list[i].suggestedRunwayEnd = best?.end
+                list[i].headwindKt = best?.headwind
+                list[i].crosswindKt = best?.crosswind
             }
-            list.append(candidate)
         }
-        list.sort { $0.distanceNM != $1.distanceNM ? $0.distanceNM < $1.distanceNM : $0.airport.id < $1.airport.id }
-        return Array(list.prefix(max(0, filter.maximumCount)))
+        return list
     }
 
     /// The runway end with the largest headwind component (true heading from the data, or

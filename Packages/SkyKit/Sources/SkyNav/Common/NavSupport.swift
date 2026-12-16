@@ -182,7 +182,7 @@ enum NavText {
 /// Short phrases for spoken (text-to-speech) alerts, in English.
 enum NavSpeech {
     static let acronyms: Set<String> = ["CTR", "TMA", "CTA", "ATZ", "MATZ", "RMZ", "TMZ", "TRA", "TSA", "CBA", "LFA",
-                                        "FIR", "UIR", "FIS", "MIL", "AWY", "CTA", "TIZ", "TIA", "MCTR"]
+                                        "FIR", "UIR", "FIS", "MIL", "AWY", "TIZ", "TIA", "MCTR"]
 
     /// NATO phonetic name of an airspace class ("Delta"); nil for unclassified airspace.
     static func phonetic(_ c: AirspaceClass) -> String? {

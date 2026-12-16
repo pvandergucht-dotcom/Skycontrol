@@ -179,3 +179,26 @@ public struct FlightSimulatorClock: Codable, Hashable, Sendable {
         isRunning = false
     }
 }
+
+extension FlightSimulatorClock {
+    /// The fix of `source` at `wallTime` (simulated elapsed time from this clock).
+    public func fix(from source: some FlightSimulatorFixSource, at wallTime: Date) -> PositionFix? {
+        source.fix(at: elapsed(at: wallTime))
+    }
+
+    /// Jumps to the moment `distance` NM of `source` have been covered ("seek to distance").
+    public mutating func seek(toDistanceNM distance: Double, in source: some FlightSimulatorFixSource, at wallTime: Date) {
+        seek(to: source.elapsed(atDistanceNM: distance), at: wallTime)
+    }
+
+    /// 0…1 progress through `source` at `wallTime` (1 for an empty run).
+    public func progress(of source: some FlightSimulatorFixSource, at wallTime: Date) -> Double {
+        guard source.duration > 0 else { return 1 }
+        return NavMath.clamp(elapsed(at: wallTime) / source.duration, 0, 1)
+    }
+
+    /// True once the simulated time has reached the end of `source`.
+    public func isFinished(_ source: some FlightSimulatorFixSource, at wallTime: Date) -> Bool {
+        elapsed(at: wallTime) >= source.duration
+    }
+}

@@ -4,10 +4,13 @@ import SkyCore
 /// Suggests which frequency to use now, in order of relevance:
 /// 1. the unit of each airspace you are in (controlled / restrictive first, then the most
 ///    local — lowest ceiling),
-/// 2. airspace you are about to enter (from the airspace alerts), soonest first,
+/// 2. airspace you are about to enter (`.entering` airspace alerts only — passing close by or
+///    just above/below is not an entry), soonest first,
 /// 3. the nearest aerodrome's frequency,
-/// 4. flight information (e.g. Brussels Information) — from FIS-sector airspaces containing
-///    the position or the supplied FIS list,
+/// 4. flight information (e.g. Brussels Information) — from a FIS-sector airspace containing
+///    the position, the supplied FIS units (sector containing the position, else one without a
+///    sector), the "information" frequency of the FIR containing the position, else the nearest
+///    FIS sector,
 /// 5. 121.500 (emergency / guard).
 ///
 /// Duplicate frequencies are listed once (at their most relevant position). The advisor does
@@ -27,6 +30,7 @@ public struct RadioAdvisor: Sendable {
         }
     }
 
+    /// One frequency to consider, with the reason.
     public struct Suggestion: Identifiable, Hashable, Sendable {
         public enum Reason: Hashable, Sendable {
             case insideAirspace(airspaceID: String, name: String, controlled: Bool)
@@ -43,9 +47,23 @@ public struct RadioAdvisor: Sendable {
         /// Why, e.g. "Inside ANTWERPEN CTR (D)".
         public var detail: String
 
+        public init(frequency: Frequency, reason: Reason, title: String, detail: String) {
+            self.frequency = frequency
+            self.reason = reason
+            self.title = title
+            self.detail = detail
+        }
+
         public var id: String { "\(frequency.formatted)-\(title)" }
         /// "119.705".
         public var frequencyText: String { frequency.formatted }
+        /// True for the airspace currently occupied or about to be entered.
+        public var isAirspaceUnit: Bool {
+            switch reason {
+            case .insideAirspace, .enteringAirspace: true
+            default: false
+            }
+        }
     }
 
     public struct Configuration: Codable, Hashable, Sendable {
@@ -134,8 +152,9 @@ public struct RadioAdvisor: Sendable {
             alerts = engine.evaluate(state, airspaces: airspaces.filter { !$0.frequencies.isEmpty })
         }
         let upcoming = alerts
-            .filter { $0.kind != .inside && !insideIDs.contains($0.id) && $0.timeToEntrySeconds > 0 }
-            .sorted { $0.timeToEntrySeconds < $1.timeToEntrySeconds }
+            .filter { $0.kind == .entering && !insideIDs.contains($0.id) && $0.timeToEntrySeconds > 0 }
+            .sorted { $0.timeToEntrySeconds != $1.timeToEntrySeconds
+                ? $0.timeToEntrySeconds < $1.timeToEntrySeconds : $0.airspace.id < $1.airspace.id }
         for alert in upcoming {
             guard let f = Self.primaryFrequency(of: alert.airspace) else { continue }
             add(Suggestion(frequency: f,
@@ -184,6 +203,9 @@ public struct RadioAdvisor: Sendable {
         }
         if let unit = fisUnits.first(where: { u in u.area.map { $0.count >= 3 && PolygonMath.contains(p, ring: $0) } ?? false }) {
             return (unit.name, unit.frequency)
+        }
+        for a in airspaces where a.type == .fir && a.contains(p) {
+            if let f = a.frequencies.first(where: { $0.type == .information }) { return (f.name ?? a.name, f) }
         }
         if let unit = fisUnits.first(where: { $0.area == nil }) { return (unit.name, unit.frequency) }
         // Nearest sector when outside all of them.

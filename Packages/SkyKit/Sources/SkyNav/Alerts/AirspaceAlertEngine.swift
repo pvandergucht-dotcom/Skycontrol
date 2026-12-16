@@ -154,6 +154,12 @@ public struct AirspaceAlertEngine: Sendable {
         return alerts.sorted(by: AirspaceAlert.priorityOrder)
     }
 
+    /// Evaluates the candidate airspaces for a raw GPS fix (no smoothing; prefer the smoothed
+    /// `NavSnapshot.aircraftState` in flight).
+    public func evaluate(fix: PositionFix, airspaces: [Airspace]) -> [AirspaceAlert] {
+        evaluate(NavAircraftState(fix: fix), airspaces: airspaces)
+    }
+
     /// Evaluates a single airspace, ignoring the configuration's filters (ignore list,
     /// classes/types, activation). Useful for "what if" displays.
     public func assess(_ airspace: Airspace, state: NavAircraftState) -> AirspaceAlert? {

@@ -230,9 +230,12 @@ public struct NavEngine: Sendable {
 
     // MARK: Commands
 
-    /// Activates a route. `legIndex` nil picks the leg nearest to the last known position
-    /// (leg 0 without a position). A one-point route becomes a direct-to that point;
-    /// an empty route switches guidance off.
+    /// Activates a route. `legIndex` nil picks the starting leg automatically: leg 0 without a
+    /// position, on the ground (smoothed GS below `airborneGroundSpeedKt`) or within the arrival
+    /// radius of the first waypoint; otherwise (in flight) the leg nearest to the aircraft, the
+    /// earliest one on ties — so a round trip activated at its departure aerodrome starts on its
+    /// first leg, not on the last one that ends at the same place.
+    /// A one-point route becomes a direct-to that point; an empty route switches guidance off.
     public mutating func activate(route: Route, legIndex: Int? = nil) {
         self.route = route
         cumulativeDistances = Self.cumulative(route)
@@ -252,7 +255,7 @@ public struct NavEngine: Sendable {
             if let legIndex {
                 routeLegIndex = min(max(0, legIndex), wps.count - 2)
             } else {
-                routeLegIndex = lastFix.map { nearestLegIndex(to: $0.coordinate, in: route) } ?? 0
+                routeLegIndex = initialLegIndex(in: route)
             }
             mode = .route
         }
@@ -276,7 +279,7 @@ public struct NavEngine: Sendable {
         } else if let id = currentTargetID, let k = wps.firstIndex(where: { $0.id == id }), k >= 1 {
             routeLegIndex = k - 1
         } else {
-            routeLegIndex = lastFix.map { nearestLegIndex(to: $0.coordinate, in: newRoute) } ?? min(routeLegIndex, wps.count - 2)
+            routeLegIndex = lastFix == nil ? min(routeLegIndex, wps.count - 2) : initialLegIndex(in: newRoute)
         }
         if mode == .none { mode = .route }
         refreshSnapshot()
@@ -430,13 +433,24 @@ public struct NavEngine: Sendable {
         return result
     }
 
-    private func nearestLegIndex(to p: Coordinate, in route: Route) -> Int {
+    /// Starting leg for `activate(route:)` / `replaceRoute(_:)` (see `activate(route:legIndex:)`).
+    func initialLegIndex(in route: Route) -> Int {
+        let w = route.waypoints
+        guard w.count >= 2, let p = lastFix?.coordinate else { return 0 }
+        let airborne = isAirborneOverride ?? ((filter.output.groundSpeedKt ?? 0) >= configuration.airborneGroundSpeedKt)
+        if !airborne { return 0 }
+        if Geodesy.distanceNM(p, w[0].coordinate) <= configuration.arrivalRadiusNM { return 0 }
+        return Self.nearestLegIndex(to: p, in: route)
+    }
+
+    /// The leg closest to `p`; the earliest one when several are (almost) equally close.
+    static func nearestLegIndex(to p: Coordinate, in route: Route) -> Int {
         let w = route.waypoints
         guard w.count >= 2 else { return 0 }
         var best = 0, bestDistance = Double.infinity
         for i in 0..<(w.count - 1) {
             let d = Geodesy.distanceToSegmentNM(p, w[i].coordinate, w[i + 1].coordinate)
-            if d <= bestDistance + 1e-9 { best = i; bestDistance = min(d, bestDistance) }
+            if d.isFinite, d < bestDistance - 1e-6 { best = i; bestDistance = d }
         }
         return best
     }
@@ -627,6 +641,13 @@ public struct NavEngine: Sendable {
         } else {
             s.destination = geo.target
             s.distanceToDestinationNM = distance
+        }
+        if let destination = s.destination {
+            let direct = Geodesy.distanceNM(p, destination.coordinate)
+            let bearingToDestination: Double? = direct > 1e-6 ? Geodesy.initialBearing(p, destination.coordinate) : nil
+            s.directDistanceToDestinationNM = direct
+            s.bearingToDestinationTrue = bearingToDestination
+            s.bearingToDestinationMagnetic = magnetic(bearingToDestination)
         }
 
         if let v = etaSpeed {

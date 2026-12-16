@@ -161,7 +161,7 @@ enum PlanningFormat {
     /// Signed angle "+4°" / "-12°".
     static func signedDegrees(_ v: Double) -> String {
         guard v.isFinite else { return "—" }
-        let r = Int(v.rounded())
+        let r = PlanningMath.safeInt(v.rounded())
         return r > 0 ? "+\(r)°" : (r == 0 ? "0°" : "\(r)°")
     }
 
@@ -169,10 +169,14 @@ enum PlanningFormat {
     static func altitude(_ ft: Double, transitionAltitudeFt: Double = 4500) -> String {
         guard ft.isFinite else { return ft > 0 ? "UNL" : "—" }
         if ft > transitionAltitudeFt + 0.5 {
-            let fl = Int((ft / 100).rounded())
-            return "FL" + (fl < 10 ? "00\(fl)" : (fl < 100 ? "0\(fl)" : "\(fl)"))
+            return flightLevel(PlanningMath.safeInt((ft / 100).rounded()))
         }
         return "\(int(ft)) ft"
+    }
+
+    /// "FL055" (three digits, more for absurd values).
+    static func flightLevel(_ fl: Int) -> String {
+        "FL" + (fl >= 0 && fl < 10 ? "00\(fl)" : (fl >= 0 && fl < 100 ? "0\(fl)" : "\(fl)"))
     }
 }
 
@@ -200,4 +204,26 @@ enum PlanningMath {
     }
 
     static func finiteOr(_ v: Double, _ fallback: Double) -> Double { v.isFinite ? v : fallback }
+
+    /// `Int(v)` that never traps: NaN → 0, values beyond ±1e15 are clamped.
+    static func safeInt(_ v: Double) -> Int {
+        guard v.isFinite else { return v.isNaN ? 0 : (v > 0 ? 1_000_000_000_000_000 : -1_000_000_000_000_000) }
+        return Int(max(-1e15, min(1e15, v)))
+    }
+}
+
+/// Sun events for the solar day nearest a given time.
+enum PlanningSun {
+    /// `SunCalculator.sunTimes` works on UTC calendar days. Far from the Greenwich
+    /// meridian the UTC day can hold the "wrong" solar day (e.g. 22:00Z is the next
+    /// local morning at 150°E), so pick the day whose solar noon is within 12 h of `time`.
+    /// For Belgium this is always the UTC day of `time`.
+    static func sunTimes(near time: Date, at coordinate: Coordinate) -> SunCalculator.SunTimes {
+        let sameDay = SunCalculator.sunTimes(on: time, at: coordinate)
+        let offset = time.timeIntervalSince(sameDay.solarNoon)
+        guard offset.isFinite else { return sameDay }
+        if offset > 12 * 3600 { return SunCalculator.sunTimes(on: time.addingTimeInterval(86_400), at: coordinate) }
+        if offset < -12 * 3600 { return SunCalculator.sunTimes(on: time.addingTimeInterval(-86_400), at: coordinate) }
+        return sameDay
+    }
 }

@@ -65,6 +65,12 @@ public struct AirspaceAlertMonitor: Sendable {
                       clearedAlertIDs: result.cleared)
     }
 
+    /// Evaluates the airspaces for a raw GPS fix.
+    @discardableResult
+    public mutating func update(fix: PositionFix, airspaces: [Airspace]) -> Update {
+        update(NavAircraftState(fix: fix), airspaces: airspaces)
+    }
+
     /// Silences an alert until it escalates or clears.
     public mutating func acknowledge(alertID: String) {
         debouncer.acknowledge(alertID)

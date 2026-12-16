@@ -26,16 +26,14 @@ public struct CruisingLevelSuggestion: Codable, Hashable, Sendable, Comparable, 
     public init(nominalFt: Double, isFlightLevel: Bool, altitudeAtQNHFt: Double, direction: CruisingLevelDirection) {
         self.nominalFt = nominalFt
         self.isFlightLevel = isFlightLevel
-        self.flightLevel = isFlightLevel ? Int((nominalFt / 100).rounded()) : nil
+        self.flightLevel = isFlightLevel ? PlanningMath.safeInt((nominalFt / 100).rounded()) : nil
         self.altitudeAtQNHFt = altitudeAtQNHFt
         self.direction = direction
     }
 
     /// "3500 ft" or "FL055".
     public var displayName: String {
-        if let fl = flightLevel {
-            return "FL" + (fl < 10 ? "00\(fl)" : (fl < 100 ? "0\(fl)" : "\(fl)"))
-        }
+        if let fl = flightLevel { return PlanningFormat.flightLevel(fl) }
         return "\(PlanningFormat.int(nominalFt)) ft"
     }
 
@@ -174,7 +172,7 @@ public struct CruisingLevelAdvisor: Codable, Hashable, Sendable {
         let dir = direction(forMagneticTrack: magneticTrack)
         let height = alt - ground
         let aboveTA = isAboveTransitionAltitude(alt)
-        let fl: Int? = aboveTA ? Int((alt / 100).rounded()) : nil
+        let fl: Int? = aboveTA ? PlanningMath.safeInt((alt / 100).rounded()) : nil
         let applicable = height > applicabilityHeightFt + 0.5
         let display = displayString(forAltitudeFt: alt)
         let track = PlanningFormat.direction(magneticTrack.isFinite ? magneticTrack : 0)
@@ -200,7 +198,7 @@ public struct CruisingLevelAdvisor: Codable, Hashable, Sendable {
             issue = .notACruisingLevel
             message = "\(display) is not a VFR cruising level for track \(track)M (\(dir == .eastbound ? "odd" : "even") thousands + 500 ft)."
         } else {
-            let n = Int(((alt - 500) / 1000).rounded())
+            let n = PlanningMath.safeInt(((alt - 500) / 1000).rounded())
             let odd = abs(n) % 2 == 1
             if (dir == .eastbound) != odd {
                 issue = .wrongSemicircle

@@ -21,7 +21,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
     @Test func onCourseMidLeg() throws {
         var nav = makeEngine()
         nav.activate(route: F.northRoute)
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(50.25), 0, alt: 2500, gs: 120, trk: 0)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(50.25), 0, alt: 2500, gs: 120, trk: 0))
+        let s = try #require(sFix)
         // 0.25° of latitude = 15.0101 NM to BRAVO; 0.75° = 45.0304 NM to CHARLIE.
         let toNext = 0.25 * nmPerDegreeLatitude
         #expect(s.mode == .route)
@@ -58,7 +59,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         var nav = makeEngine()
         nav.activate(route: F.northRoute)
         // 1 NM east of a northbound course = right of course → steer left.
-        let right = try #require(nav.update(fix: F.fix(meridianPoint(50.25, eastNM: 1), 0, gs: 120, trk: 10)))
+        let rightFix = nav.update(fix: F.fix(meridianPoint(50.25, eastNM: 1), 0, gs: 120, trk: 10))
+        let right = try #require(rightFix)
         #expect(near(right.crossTrackErrorNM, 1.0, 1e-3))
         #expect(right.crossTrackSide == "R")
         #expect(near(right.trackAngleErrorDegrees, 10, 1e-6))
@@ -66,7 +68,9 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         #expect(nearAngle(right.steerToTrue, 360 - 26.565, 0.01))
         #expect(nearAngle(right.steerToMagnetic, 360 - 28.565, 0.01))
 
-        let left = try #require(nav.update(fix: F.fix(meridianPoint(50.26, eastNM: -1), 1, gs: 120, trk: 350)))
+        let leftFix = nav.update(fix: F.fix(meridianPoint(50.26, eastNM: -1), 1, gs: 120, trk: 350))
+
+        let left = try #require(leftFix)
         #expect(near(left.crossTrackErrorNM, -1.0, 1e-3))
         #expect(left.crossTrackSide == "L")
         #expect(near(left.trackAngleErrorDegrees, -10, 1e-6))
@@ -77,14 +81,16 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         var nav = makeEngine()
         nav.activate(route: F.northRoute)
         // 10 NM right: atan(10/2) = 78.7° → capped at 45°.
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(50.2, eastNM: 10), 0, gs: 120, trk: 0)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(50.2, eastNM: 10), 0, gs: 120, trk: 0))
+        let s = try #require(sFix)
         #expect(nearAngle(s.steerToTrue, 315, 1e-6))
     }
 
     @Test func instrumentReadings() throws {
         var nav = makeEngine(fuel: .init(startFuelL: 100, burnRateLph: 30))
         nav.activate(route: F.northRoute)
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(50.25, eastNM: 0.5), 0, alt: 2500, gs: 120, trk: 0)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(50.25, eastNM: 0.5), 0, alt: 2500, gs: 120, trk: 0))
+        let s = try #require(sFix)
         let r = Dictionary(uniqueKeysWithValues: s.instrumentReadings(NavInstrumentKind.allCases).map { ($0.kind, $0.value) })
         #expect(r[.groundSpeed] == "120 kt")
         #expect(r[.track] == "358°M")
@@ -108,10 +114,12 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
     @Test func sequencesWithinArrivalRadius() throws {
         var nav = makeEngine()
         nav.activate(route: F.northRoute)
-        let before = try #require(nav.update(fix: F.fix(meridianPoint(50.5 - 0.6 / nmPerDegreeLatitude), 0, gs: 120, trk: 0)))
+        let beforeFix = nav.update(fix: F.fix(meridianPoint(50.5 - 0.6 / nmPerDegreeLatitude), 0, gs: 120, trk: 0))
+        let before = try #require(beforeFix)
         #expect(before.events.isEmpty)
         #expect(before.nextWaypoint == F.wpB)
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(50.5 - 0.45 / nmPerDegreeLatitude), 5, gs: 120, trk: 0)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(50.5 - 0.45 / nmPerDegreeLatitude), 5, gs: 120, trk: 0))
+        let s = try #require(sFix)
         #expect(s.events == [.waypointPassed(F.wpB, next: F.wpC)])
         #expect(s.nextWaypoint == F.wpC)
         #expect(s.activeLegIndex == 1)
@@ -124,10 +132,12 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         var nav = makeEngine()
         nav.activate(route: F.northRoute)
         // 2 NM east of the course: never within the 0.5 NM arrival radius.
-        let a = try #require(nav.update(fix: F.fix(meridianPoint(50.5 + 0.03 / nmPerDegreeLatitude, eastNM: 2), 0, gs: 120, trk: 0)))
+        let aFix = nav.update(fix: F.fix(meridianPoint(50.5 + 0.03 / nmPerDegreeLatitude, eastNM: 2), 0, gs: 120, trk: 0))
+        let a = try #require(aFix)
         #expect(a.events.isEmpty, "0.03 NM past abeam is inside the 0.05 NM hysteresis")
         #expect(near(a.alongTrackDistanceNM.map { $0 - (a.legDistanceNM ?? 0) }, 0.03, 1e-6))
-        let b = try #require(nav.update(fix: F.fix(meridianPoint(50.5 + 0.06 / nmPerDegreeLatitude, eastNM: 2), 1, gs: 120, trk: 0)))
+        let bFix = nav.update(fix: F.fix(meridianPoint(50.5 + 0.06 / nmPerDegreeLatitude, eastNM: 2), 1, gs: 120, trk: 0))
+        let b = try #require(bFix)
         #expect(b.events == [.waypointPassed(F.wpB, next: F.wpC)])
         #expect(b.nextWaypoint == F.wpC)
     }
@@ -135,11 +145,13 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
     @Test func arrivesAtDestinationOnce() throws {
         var nav = makeEngine()
         nav.activate(route: F.northRoute, legIndex: 1)
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(51.0 - 0.3 / nmPerDegreeLatitude), 0, gs: 100, trk: 0)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(51.0 - 0.3 / nmPerDegreeLatitude), 0, gs: 100, trk: 0))
+        let s = try #require(sFix)
         #expect(s.events == [.destinationReached(F.wpC)])
         #expect(s.isArrived)
         #expect(nav.hasArrived)
-        let after = try #require(nav.update(fix: F.fix(meridianPoint(51.0 + 0.3 / nmPerDegreeLatitude), 10, gs: 100, trk: 0)))
+        let afterFix = nav.update(fix: F.fix(meridianPoint(51.0 + 0.3 / nmPerDegreeLatitude), 10, gs: 100, trk: 0))
+        let after = try #require(afterFix)
         #expect(after.events.isEmpty)
         #expect(after.isArrived)
         #expect(after.nextWaypoint == F.wpC)
@@ -226,10 +238,12 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         #expect(near(distance, 44.5315, 1e-3))
         // Reaching the target.
         let arrival = Geodesy.destination(from: F.ebgb.coordinate, bearing: 200, distanceNM: 0.3)
-        let r = try #require(nav.update(fix: F.fix(arrival, 1300, gs: 120, trk: 20)))
+        let rFix = nav.update(fix: F.fix(arrival, 1300, gs: 120, trk: 20))
+        let r = try #require(rFix)
         #expect(r.events.count == 1)
         if case .directToReached(let w) = r.events.first { #expect(w.name == "EBGB") } else { Issue.record("expected directToReached") }
-        let later = try #require(nav.update(fix: F.fix(F.ebgb.coordinate, 1310, gs: 120, trk: 20)))
+        let laterFix = nav.update(fix: F.fix(F.ebgb.coordinate, 1310, gs: 120, trk: 20))
+        let later = try #require(laterFix)
         #expect(later.events.isEmpty)
         // Cancel resumes the route at the active leg.
         nav.cancelDirectTo()
@@ -247,7 +261,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         #expect(s.nextWaypointIndex == 1)
         #expect(near(s.distanceToDestinationNM, Geodesy.distanceNM(p, F.pointB) + 0.5 * nmPerDegreeLatitude, 1e-6))
         #expect(nearAngle(s.desiredTrackTrue, Geodesy.initialBearing(p, F.pointB), 1e-6))
-        let r = try #require(nav.update(fix: F.fix(meridianPoint(50.5 - 0.2 / nmPerDegreeLatitude), 600, gs: 120, trk: 0)))
+        let rFix = nav.update(fix: F.fix(meridianPoint(50.5 - 0.2 / nmPerDegreeLatitude), 600, gs: 120, trk: 0))
+        let r = try #require(rFix)
         #expect(r.events == [.waypointPassed(F.wpB, next: F.wpC)])
         #expect(r.mode == .route)
         #expect(r.activeLegIndex == 1)
@@ -261,7 +276,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         let s = try #require(nav.snapshot)
         #expect(s.nextWaypoint == F.wpC)
         #expect(near(s.distanceToDestinationNM, 0.75 * nmPerDegreeLatitude, 1e-6))
-        let r = try #require(nav.update(fix: F.fix(meridianPoint(51.0 - 0.1 / nmPerDegreeLatitude), 1400, gs: 120, trk: 0)))
+        let rFix = nav.update(fix: F.fix(meridianPoint(51.0 - 0.1 / nmPerDegreeLatitude), 1400, gs: 120, trk: 0))
+        let r = try #require(rFix)
         #expect(r.events == [.destinationReached(F.wpC)])
         #expect(r.isArrived)
     }
@@ -271,7 +287,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         nav.directTo(.airport(F.ebgb))
         #expect(nav.snapshot == nil)
         let start = F.ebbr.coordinate
-        let s = try #require(nav.update(fix: F.fix(start, 0, gs: 100, trk: 315)))
+        let sFix = nav.update(fix: F.fix(start, 0, gs: 100, trk: 315))
+        let s = try #require(sFix)
         #expect(s.activeLegStart == start, "the origin is taken from the first fix")
         #expect(s.nextWaypoint?.identifier == "EBGB")
         #expect(near(s.distanceToNextNM, Geodesy.distanceNM(start, F.ebgb.coordinate), 1e-9))
@@ -289,7 +306,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         #expect(s.nextWaypoint == F.wpB)
         #expect(nearAngle(s.desiredTrackTrue, Geodesy.initialBearing(p, F.pointB), 1e-6))
         #expect(near(s.crossTrackErrorNM, 0, 1e-9))
-        let r = try #require(nav.update(fix: F.fix(meridianPoint(50.5 - 0.3 / nmPerDegreeLatitude, eastNM: 0.1), 600, gs: 120, trk: 0)))
+        let rFix = nav.update(fix: F.fix(meridianPoint(50.5 - 0.3 / nmPerDegreeLatitude, eastNM: 0.1), 600, gs: 120, trk: 0))
+        let r = try #require(rFix)
         #expect(r.mode == .route)
         #expect(r.events == [.waypointPassed(F.wpB, next: F.wpC)])
         #expect(r.nextWaypoint == F.wpC)
@@ -307,11 +325,13 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         let along = 0.1 * nmPerDegreeLatitude + 2
         #expect(nearCoordinate(s.interceptPoint, Coordinate(50.0 + along / nmPerDegreeLatitude, 4.0), nm: 0.005))
         // Halfway: still intercepting.
-        let mid = try #require(nav.update(fix: F.fix(meridianPoint(50.12, eastNM: 1), 40, gs: 120, trk: 315)))
+        let midFix = nav.update(fix: F.fix(meridianPoint(50.12, eastNM: 1), 40, gs: 120, trk: 315))
+        let mid = try #require(midFix)
         #expect(mid.mode == .rejoin(.intercept(angleDegrees: 45)))
         #expect(mid.events.isEmpty)
         // Captured within 0.1 NM.
-        let captured = try #require(nav.update(fix: F.fix(meridianPoint(50.14, eastNM: 0.05), 80, gs: 120, trk: 315)))
+        let capturedFix = nav.update(fix: F.fix(meridianPoint(50.14, eastNM: 0.05), 80, gs: 120, trk: 315))
+        let captured = try #require(capturedFix)
         #expect(captured.mode == .route)
         #expect(captured.events == [.routeRejoined(legIndex: 0)])
         #expect(nearAngle(captured.steerToTrue, 0, 2))
@@ -327,7 +347,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         let along = 0.1 * nmPerDegreeLatitude + 2 / tan(30 * Double.pi / 180)
         #expect(nearCoordinate(s.interceptPoint, Coordinate(50.0 + along / nmPerDegreeLatitude, 4.0), nm: 0.005))
         // A coarse fix rate: the next fix is already 0.3 NM right of course.
-        let crossed = try #require(nav.update(fix: F.fix(meridianPoint(50.16, eastNM: 0.3), 120, gs: 120, trk: 30)))
+        let crossedFix = nav.update(fix: F.fix(meridianPoint(50.16, eastNM: 0.3), 120, gs: 120, trk: 30))
+        let crossed = try #require(crossedFix)
         #expect(crossed.mode == .route)
         #expect(crossed.events == [.routeRejoined(legIndex: 0)])
     }
@@ -337,15 +358,17 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
     @Test func trackSmoothingHandlesNorthWrap() throws {
         var nav = makeEngine(smoothing: 2)
         _ = nav.update(fix: F.fix(meridianPoint(50.0), 0, gs: 100, trk: 359))
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(50.0005), 1, gs: 100, trk: 1)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(50.0005), 1, gs: 100, trk: 1))
+        let s = try #require(sFix)
         // Vector EMA with α = 1 − e^(−0.5) = 0.39347: east = −1.74524 + α·3.49048 = −0.37184, north = 99.98477
         // → track = atan2(−0.37184, 99.98477) = −0.21308° = 359.787°.
         #expect(near(s.trackTrue, 359.786918, 1e-4))
         #expect(near(s.groundSpeedKt, 100, 1e-9))
         var worst = 0.0
         for i in 2..<20 {
-            let r = try #require(nav.update(fix: F.fix(meridianPoint(50.0 + Double(i) * 0.0005), Double(i), gs: 100,
-                                                       trk: i % 2 == 0 ? 358 : 2)))
+            let rFix = nav.update(fix: F.fix(meridianPoint(50.0 + Double(i) * 0.0005), Double(i), gs: 100,
+                                             trk: i % 2 == 0 ? 358 : 2))
+            let r = try #require(rFix)
             worst = max(worst, abs(Geodesy.angleDifference(0, try #require(r.trackTrue))))
         }
         #expect(worst < 2.0, "averaging 358°/002° must stay near 000°, never 180°")
@@ -354,7 +377,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
     @Test func groundSpeedSmoothing() throws {
         var nav = makeEngine(smoothing: 2)
         _ = nav.update(fix: F.fix(meridianPoint(50.0), 0, gs: 100, trk: 0))
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(50.0005), 2, gs: 120, trk: 0)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(50.0005), 2, gs: 120, trk: 0))
+        let s = try #require(sFix)
         // α = 1 − e^(−1) = 0.63212 → 100 + 0.63212 × 20 = 112.642.
         #expect(near(s.groundSpeedKt, 112.642411, 1e-5))
     }
@@ -368,7 +392,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         // 10 ft/s = 600 ft/min.
         #expect(near(try #require(last).verticalSpeedFpm, 600, 1e-6))
         // A reported vertical speed wins.
-        let r = try #require(nav.update(fix: F.fix(meridianPoint(50.005), 8, alt: 1080, gs: 100, trk: 0, vs: -300)))
+        let rFix = nav.update(fix: F.fix(meridianPoint(50.005), 8, alt: 1080, gs: 100, trk: 0, vs: -300))
+        let r = try #require(rFix)
         #expect(near(r.verticalSpeedFpm, -300, 1e-9))
     }
 
@@ -376,7 +401,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         var nav = makeEngine()
         let step = 120.0 / 3600 / nmPerDegreeLatitude  // 120 kt northbound, 1 s apart
         _ = nav.update(fix: F.fix(meridianPoint(50.0), 0, gs: nil, trk: nil))
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(50.0 + step), 1, gs: nil, trk: nil)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(50.0 + step), 1, gs: nil, trk: nil))
+        let s = try #require(sFix)
         #expect(near(s.groundSpeedKt, 120, 1e-6))
         #expect(nearAngle(s.trackTrue, 0, 1e-6))
     }
@@ -384,7 +410,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
     @Test func zeroGroundSpeedHasNoETE() throws {
         var nav = makeEngine()
         nav.activate(route: F.northRoute)
-        let s = try #require(nav.update(fix: F.fix(F.pointA, 0, alt: 39, gs: 0, trk: nil)))
+        let sFix = nav.update(fix: F.fix(F.pointA, 0, alt: 39, gs: 0, trk: nil))
+        let s = try #require(sFix)
         #expect(s.eteToNextSeconds == nil)
         #expect(s.etaAtNext == nil)
         #expect(s.eteToDestinationSeconds == nil)
@@ -419,7 +446,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         nav.activate(route: F.northRoute)
         nav.isAirborneOverride = false
         _ = nav.update(fix: F.fix(meridianPoint(50.25), 0, gs: 120, trk: 0))
-        let s = try #require(nav.update(fix: F.fix(meridianPoint(50.25), 600, gs: 120, trk: 0)))
+        let sFix = nav.update(fix: F.fix(meridianPoint(50.25), 600, gs: 120, trk: 0))
+        let s = try #require(sFix)
         #expect(s.airborneSeconds == 0)
         #expect(near(s.fuelRemainingL, 60, 1e-9))
         // ETE to destination 45.03 NM at 120 kt = 1350.9 s → 11.26 L burnt.
@@ -435,7 +463,8 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         var nav = makeEngine()
         nav.activate(route: Route(name: "Empty"))
         #expect(nav.mode == .none)
-        let s = try #require(nav.update(fix: F.fix(F.pointA, 0, gs: 100, trk: 0)))
+        let sFix = nav.update(fix: F.fix(F.pointA, 0, gs: 100, trk: 0))
+        let s = try #require(sFix)
         #expect(s.nextWaypoint == nil)
         #expect(s.distanceToNextNM == nil)
         #expect(near(s.groundSpeedKt, 100))
@@ -445,17 +474,22 @@ private func meridianPoint(_ latitude: Double, eastNM: Double = 0) -> Coordinate
         let one = try #require(nav.snapshot)
         #expect(one.nextWaypoint == F.wpB)
         #expect(near(one.distanceToDestinationNM, 0.5 * nmPerDegreeLatitude, 1e-6))
-        let arrived = try #require(nav.update(fix: F.fix(F.pointB, 900, gs: 100, trk: 0)))
+        let arrivedFix = nav.update(fix: F.fix(F.pointB, 900, gs: 100, trk: 0))
+        let arrived = try #require(arrivedFix)
         #expect(arrived.events == [.destinationReached(F.wpB)])
         #expect(arrived.isArrived)
     }
 
     @Test func rejectsInvalidAndOutOfOrderFixes() throws {
         var nav = makeEngine()
-        #expect(nav.update(fix: F.fix(Coordinate(95, 4), 0)) == nil)
-        #expect(nav.update(fix: F.fix(Coordinate(.nan, 4), 0)) == nil)
-        let s = try #require(nav.update(fix: F.fix(F.pointA, 10, gs: 90, trk: 0)))
-        let old = try #require(nav.update(fix: F.fix(F.pointB, 5, gs: 90, trk: 0)))
+        let outOfRange = nav.update(fix: F.fix(Coordinate(95, 4), 0))
+        let notANumber = nav.update(fix: F.fix(Coordinate(.nan, 4), 0))
+        #expect(outOfRange == nil)
+        #expect(notANumber == nil)
+        let sFix = nav.update(fix: F.fix(F.pointA, 10, gs: 90, trk: 0))
+        let s = try #require(sFix)
+        let oldFix = nav.update(fix: F.fix(F.pointB, 5, gs: 90, trk: 0))
+        let old = try #require(oldFix)
         #expect(old == s)
         #expect(nav.lastFix?.coordinate == F.pointA)
     }

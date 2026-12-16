@@ -122,7 +122,7 @@ extension Notam {
     }
 
     /// Short status relative to `now`: "Active · ends in 3 h", "Starts in 2 d 4 h",
-    /// "Inactive · next active in 40 min", "Expired 2 h ago", …
+    /// "Active · estimated end in 47 d", "Inactive · next active in 40 min", "Expired 2 h ago", …
     public func statusText(at now: Date) -> String {
         let act = activity(at: now)
         switch act {
@@ -142,6 +142,9 @@ extension Notam {
             if let current = activePeriods(from: now, to: horizon).first(where: { $0.start <= now && now < $0.end }),
                current.end < horizon {
                 return "Active · ends in \(NotamUTC.durationText(current.end.timeIntervalSince(now)))"
+            }
+            if isEndEstimated, !isPermanent, let c = validUntil, c > now {
+                return "Active · estimated end in \(NotamUTC.durationText(c.timeIntervalSince(now)))"
             }
             return isPermanent ? "Active · permanent" : "Active"
         case .inactive:

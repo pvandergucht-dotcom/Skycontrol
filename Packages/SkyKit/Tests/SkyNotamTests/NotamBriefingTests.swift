@@ -111,8 +111,11 @@ E) RWY 11/29 CLSD DUE WIP. CLOSURE EXTENDED.)
         let ids = Set(high.items.map(\.notam.identifierText))
         #expect(ids.contains("A3300/26"))     // FL100–FL245 now relevant
         #expect(ids.contains("B0456/26"))     // GND–FL095 overlaps 8000–12500 ft
-        #expect(!ids.contains("B0500/26"))    // GND–FL045 below the band
-        #expect(reason(high, "EBBU B0500/26") == .outsideAltitudeBand)
+        // GND–FL045 is below the cruise band, but the single EBAW–EBSP leg starts and
+        // ends on the ground, so the climb and descent pass through it.
+        #expect(ids.contains("B0500/26"))
+        let low = briefing(notams) { $0.altitudeBand = VerticalBand(lower: .feetMSL(1500), upper: .feetMSL(3000)) }
+        #expect(reason(low, "EBBU A3300/26") == .outsideAltitudeBand)   // FL100–FL245 above 500–4000 ft
     }
 
     @Test func legAltitudesMatter() {

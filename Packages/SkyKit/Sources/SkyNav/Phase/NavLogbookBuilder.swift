@@ -39,6 +39,17 @@ public struct NavLogbookBuilder: Sendable {
             self.pilotInCommandName = pilotInCommandName
             self.function = function
         }
+
+        /// Lenient decoding: missing or malformed keys fall back to the defaults.
+        public init(from decoder: any Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            let d = Options()
+            airportSearchRadiusNM = c.navValue(.airportSearchRadiusNM, default: d.airportSearchRadiusNM)
+            nightTimeBasis = c.navValue(.nightTimeBasis, default: d.nightTimeBasis)
+            nightSampleSeconds = c.navValue(.nightSampleSeconds, default: d.nightSampleSeconds)
+            pilotInCommandName = c.navValue(.pilotInCommandName, default: d.pilotInCommandName)
+            function = c.navValue(.function, default: d.function)
+        }
     }
 
     public var airports: [Airport]

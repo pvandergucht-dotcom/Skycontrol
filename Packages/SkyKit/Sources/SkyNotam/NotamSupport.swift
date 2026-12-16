@@ -140,6 +140,24 @@ enum NotamTextUtil {
         return Double(t)
     }
 
+    /// A number in an altitude or height ("1500", "1,500", "1.500", "152.4").
+    ///
+    /// Altitudes and heights are whole feet or metres in practice, so a `,` or `.`
+    /// followed by groups of exactly three digits is a thousands separator
+    /// ("2,500FT" is 2500 ft, never 2.5 ft); anything else is a decimal separator.
+    static func altitudeNumber(_ text: String) -> Double? {
+        for separator: Character in [",", "."] where text.contains(separator) {
+            let groups = text.split(separator: separator, omittingEmptySubsequences: false)
+            let other: Character = separator == "," ? "." : ","
+            guard groups.count >= 2, !text.contains(other),
+                  let first = groups.first, (1...3).contains(first.count),
+                  groups.allSatisfy({ $0.allSatisfy(\.isNotamDigit) }),
+                  groups.dropFirst().allSatisfy({ $0.count == 3 }) else { continue }
+            return Double(groups.joined())
+        }
+        return double(text)
+    }
+
     /// Deterministic FNV-1a hash (Swift's `hashValue` is randomised per process).
     static func stableHash(_ text: String) -> String {
         var h: UInt64 = 0xcbf2_9ce4_8422_2325

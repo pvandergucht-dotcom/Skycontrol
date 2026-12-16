@@ -345,11 +345,16 @@ public struct Notam: Identifiable, Codable, Hashable, Sendable {
     /// Item A joined: "EBAW", "EBBR EBAW".
     public var locationsText: String { locations.joined(separator: " ") }
 
-    /// True when `other` is the NOTAM this one replaces or cancels (same number,
-    /// and same FIR when both FIRs are known).
+    /// True when `other` is the NOTAM this one replaces or cancels: same number
+    /// from the same State.
+    ///
+    /// NOTAM numbers are allocated by the issuing NOTAM office, which may serve
+    /// several FIRs (Brussels EBBU and EBUR), and a NOTAMC is sometimes passed on
+    /// without its Q-line, so its issuer is then an aerodrome of item A. The ICAO
+    /// nationality letters of the issuers (`EB`, `EH`, `LF` …) are therefore compared.
     public func references(_ other: Notam) -> Bool {
         guard kind != .new, let ref = referencedIdentifier, let otherID = other.identifier, ref == otherID else { return false }
-        if let a = issuer, let b = other.issuer { return a == b }
+        if let a = issuer, let b = other.issuer, a.count >= 2, b.count >= 2 { return a.prefix(2) == b.prefix(2) }
         return true
     }
 

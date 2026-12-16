@@ -8,7 +8,9 @@ public struct NotamBriefingRequest: Hashable, Sendable {
     /// Half-width of the corridor around the route centre-line, NM.
     public var corridorHalfWidthNM: Double
     /// Fixed altitude band to brief (ft AMSL / FL). Nil: use the route's leg
-    /// altitudes, from the ground on the first and last legs.
+    /// altitudes. Either way the first and last legs (and legs to alternates) are
+    /// briefed down to the ground, because the aircraft climbs out of and descends
+    /// into the aerodromes through every lower level.
     public var altitudeBand: VerticalBand?
     /// Added above and below the flight altitudes when testing NOTAM vertical limits.
     public var verticalMarginFt: Double
@@ -334,7 +336,7 @@ public struct NotamBriefing: Hashable, Sendable {
         func band(_ altitude: Double, fromGround: Bool) -> (Double, Double) {
             if let b = request.altitudeBand {
                 let lo = b.lower.altitudeFt(groundElevationFt: 0), hi = b.upper.altitudeFt(groundElevationFt: request.maxTerrainElevationFt)
-                return (max(0, lo - margin), hi + margin)
+                return (fromGround ? 0 : max(0, lo - margin), hi + margin)
             }
             return (fromGround ? 0 : max(0, altitude - margin), altitude + margin)
         }

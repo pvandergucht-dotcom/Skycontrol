@@ -44,10 +44,13 @@ public enum NotamQCode {
         }
     }
 
-    /// Decodes a full code ("QRTCA", "rtca", "QOBCE"). Returns nil when it has fewer than 3 letters.
+    /// Decodes a full code ("QRTCA", "rtca", "QOBCE", truncated "QRTC"). Returns nil
+    /// when fewer than two subject letters remain.
     public static func decode(_ code: String) -> Decoded? {
         var c = code.uppercased().filter(\.isNotamLetter)
-        if c.count == 5 || (c.count >= 3 && c.first == "Q" && c.count != 4) { c = String(c.dropFirst()) }
+        // No subject starts with Q, so a leading Q is always the code's "Q" prefix
+        // (also in a truncated "QRTC", which must read subject RT, not QR).
+        if (c.first == "Q" && c.count >= 3) || c.count == 5 { c = String(c.dropFirst()) }
         guard c.count >= 2 else { return nil }
         let chars = Array(c)
         let subj = String(chars[0...1])

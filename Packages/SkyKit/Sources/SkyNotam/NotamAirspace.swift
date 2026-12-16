@@ -51,10 +51,13 @@ public enum NotamAirspaceConverter {
     }
 
     /// Obstacles announced by NOTAM (cranes, masts, …) that are still current.
-    public static func obstacles(from notams: [Notam], start: Date? = nil, end: Date? = nil) -> [Obstacle] {
+    /// - Parameter elevationProvider: terrain used to turn heights above ground into
+    ///   elevations (see `Notam.obstacles(elevationProvider:)`).
+    public static func obstacles(from notams: [Notam], start: Date? = nil, end: Date? = nil,
+                                 elevationProvider: (any ElevationProvider)? = nil) -> [Obstacle] {
         NotamBriefing.currentNotams(notams).flatMap { n -> [Obstacle] in
             if let s = start, let e = end, !n.overlaps(start: s, end: e) { return [] }
-            return n.obstacles
+            return n.obstacles(elevationProvider: elevationProvider)
         }
     }
 
@@ -71,9 +74,31 @@ public enum NotamAirspaceConverter {
     }
 }
 
+extension NotamAirspaceConverter {
+    /// Q-code conditions saying the restriction no longer applies (deactivated,
+    /// cancelled, completely withdrawn, completed, operation cancelled, resumed
+    /// normal operation). Such NOTAMs are briefed but never drawn as active areas.
+    public static let releasingConditionCodes: Set<String> = ["CD", "CN", "AW", "CC", "HQ", "AK"]
+
+    /// Q-code subjects that are lines or points, not volumes (ATS/RNAV routes,
+    /// reporting/significant points, minimum altitudes and usable levels). Their
+    /// Q-line circle is only an area of influence, so it is not turned into an airspace;
+    /// a polygon or circle written in item E still is.
+    public static let nonAreaSubjectCodes: Set<String> = ["AR", "AN", "AP", "AX", "AA", "AL"]
+}
+
 extension Notam {
-    /// An area NOTAM: airspace or navigation-warning subject with usable geometry.
-    public var isAreaNotam: Bool { kind != .cancel && category == .airspaceWarnings && !areas.isEmpty }
+    /// An area NOTAM: airspace or navigation-warning subject with usable geometry
+    /// that establishes (rather than releases) a restriction. See
+    /// `NotamAirspaceConverter.releasingConditionCodes` and `.nonAreaSubjectCodes`.
+    public var isAreaNotam: Bool {
+        guard kind != .cancel, category == .airspaceWarnings else { return false }
+        if let c = qLine?.conditionCode, NotamAirspaceConverter.releasingConditionCodes.contains(c) { return false }
+        if !textAreas.isEmpty { return true }
+        guard qLineArea != nil else { return false }
+        if let s = qLine?.subjectCode, NotamAirspaceConverter.nonAreaSubjectCodes.contains(s) { return false }
+        return true
+    }
 
     /// The NOTAM as a temporary airspace (`type == .notam`, id = `Notam.id`), or nil
     /// when it is not an area NOTAM. Circles are tessellated into polygons; the
@@ -94,12 +119,27 @@ extension Notam {
                         remarks: remarks, source: "NOTAM \(id)")
     }
 
-    /// Obstacles described by an obstacle NOTAM (best effort). Height and elevation
-    /// are read from phrases such as "HGT 150FT AGL", "ELEV 330FT AMSL", "45M AGL".
-    /// When only the height is known, the elevation is set to the height (ground
-    /// assumed at sea level — check the text); when only the elevation is known,
-    /// the height is unknown and reported as 0.
-    public var obstacles: [Obstacle] {
+    /// Obstacles described by an obstacle NOTAM (best effort), without terrain data.
+    /// Same as `obstacles(elevationProvider: nil)`.
+    public var obstacles: [Obstacle] { obstacles(elevationProvider: nil) }
+
+    /// Obstacles described by an obstacle NOTAM (best effort): one per coordinate in
+    /// item E, else at the Q-line centre.
+    ///
+    /// Heights are read from phrases such as "HGT 150FT AGL", "ELEV 330FT AMSL",
+    /// "45M AGL". When several obstacles share one NOTAM, every obstacle gets the
+    /// **highest** height and elevation written in the text (conservative — the text
+    /// does not reliably say which value belongs to which position).
+    ///
+    /// When only the height above ground is given, the top (AMSL) is the terrain
+    /// elevation from `elevationProvider` plus the height; without terrain data it is
+    /// the Q-line upper limit when that is at least the height and at most 3000 ft
+    /// above it (by the EUROCONTROL OPADD convention the obstacle top rounded up to
+    /// the next 100 ft — unverified, check the text), else the height itself (ground
+    /// assumed at sea level, which under-states the top: check the text). When
+    /// only the elevation is given, the height is derived from the terrain if known,
+    /// else reported as 0.
+    public func obstacles(elevationProvider: (any ElevationProvider)?) -> [Obstacle] {
         guard kind != .cancel, category == .obstacles else { return [] }
         var points = NotamGeometryParser.coordinates(in: text)
         if points.isEmpty, let c = qLine?.center { points = [c] }
@@ -107,34 +147,56 @@ extension Notam {
         let words = NotamTextDecoder.tokenize(text.uppercased()).filter(\.isWord).map(\.text)
         let (heightAGL, elevation) = Self.obstacleHeights(words)
         guard heightAGL != nil || elevation != nil else { return [] }
+        let qLineTop: Double? = qLine?.upperFL.flatMap { (1..<999).contains($0) ? Double($0 * 100) : nil }
         let type = Self.obstacleType(words)
         let lighted = Self.isLighted(words)
         return points.enumerated().map { k, p in
-            Obstacle(id: points.count == 1 ? id : "\(id)#\(k + 1)", type: type, coordinate: p,
-                     elevationFt: elevation ?? heightAGL ?? 0, heightAGLFt: heightAGL ?? 0, lighted: lighted,
-                     name: "\(title) (\(identifierText))", source: "NOTAM \(id)")
+            let ground = elevationProvider?.elevationFt(at: p)
+            var top = elevation
+            var height = heightAGL
+            if top == nil, let h = height {
+                if let g = ground {
+                    top = g + h
+                } else if let q = qLineTop, q >= h, q - h <= Self.maxQLineTerrainAllowanceFt {
+                    top = q
+                } else {
+                    top = h
+                }
+            }
+            if height == nil, let e = top, let g = ground { height = max(0, e - g) }
+            return Obstacle(id: points.count == 1 ? id : "\(id)#\(k + 1)", type: type, coordinate: p,
+                            elevationFt: top ?? 0, heightAGLFt: height ?? 0, lighted: lighted,
+                            name: "\(title) (\(identifierText))", source: "NOTAM \(id)")
         }
     }
 
+    /// A Q-line upper limit more than this above the obstacle height is taken as a
+    /// generic value rather than the obstacle top, and ignored.
+    static let maxQLineTerrainAllowanceFt = 3000.0
+
+    /// Highest height above ground and highest elevation (both ft) written in the words.
     static func obstacleHeights(_ w: [String]) -> (agl: Double?, amsl: Double?) {
         var agl: Double?, amsl: Double?
         var k = 0
         while k < w.count {
             var valueFt: Double?
             var consumed = 1
-            if let (num, unit) = NotamTextDecoder.splitNumberUnit(w[k]), let v = NotamTextUtil.double(num), unit == "FT" || unit == "M" {
+            if let (num, unit) = NotamTextDecoder.splitNumberUnit(w[k]), let v = NotamTextUtil.altitudeNumber(num), unit == "FT" || unit == "M" {
                 valueFt = unit == "M" ? UnitConversion.metersToFeet(v) : v
-            } else if let v = NotamTextUtil.double(w[k]), k + 1 < w.count, w[k + 1] == "FT" || w[k + 1] == "M" {
+            } else if let v = NotamTextUtil.altitudeNumber(w[k]), k + 1 < w.count, w[k + 1] == "FT" || w[k + 1] == "M" {
                 valueFt = w[k + 1] == "M" ? UnitConversion.metersToFeet(v) : v
                 consumed = 2
             }
-            if let v = valueFt {
+            if let v = valueFt?.rounded() {
                 let next = w[notamSafe: k + consumed] ?? ""
                 let prev = w[notamSafe: k - 1] ?? ""
-                if next == "AGL" || prev == "HGT" || prev == "HEIGHT" {
-                    if agl == nil { agl = v.rounded() }
-                } else if next == "AMSL" || next == "MSL" || prev == "ELEV" || prev == "ELEVATION" {
-                    if amsl == nil { amsl = v.rounded() }
+                // An explicit reference after the value wins over the word before it.
+                if next == "AMSL" || next == "MSL" {
+                    amsl = max(amsl ?? v, v)
+                } else if next == "AGL" || prev == "HGT" || prev == "HEIGHT" {
+                    agl = max(agl ?? v, v)
+                } else if prev == "ELEV" || prev == "ELEVATION" {
+                    amsl = max(amsl ?? v, v)
                 }
             }
             k += consumed

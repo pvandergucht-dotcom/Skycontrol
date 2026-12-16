@@ -65,7 +65,7 @@ public enum NotamParser {
         var starts: [Int] = []
         var i = 0
         while i < u.count {
-            if let h = scanHeader(u, at: i) {
+            if let h = scanHeader(u, at: i), startsNotam(u, header: h, at: i) {
                 starts.append(openingParenthesis(before: i, in: u) ?? i)
                 i = h.end
             } else {
@@ -162,19 +162,27 @@ public enum NotamParser {
         // Body bounds: strip the enclosing parentheses.
         var start = 0, end = u.count
         while start < end, u[start].isNotamSpace || u[start].isWhitespace { start += 1 }
+        // FAA-style trailers ("CREATED: … SOURCE: …") after the NOTAM.
+        if let cut = find("CREATED:", in: u, from: start, to: end) { end = cut }
+        while end > start, u[end - 1].isWhitespace || u[end - 1].isNotamSpace { end -= 1 }
         if start < end, u[start] == "(" {
             start += 1
-            if let close = matchingParenthesis(u, open: start - 1) { end = close }
-        }
-        while end > start, u[end - 1].isWhitespace || u[end - 1].isNotamSpace { end -= 1 }
-        if end > start, u[end - 1] == ")" {
+            if end > start, u[end - 1] == ")" {
+                // The NOTAM ends with its closing parenthesis. Counting parentheses
+                // instead would stop at numbered lists in item E ("1) TWY B CLSD").
+                end -= 1
+            } else {
+                // Text after the NOTAM: the closer is the last ")" that is not an item marker's.
+                let markerParens = Set(itemMarkers(in: u, from: start, to: end).map { $0.position + 1 })
+                if let close = (start..<end).last(where: { u[$0] == ")" && !markerParens.contains($0) }) { end = close }
+            }
+        } else if end > start, u[end - 1] == ")" {
             let markerParens = Set(itemMarkers(in: u, from: start, to: end).map { $0.position + 1 })
             let opens = u[start..<end].filter { $0 == "(" }.count
             let closes = (start..<end).filter { u[$0] == ")" && !markerParens.contains($0) }.count
             if closes > opens && !markerParens.contains(end - 1) { end -= 1 }
         }
-        // FAA-style trailers ("CREATED: … SOURCE: …") after the NOTAM.
-        if let cut = find("CREATED:", in: u, from: start, to: end) { end = cut }
+        while end > start, u[end - 1].isWhitespace || u[end - 1].isNotamSpace { end -= 1 }
 
         // Header.
         var identifier: NotamIdentifier?
@@ -297,7 +305,12 @@ public enum NotamParser {
     // MARK: - Scanning helpers
 
     struct Header { var identifier: NotamIdentifier; var kind: NotamKind; var end: Int }
-    struct Marker { var letter: Character; var position: Int }
+    struct Marker {
+        var letter: Character
+        var position: Int
+        /// Glued to a preceding digit ("…1400E) RWY"), typically a line break lost in copying.
+        var afterDigit = false
+    }
 
     /// Original and uppercased characters with a 1:1 index mapping.
     static func characters(_ text: String) -> ([Character], [Character]) {
@@ -325,6 +338,25 @@ public enum NotamParser {
         return Header(identifier: id, kind: kind, end: j)
     }
 
+    /// Whether a header found at `i` starts a NOTAM rather than being quoted inside
+    /// item E ("… REPLACES A0123/26 NOTAMN ISSUED …"): it must begin the text or a
+    /// line (optionally after "("), or be followed — after the referenced number of
+    /// a NOTAMR/NOTAMC — by an item marker.
+    static func startsNotam(_ u: [Character], header h: Header, at i: Int) -> Bool {
+        var k = i - 1
+        while k >= 0, u[k] == " " || u[k] == "\t" { k -= 1 }
+        if k < 0 || u[k] == "(" || u[k] == "\n" || u[k] == "\r" || u[k] == "\r\n" { return true }
+        var j = h.end
+        func skipSpaces() { while let ch = u[notamSafe: j], ch.isWhitespace || ch.isNotamSpace { j += 1 } }
+        skipSpaces()
+        if h.kind != .new, let (_, refEnd) = NotamIdentifier.scan(u, at: j) {
+            j = refEnd
+            skipSpaces()
+        }
+        guard let letter = u[notamSafe: j], u[notamSafe: j + 1] == ")" else { return false }
+        return "QABCDEFG".contains(letter)
+    }
+
     /// Item markers `Q)`, `A)` … `G)` that start a token.
     static func itemMarkers(in u: [Character], from: Int, to: Int) -> [Marker] {
         var out: [Marker] = []
@@ -335,6 +367,8 @@ public enum NotamParser {
                 let prev = p > 0 ? u[p - 1] : " "
                 if p == from || prev.isWhitespace || prev.isNotamSpace || prev == "(" || prev == ")" {
                     out.append(Marker(letter: u[p], position: p))
+                } else if prev.isNotamDigit {
+                    out.append(Marker(letter: u[p], position: p, afterDigit: true))
                 }
             }
             p += 1
@@ -345,14 +379,15 @@ public enum NotamParser {
     /// Markers in strict ICAO order (Q, A, B, C, D, E, F, G). Markers that appear
     /// out of order are treated as part of the preceding item's text, and F)/G)
     /// after E) must be followed by a short limit, so "(A)" or "TWY B)" inside
-    /// item E never start a new item.
+    /// item E never start a new item. Markers glued to a digit ("…1400E)") are
+    /// accepted up to item E only.
     static func acceptedMarkers(_ u: [Character], from: Int, to: Int) -> [Marker] {
         let order: [Character: Int] = ["Q": 0, "A": 1, "B": 2, "C": 3, "D": 4, "E": 5, "F": 6, "G": 7]
         let all = itemMarkers(in: u, from: from, to: to)
         var accepted: [Marker] = []
         var last = -1
         for (k, m) in all.enumerated() {
-            guard let o = order[m.letter], o > last else { continue }
+            guard let o = order[m.letter], o > last, !(m.afterDigit && o >= 6) else { continue }
             if o >= 6, last >= 5 {
                 // Content until the next later marker (or the end) must look like a limit.
                 let nextPos = all[(k + 1)...].first { (order[$0.letter] ?? 0) > o }?.position ?? to
@@ -371,21 +406,6 @@ public enum NotamParser {
         return k >= 0 && u[k] == "(" ? k : nil
     }
 
-    /// The `)` closing the `(` at `open`, ignoring the `)` of item markers (`Q)`, `A)` …).
-    static func matchingParenthesis(_ u: [Character], open: Int) -> Int? {
-        let markerParens = Set(itemMarkers(in: u, from: open + 1, to: u.count).map { $0.position + 1 })
-        var depth = 0
-        var k = open
-        while k < u.count {
-            if u[k] == "(" { depth += 1 } else if u[k] == ")", !markerParens.contains(k) {
-                depth -= 1
-                if depth == 0 { return k }
-            }
-            k += 1
-        }
-        return nil
-    }
-
     static func find(_ needle: String, in u: [Character], from: Int, to: Int) -> Int? {
         let n = Array(needle)
         guard !n.isEmpty, to - from >= n.count else { return nil }
@@ -402,8 +422,8 @@ public enum NotamParser {
         var out: [String] = []
         for t in tokens {
             let s = String(t)
-            // ICAO location indicators are four letters.
-            if s.count == 4, s.allSatisfy(\.isNotamLetter), !out.contains(s) {
+            // ICAO location indicators are four letters ("EBBU PART 2 OF 3" is not a list of locations).
+            if s.count == 4, s.allSatisfy(\.isNotamLetter), s != "PART", !out.contains(s) {
                 out.append(s)
             }
         }
@@ -417,8 +437,14 @@ public enum NotamParser {
             guard q.fir == nil, tok.count == 4, tok.allSatisfy(\.isNotamLetter) else { return false }
             q.fir = tok
         case 1:
-            guard q.code == nil, tok.first == "Q", (3...5).contains(tok.count), tok.allSatisfy(\.isNotamLetter) else { return false }
-            q.code = tok
+            guard q.code == nil, tok.allSatisfy(\.isNotamLetter) else { return false }
+            if tok.first == "Q", (3...5).contains(tok.count) {
+                q.code = tok
+            } else if tok.count == 4, q.fir != nil, NotamPurpose(letters: tok) == nil {
+                q.code = "Q" + tok   // "EBBU/RTCA/…": code written without its leading Q
+            } else {
+                return false
+            }
         case 2:
             guard q.traffic == nil, let t = NotamTraffic(code: tok) else { return false }
             q.traffic = t

@@ -405,7 +405,7 @@ private func area(_ id: String, _ name: String, _ type: AirspaceType, _ cls: Air
         u = monitor.update(F.state(F.ebaw.coordinate, t: 2), airspaces: airspaces)
         #expect(u.newAlerts.count == 1)
         monitor.acknowledgeAll()
-        #expect(monitor.alerts.allSatisfy(\.isAcknowledged))
+        #expect(monitor.alerts.allSatisfy { $0.isAcknowledged })
         monitor.reset()
         #expect(monitor.alerts.isEmpty)
         u = monitor.update(F.state(F.ebaw.coordinate, t: 3), airspaces: airspaces)

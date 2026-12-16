@@ -7,3 +7,4 @@ xcuserdata/
 *.xcworkspace/xcuserdata/
 Packages/SkyKit/.build/
 build/
+__pycache__/

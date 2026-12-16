@@ -27,11 +27,14 @@ public struct NotamArea: Codable, Hashable, Sendable {
         self.origin = origin
     }
 
-    /// The area as a closed ring (circles tessellated with `segments` points).
+    /// The area as a closed ring, first point repeated at the end (circles
+    /// tessellated with `segments` points; open polygons are closed).
     public func ring(segments: Int = 72) -> [Coordinate] {
         switch shape {
         case .circle(let c, let r): return Geodesy.circle(center: c, radiusNM: max(0.05, r), segments: segments)
-        case .polygon(let p): return p
+        case .polygon(let p):
+            if p.count >= 3, let f = p.first, let l = p.last, f != l { return p + [f] }
+            return p
         }
     }
 
@@ -282,7 +285,7 @@ public enum NotamGeometryParser {
         let a = Array(NotamTextDecoder.tokenize(after).filter(\.isWord).map(\.text).prefix(5))
         if a.contains(where: { $0 == "RADIUS" || $0 == "RAD" }), let r = firstDistance(a) { return r }
         // Before: "… RADIUS 0.5NM CENTRED ON <c>", "WI 2NM RADIUS OF <c>", "WI 500M OF <c>".
-        let b = Array(NotamTextDecoder.tokenize(before).filter(\.isWord).map(\.text).suffix(7))
+        let b = Array(NotamTextDecoder.tokenize(before).filter(\.isWord).map(\.text).suffix(10))
         guard let last = b.last, ["ON", "OF", "AROUND", "CENTRE", "CENTER", "CENTRED", "CENTERED", "AT", "PSN"].contains(last) else { return nil }
         let keywords: Set<String> = ["RADIUS", "RAD", "WI", "WITHIN", "CIRCLE"]
         guard b.contains(where: keywords.contains) else { return nil }
@@ -309,16 +312,20 @@ public enum NotamGeometryParser {
         return text
     }
 
+    /// Words after a number that make it a height, not a horizontal distance ("500M AMSL").
+    static let heightQualifiers: Set<String> = ["AMSL", "AGL", "MSL", "SFC", "GND", "QNH", "ALT", "HGT", "ELEV", "HIGH"]
+
     /// Distance tokens: "2NM", "0.5NM", "1KM", "500M", or "2" followed by "NM".
+    /// Heights such as "500M AMSL" are skipped.
     static func distances(_ words: [String]) -> [Double] {
         var out: [Double] = []
         var k = 0
         while k < words.count {
             let w = words[k]
             if let (num, unit) = NotamTextDecoder.splitNumberUnit(w), let v = NotamTextUtil.double(num), let nm = toNM(v, unit) {
-                out.append(nm)
+                if !heightQualifiers.contains(words[notamSafe: k + 1] ?? "") { out.append(nm) }
             } else if let v = NotamTextUtil.double(w), k + 1 < words.count, let nm = toNM(v, words[k + 1]) {
-                out.append(nm)
+                if !heightQualifiers.contains(words[notamSafe: k + 2] ?? "") { out.append(nm) }
                 k += 1
             }
             k += 1
@@ -348,7 +355,7 @@ public enum NotamVerticalLimitParser {
         while let last = s.last, last == ")" || last == "." { s.removeLast() }
         let compact = s.filter { !$0.isWhitespace }
         guard !compact.isEmpty else { return nil }
-        if compact.hasPrefix("UNL") || compact == "UNLIMITED" { return .unlimited }
+        if ["UNL", "UNLTD", "UNLIMITED"].contains(compact) { return .unlimited }
         if ["GND", "SFC", "SURFACE", "GROUND", "GL"].contains(compact) || compact.hasPrefix("GND") || compact.hasPrefix("SFC") {
             return .ground
         }
@@ -360,7 +367,8 @@ public enum NotamVerticalLimitParser {
         var body = Substring(compact)
         for p in ["ALT", "HGT"] where body.hasPrefix(p) { body = body.dropFirst(p.count) }
         let numText = body.prefix { $0.isNotamDigit || $0 == "." || $0 == "," }
-        guard !numText.isEmpty, let value = NotamTextUtil.double(String(numText)) else { return nil }
+        // "2,500FT" is 2500 ft (thousands separator), not 2.5 ft.
+        guard !numText.isEmpty, let value = NotamTextUtil.altitudeNumber(String(numText)) else { return nil }
         var rest = String(body.dropFirst(numText.count))
         var feet = value
         if rest.hasPrefix("FT") {

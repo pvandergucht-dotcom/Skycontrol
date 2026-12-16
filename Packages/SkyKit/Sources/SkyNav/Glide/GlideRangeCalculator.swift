@@ -136,6 +136,20 @@ public struct GlideRangeCalculator: Sendable {
             self.init(bestGlideKIAS: performance.bestGlideKIAS, glideRatio: performance.glideRatio,
                       safetyHeightFt: safetyHeightFt)
         }
+
+        /// Lenient decoding: missing or malformed keys fall back to the defaults.
+        public init(from decoder: any Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            let d = Configuration()
+            bestGlideKIAS = c.navValue(.bestGlideKIAS, default: d.bestGlideKIAS)
+            bestGlideTASKt = c.navValue(.bestGlideTASKt, default: d.bestGlideTASKt)
+            glideRatio = c.navValue(.glideRatio, default: d.glideRatio)
+            safetyHeightFt = c.navValue(.safetyHeightFt, default: d.safetyHeightFt)
+            bearingStepDegrees = c.navValue(.bearingStepDegrees, default: d.bearingStepDegrees)
+            isaDeviationC = c.navValue(.isaDeviationC, default: d.isaDeviationC)
+            terrainStepNM = c.navValue(.terrainStepNM, default: d.terrainStepNM)
+            enrouteTerrainClearanceFt = c.navValue(.enrouteTerrainClearanceFt, default: d.enrouteTerrainClearanceFt)
+        }
     }
 
     public var configuration: Configuration

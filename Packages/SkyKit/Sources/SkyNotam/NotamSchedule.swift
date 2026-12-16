@@ -5,14 +5,17 @@ import SkyCore
 ///
 /// Understood forms (UTC times): `H24`, `DAILY 0700-1500`, `DLY 0700-1500`,
 /// `0600-1800`, `MON-FRI 0800-1600`, `MON WED FRI 0800-1200 1300-1700`,
-/// `MON-FRI 0700-1100, SAT 0900-1200`, `DAILY 0800-1600 EXC SUN`, `SR-SS`,
+/// `MON-FRI 0700-1100 AND 1300-1700`, `MON-FRI 0700-1100, SAT 0900-1200`,
+/// `DAILY 0800-1600 EXC SUN`, `DAILY 0800-1200 EXC SUN, SAT 1300-1500`,
+/// `0800-1600 MON-FRI` (days after the times), `08:00-16:00`, `SR-SS`,
 /// `SR MINUS30-SS PLUS30`, `HJ`, `HN`, `DEC 15 16 0800-1200`, `DEC 15-17 0800-1200`,
 /// `DEC 15 0800-1200 17 0900-1100`, `DEC 30-JAN 02 0900-1500`,
 /// `DEC 15 0800-DEC 17 1600` (one continuous period) and ranges crossing
 /// midnight (`2200-0600`, starting on the listed day).
 ///
-/// Anything else leaves `isInterpreted == false`; callers must then treat the
-/// NOTAM as possibly active during its whole B–C validity.
+/// Anything else — including ambiguous exception lists such as
+/// `DAILY 0800-1200 EXC SUN SAT 1300-1500` — leaves `isInterpreted == false`;
+/// callers must then treat the NOTAM as possibly active during its whole B–C validity.
 public struct NotamSchedule: Codable, Hashable, Sendable {
     /// ISO weekday (Monday = 1).
     public enum Weekday: Int, Codable, Sendable, CaseIterable, Comparable {
@@ -276,6 +279,11 @@ public struct NotamSchedule: Codable, Hashable, Sendable {
 
 // MARK: - Tokeniser / parser
 
+extension NotamSchedule.Rule {
+    /// No day selection and no exceptions ("0800-1600" on its own).
+    var isUnrestricted: Bool { weekdays.isEmpty && dates.isEmpty && excludedWeekdays.isEmpty && excludedDates.isEmpty }
+}
+
 struct ScheduleParser {
     var tokens: [String]
     var i = 0
@@ -291,17 +299,25 @@ struct ScheduleParser {
     var month: Int?
     var exclusionMode = false
     var lastWasRanges = false
+    /// Index of an unrestricted rule whose times came first ("0800-1600 MON-FRI"):
+    /// day selectors that follow it without times of their own belong to it.
+    var trailingTarget: Int?
 
     init(text: String) {
         var s = text.uppercased()
-        for (from, to) in [(",", " "), (";", " "), ("–", " - "), ("—", " - "), ("-", " - "), ("&", " AND "), (".", " ")] {
+        // "," and ";" separate groups ("MON-FRI 0800-1600, SAT 0900-1200") and are kept as "," tokens.
+        for (from, to) in [(",", " , "), (";", " , "), ("–", " - "), ("—", " - "), ("-", " - "), ("&", " AND "), (".", " ")] {
             s = s.replacingOccurrences(of: from, with: to)
         }
         var toks: [String] = []
         for raw in s.split(whereSeparator: { $0.isWhitespace }) {
             var t = String(raw)
-            // "0800Z" → "0800".
-            if t.count == 5, t.hasSuffix("Z"), t.dropLast().allSatisfy(\.isNotamDigit) { t = String(t.dropLast()) }
+            let isClock: (Substring) -> Bool = { part in !part.isEmpty && part.allSatisfy { ch in ch.isNotamDigit || ch == ":" } }
+            // "0800Z" / "0800UTC" → "0800".
+            if t.count > 3, t.hasSuffix("UTC"), isClock(t.dropLast(3)) { t = String(t.dropLast(3)) }
+            if t.count > 1, t.hasSuffix("Z"), isClock(t.dropLast()) { t = String(t.dropLast()) }
+            // "08:00" → "0800".
+            if t.count == 5, Array(t)[2] == ":", isClock(Substring(t)) { t = t.replacingOccurrences(of: ":", with: "") }
             // "MINUS30" → "MINUS", "30"; "PLUS15" → "PLUS", "15".
             var split = false
             for p in ["MINUS", "PLUS"] where t.hasPrefix(p) && t.count > p.count {
@@ -321,7 +337,15 @@ struct ScheduleParser {
         while i < tokens.count {
             let t = tokens[i]
             if ["DAILY", "DLY"].contains(t) {
-                explicitDaily = true; exclusionMode = false; lastWasRanges = false; i += 1
+                // "0800-1600 DAILY": a trailing DAILY only repeats what the bare times say.
+                let repeatsBareTimes = lastWasRanges && !hasPendingSelector && !exclusionMode && rules.last?.isUnrestricted == true
+                if !repeatsBareTimes { explicitDaily = true; exclusionMode = false; lastWasRanges = false }
+                i += 1
+            } else if t == "," {
+                // A comma after an exception list ends it when a new day group with times follows:
+                // "DAILY 0800-1200 EXC SUN, SAT 1300-1500".
+                if exclusionTargetsLastRule && selectorsThenTime(from: i + 1) { exclusionMode = false }
+                i += 1
             } else if ["EVERY", "DAY", "DAYS", "AND", "UTC", "HR", "HRS", "ON", "ONLY"].contains(t) {
                 i += 1
             } else if ["EXC", "EXCEPT"].contains(t) {
@@ -329,7 +353,6 @@ struct ScheduleParser {
             } else if NotamSchedule.Weekday(token: t) != nil {
                 guard parseWeekdays() else { return nil }
             } else if let m = Self.month(t) {
-                if !exclusionMode { lastWasRanges = false }
                 month = m; i += 1
             } else if t.count <= 2, t.allSatisfy(\.isNotamDigit) {
                 guard parseDates() else { return nil }
@@ -341,8 +364,16 @@ struct ScheduleParser {
             }
         }
         if hasPendingSelector {
-            // Days listed without times: active the whole day.
-            appendRule([.wholeDay])
+            if let t = trailingTarget, !explicitDaily, rules.indices.contains(t) {
+                // "0800-1600 MON-FRI": the days qualify the times written before them.
+                rules[t].weekdays = weekdays
+                rules[t].dates = dates
+                rules[t].excludedWeekdays.formUnion(exclWeekdays)
+                rules[t].excludedDates.formUnion(exclDates)
+            } else {
+                // Days listed without times: active the whole day.
+                appendRule([.wholeDay])
+            }
         }
         guard !rules.isEmpty || !spans.isEmpty else { failure = "No times found"; return nil }
         return (rules, spans)
@@ -358,8 +389,40 @@ struct ScheduleParser {
         ["SR", "SS", "H24", "HJ", "HN"].contains(t) || (t.count == 4 && t.allSatisfy(\.isNotamDigit))
     }
 
+    func isDaySelector(_ t: String) -> Bool {
+        NotamSchedule.Weekday(token: t) != nil || Self.month(t) != nil || (t.count <= 2 && t.allSatisfy(\.isNotamDigit))
+    }
+
+    /// True when the tokens from `k` are day selectors (weekdays, months, day numbers,
+    /// "-", "AND") directly followed by a time — i.e. a new day group with its own times.
+    func selectorsThenTime(from k: Int) -> Bool {
+        var j = k
+        while j < tokens.count {
+            let t = tokens[j]
+            if isTimeStart(t) { return true }
+            guard t == "-" || t == "AND" || isDaySelector(t) else { return false }
+            j += 1
+        }
+        return false
+    }
+
     /// Exclusions go to the selector being built, or to the last rule when they follow its times.
     var exclusionTargetsLastRule: Bool { exclusionMode && !hasPendingSelector && lastWasRanges && !rules.isEmpty }
+
+    /// Selectors that follow a rule's times without times of their own may qualify that rule.
+    mutating func noteTrailingSelector() {
+        if lastWasRanges, !hasPendingSelector, let last = rules.last, last.isUnrestricted { trailingTarget = rules.count - 1 }
+        lastWasRanges = false
+    }
+
+    /// After an exception that follows a rule's times, days directly followed by times are
+    /// ambiguous ("DAILY 0800-1200 EXC SUN SAT 1300-1500": is SAT excluded or a new group?).
+    /// Refusing to interpret keeps the NOTAM "possibly active" instead of guessing.
+    mutating func rejectAmbiguousException() -> Bool {
+        guard selectorsThenTime(from: i) else { return true }
+        failure = "Ambiguous exception list (use a comma before a new day group)"
+        return false
+    }
 
     mutating func parseWeekdays() -> Bool {
         guard let first = NotamSchedule.Weekday(token: tokens[i]) else { return false }
@@ -377,10 +440,11 @@ struct ScheduleParser {
         }
         if exclusionTargetsLastRule {
             rules[rules.count - 1].excludedWeekdays.formUnion(days)
+            return rejectAmbiguousException()
         } else if exclusionMode {
             exclWeekdays.formUnion(days)
         } else {
-            if lastWasRanges { lastWasRanges = false }
+            noteTrailingSelector()
             weekdays.formUnion(days)
         }
         return true
@@ -410,10 +474,11 @@ struct ScheduleParser {
         while cur != endDay && count < 370 { cur = cur.next; days.append(cur); count += 1 }
         if exclusionTargetsLastRule {
             rules[rules.count - 1].excludedDates.formUnion(days)
+            return rejectAmbiguousException()
         } else if exclusionMode {
             exclDates.formUnion(days)
         } else {
-            lastWasRanges = false
+            noteTrailingSelector()
             dates.formUnion(days)
         }
         return true
@@ -444,6 +509,8 @@ struct ScheduleParser {
         var ranges: [NotamSchedule.TimeRange] = []
         while i < tokens.count {
             let t = tokens[i]
+            // "0700-1100 AND 1300-1700", "0700-1100, 1300-1700": more periods of the same days.
+            if t == "," || t == "AND", !ranges.isEmpty, i + 1 < tokens.count, isTimeStart(tokens[i + 1]) { i += 1; continue }
             if t == "H24" { ranges.append(.wholeDay); i += 1; continue }
             if t == "HJ" { ranges.append(.init(start: .sunrise(offsetMinutes: 0), end: .sunset(offsetMinutes: 0))); i += 1; continue }
             if t == "HN" { ranges.append(.init(start: .sunset(offsetMinutes: 0), end: .sunrise(offsetMinutes: 0))); i += 1; continue }
@@ -477,13 +544,13 @@ struct ScheduleParser {
         month = m
         spans.append(.init(start: startDay, startMinutes: startMinutes, end: .init(month: m, day: d), endMinutes: endMinutes))
         dates = []; weekdays = []; explicitDaily = false; exclWeekdays = []; exclDates = []
-        exclusionMode = false; lastWasRanges = true
+        exclusionMode = false; lastWasRanges = true; trailingTarget = nil
         return true
     }
 
     mutating func appendRule(_ ranges: [NotamSchedule.TimeRange]) {
         rules.append(.init(weekdays: weekdays, dates: dates, excludedWeekdays: exclWeekdays, excludedDates: exclDates, ranges: ranges))
         weekdays = []; dates = []; exclWeekdays = []; exclDates = []; explicitDaily = false
-        exclusionMode = false; lastWasRanges = true
+        exclusionMode = false; lastWasRanges = true; trailingTarget = nil
     }
 }
